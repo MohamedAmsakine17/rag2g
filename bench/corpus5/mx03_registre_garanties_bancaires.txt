@@ -1,0 +1,65 @@
+NBMC PROJECT - REGISTER OF CONTRACTORS' BANK GUARANTEES
+مشروع البناية الطبية الجراحية الجديدة - سجل الضمانات البنكية للمقاولين
+Status as at 30 November 2025 / الوضعية إلى غاية 30 نوفمبر 2025
+Kept by the Finance Directorate, CHU de Tafrent / تمسكه مديرية المالية
+
+============================================================
+[1]
+Contractor / المقاول: Bâtisseurs du Nord SA
+Contract No. / رقم الصفقة: M-2025/031
+Guarantee type / نوع الضمان: Performance bond / ضمان حسن التنفيذ
+Issuing bank / البنك المصدر: Banque Sahélienne de Commerce (BSC) / البنك الساحلي للتجارة
+Reference / المرجع: BSC/GB/25/2087
+Amount / المبلغ: 64 230 000 DAL
+Expiry date / تاريخ انتهاء الصلاحية: 30/09/2027
+------------------------------------------------------------
+[2]
+Contractor / المقاول: Verrallia Façades
+Contract No. / رقم الصفقة: M-2025/032
+Guarantee type / نوع الضمان: Advance payment guarantee / ضمان استرجاع التسبيق
+Issuing bank / البنك المصدر: Crédit Populaire d'Almirie (CPA) / القرض الشعبي الألميري
+Reference / المرجع: CPA-GAR-25-0631
+Amount / المبلغ: 41 600 000 DAL
+Expiry date / تاريخ انتهاء الصلاحية: 31/03/2026
+------------------------------------------------------------
+[3]
+Contractor / المقاول: Thermaxis Énergie
+Contract No. / رقم الصفقة: M-2025/033
+Guarantee type / نوع الضمان: Advance payment guarantee / ضمان استرجاع التسبيق
+Issuing bank / البنك المصدر: Banque Sahélienne de Commerce (BSC) / البنك الساحلي للتجارة
+Reference / المرجع: BSC/GB/25/2112
+Amount / المبلغ: 52 980 000 DAL
+Expiry date / تاريخ انتهاء الصلاحية: 31/12/2026
+------------------------------------------------------------
+[4]
+Contractor / المقاول: Electra Sud SARL
+Contract No. / رقم الصفقة: M-2025/034
+Guarantee type / نوع الضمان: Performance bond / ضمان حسن التنفيذ
+Issuing bank / البنك المصدر: Banque Nationale de l'Équipement (BNE) / البنك الوطني للتجهيز
+Reference / المرجع: BNE-CG-25-0388
+Amount / المبلغ: 19 470 000 DAL
+Expiry date / تاريخ انتهاء الصلاحية: 30/06/2027
+------------------------------------------------------------
+[5]
+Contractor / المقاول: Oxyflux Médical
+Contract No. / رقم الصفقة: M-2025/044
+Guarantee type / نوع الضمان: Performance bond / ضمان حسن التنفيذ
+Issuing bank / البنك المصدر: Crédit Populaire d'Almirie (CPA) / القرض الشعبي الألميري
+Reference / المرجع: CPA-GAR-25-0907
+Amount / المبلغ: 10 717 500 DAL
+Expiry date / تاريخ انتهاء الصلاحية: 30/04/2027
+------------------------------------------------------------
+[6]
+Contractor / المقاول: Radiantis Systems Ltd
+Contract No. / رقم الصفقة: M-2025/039
+Guarantee type / نوع الضمان: Performance bond / ضمان حسن التنفيذ
+Issuing bank / البنك المصدر: Kingsbridge Commercial Bank / بنك كينغزبريدج التجاري
+Reference / المرجع: KCB-PB-2025-3391
+Amount / المبلغ: USD 748,000
+Expiry date / تاريخ انتهاء الصلاحية: 31/12/2028
+------------------------------------------------------------
+
+Note: guarantees must be extended at least 30 days before expiry, failing which the Finance Directorate will call them.
+ملاحظة: يجب تمديد الضمانات قبل 30 يوماً على الأقل من تاريخ انتهاء صلاحيتها، وإلا تقوم مديرية المالية بتسييلها.
+
+Prepared by / أعدّه: Mourad Taleb, Finance Director / مراد طالب، مدير المالية

@@ -1,0 +1,33 @@
+De : Amina Zerrouki <a.zerrouki@ama-aero.alm>
+À : magasin-pza@ama-aero.alm; magasin-bkm@ama-aero.alm
+Cc : planning@ama-aero.alm; Karim Benali <k.benali@ama-aero.alm>
+Date : lun. 2 févr. 2026 09:14
+Objet : Changement de fournisseur - ensembles de freins ATR 72 (P/N NV-BRK-5521)
+
+Bonjour à tous,
+
+Suite aux retards répétés de Nordavia Components sur les ensembles de freins ATR 72-600, nous avons fait le point avec la Direction qualité et la Direction financière.
+
+Délai moyen de livraison constaté sur les six derniers mois : 38 jours, contre 15 jours prévus au contrat.
+Sur la même période, trois avions (AL-SHB, AL-SHE et un appareil d'Atlas Bleu Cargo) ont été immobilisés plus de 24 heures faute de freins disponibles.
+
+En conséquence :
+1. Nordavia Components est suspendu de la liste des fournisseurs approuvés à compter du 16 février 2026 ; les commandes en cours seront honorées mais aucune nouvelle commande ne doit être passée.
+2. Les ensembles de freins seront désormais commandés chez Turbofan Parts Ltd (code fournisseur SUP-118), sous la référence alternative TPL-BRK-5521A, approuvée par le bureau technique (interchangeabilité confirmée par le constructeur).
+3. Le stock minimum au magasin de Belkassem passe de 2 à 4 ensembles.
+
+Merci de mettre à jour les fiches articles dans le système de gestion des stocks avant vendredi.
+
+Cordialement,
+Amina Zerrouki
+Responsable achats - AéroMaintenance Almara
+
+-----Message d'origine-----
+De : Karim Ben Ali <kbenali.stores@ama-aero.alm>
+Date : ven. 30 janv. 2026 17:02
+Objet : RE: Freins ATR - rupture
+
+Amina,
+Nous sommes encore à zéro ensemble de freins disponible à Belkassem ce soir. La commande BC-2025-1964 passée chez Nordavia le 22 décembre n'est toujours pas livrée. Peux-tu voir pour une solution de remplacement ?
+Karim
+Chef magasinier - Belkassem

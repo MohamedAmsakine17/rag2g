@@ -1,0 +1,15 @@
+supplier_id,company,contact_name,position,email,phone,mobile,city,category
+SUP-001,Béton Atlas Tafrent,Youcef GHERBI,Sales Manager,y.gherbi@betonatlas.alm,+219 21 55 08 12,+219 676 14 22 91,Tafrent,Ready-mix concrete
+SUP-002,Aciéries de l'Oued Zitoun,Salima BOUAZZA,Key Account Manager,s.bouazza@aoz-steel.alm,+219 25 31 77 40,+219 677 90 33 05,Oued Zitoun,Reinforcing steel
+SUP-003,Cablerie Nour,Anis REGGAD,Commercial Director,a.reggad@cablerie-nour.alm,+219 23 18 44 60,+219 678 61 07 48,Bir Sefra,LV/MV cables
+SUP-004,Lumiver Glass,Patrick LEMOINE,Export Manager,p.lemoine@lumiver-glass.example,+32 2 555 01 84,+32 470 55 92 17,Charleroi,Insulating glass units
+SUP-005,Kaltwerk GmbH,Jonas BRANDT,Area Sales Manager MENA,j.brandt@kaltwerk.example,+49 30 555 0142,+49 160 555 0193,Berlin,Chillers and air handling units
+SUP-006,Kaltwerk Service Maghreb,Walid CHAOUI,Service Manager,w.chaoui@kaltwerk-maghreb.alm,+219 21 61 25 70,+219 679 28 50 16,Tafrent,Chiller installation and commissioning
+SUP-007,Medigaz Industries,Hakim LOUNES,Technical Sales Engineer,h.lounes@medigaz.alm,+219 24 70 31 55,+219 680 47 12 63,Sidi Merouane,Medical gases
+SUP-008,Oxyflux Médical,Malika HAMDANI,Commercial Director,m.hamdani@oxyflux-medical.alm,+219 21 52 74 66,+219 673 64 18 22,Tafrent,Medical gas pipeline systems
+SUP-009,Radiantis Systems Ltd,Graham PELLING,Project Director,g.pelling@radiantis-systems.example,+44 161 496 0725,+44 7700 900418,Manchester,Medical imaging equipment
+SUP-010,Hydrotec Pompes,Sami KHELIFI,Sales Engineer,s.khelifi@hydrotec.alm,+219 21 38 66 09,+219 681 33 70 24,Tafrent,Vacuum and booster pumps
+SUP-011,Siltec Ascenseurs,Nora BELKACEM,Project Coordinator,n.belkacem@siltec.alm,+219 21 42 18 75,+219 682 05 64 39,Tafrent,Bed lifts and passenger lifts
+SUP-012,Polysol Revêtements,Marc DELAUNAY,Technical Advisor,m.delaunay@polysol.example,+33 4 55 50 12 38,,Lyon,Hospital vinyl flooring
+SUP-013,Sanitec Pro,Rafik MEZIANE,Branch Manager,r.meziane@sanitecpro.alm,+219 21 47 09 92,+219 683 82 41 50,Tafrent,Sanitary fittings
+SUP-014,Gazmed Services,Ouarda TIRICHINE,Sales Representative,o.tirichine@gazmed.alm,+219 26 11 58 07,+219 684 16 90 72,Ain Ksour,Medical gas maintenance

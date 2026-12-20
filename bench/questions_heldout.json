@@ -1,0 +1,555 @@
+[
+ {
+  "id": "H-L01",
+  "cat": "lookup",
+  "q": "Quel est le numéro de série de l'équipement INV-1295 dans l'inventaire détaillé des équipements ?",
+  "expect": [
+   "SN267794"
+  ],
+  "docs": [
+   "17"
+  ],
+  "why": "17: ligne INV-1295 (capteur de niveau ultrason IP68), n° série SN267794"
+ },
+ {
+  "id": "H-L02",
+  "cat": "lookup",
+  "q": "Quel est le montant total TTC du bordereau des prix – détail estimatif remis par SNTR ?",
+  "expect": [
+   "11 199 776,40"
+  ],
+  "docs": [
+   "04"
+  ],
+  "why": "04: TOTAL TTC 11 199 776,40"
+ },
+ {
+  "id": "H-L03",
+  "cat": "lookup",
+  "q": "Quel est le numéro de la caution provisoire listée dans le bordereau d'envoi des pièces complémentaires ?",
+  "expect": [
+   "CP-77815"
+  ],
+  "docs": [
+   "20"
+  ],
+  "why": "20: pièce 'Caution provisoire n° CP-77815'"
+ },
+ {
+  "id": "H-L04",
+  "cat": "lookup",
+  "q": "Par quelle décision la commission de réception du PV-RP-2026-031 a-t-elle été désignée ?",
+  "expect": [
+   "118/ARIN/2026"
+  ],
+  "docs": [
+   "07"
+  ],
+  "why": "07: commission désignée par décision n° 118/ARIN/2026"
+ },
+ {
+  "id": "H-L05",
+  "cat": "lookup",
+  "q": "Quel code BIC figure sur la fiche d'identification bancaire et fiscale de SNTR ?",
+  "expect": [
+   "BMCEMAMCXXX"
+  ],
+  "docs": [
+   "23"
+  ],
+  "why": "23: Code BIC BMCEMAMCXXX"
+ },
+ {
+  "id": "H-L06",
+  "cat": "lookup",
+  "q": "Quelle pièce de vérification est demandée pour l'exigence EX-009 de la matrice des exigences techniques ?",
+  "expect": [
+   "Rapport ITV"
+  ],
+  "docs": [
+   "02",
+   "03"
+  ],
+  "why": "02/03: EX-009 inspection télévisée → vérification 'Rapport ITV'"
+ },
+ {
+  "id": "H-L07",
+  "cat": "lookup",
+  "q": "Quel est le numéro de certification PMP de Karim Ait Lahcen ?",
+  "expect": [
+   "3125478"
+  ],
+  "docs": [
+   "11",
+   "12"
+  ],
+  "why": "11/12: CERTIFICATIONS – PMP n° 3125478 (2020)"
+ },
+ {
+  "id": "H-L08",
+  "cat": "lookup",
+  "q": "Dans l'annexe financière de l'AO 17/ARIN/2026, quel est le montant HT de la tranche conditionnelle 1 pour le lot 2 ?",
+  "expect": [
+   "492 000,00"
+  ],
+  "docs": [
+   "16"
+  ],
+  "why": "16: récapitulatif par tranche, Lot 2 / Tranche cond. 1 = 492 000,00"
+ },
+ {
+  "id": "H-L09",
+  "cat": "lookup",
+  "q": "À quelle heure le président a-t-il levé la séance de la commission d'ouverture des plis ?",
+  "expect": [
+   "11h47"
+  ],
+  "docs": [
+   "24"
+  ],
+  "why": "24: 'Le président lève la séance à 11h47'"
+ },
+ {
+  "id": "H-L10",
+  "cat": "lookup",
+  "q": "Quelle note technique Atlas Canalisations SA a-t-elle obtenue dans l'avis d'attribution provisoire ?",
+  "expect": [
+   "58,0 / 70"
+  ],
+  "docs": [
+   "26"
+  ],
+  "why": "26: Atlas Canalisations SA | 58,0 / 70"
+ },
+ {
+  "id": "H-S01",
+  "cat": "semantic",
+  "q": "Jusqu'à quelle proportion de la valeur de départ du contrat les sanctions financières pour lenteur de l'entreprise peuvent-elles s'accumuler ?",
+  "expect": [
+   "plafonné à 10 %"
+  ],
+  "docs": [
+   "01"
+  ],
+  "why": "01 Art. 12 Pénalités de retard: cumul plafonné à 10 % du montant initial"
+ },
+ {
+  "id": "H-S02",
+  "cat": "semantic",
+  "q": "De combien de temps l'entreprise dispose-t-elle pour corriger les défauts relevés lors de la visite de remise de l'ouvrage ?",
+  "expect": [
+   "lever l'ensemble des réserves"
+  ],
+  "docs": [
+   "07"
+  ],
+  "why": "07: réception provisoire avec réserves, trente (30) jours pour lever l'ensemble des réserves"
+ },
+ {
+  "id": "H-S03",
+  "cat": "semantic",
+  "q": "Quel pourcentage est prélevé sur chaque paiement partiel à titre de sûreté, et par quoi peut-on le substituer ?",
+  "expect": [
+   "sept pour cent (7 %)"
+  ],
+  "docs": [
+   "01"
+  ],
+  "why": "01 Art. 14 Retenue de garantie: 7 % des acomptes, remplaçable par une caution bancaire"
+ },
+ {
+  "id": "H-S04",
+  "cat": "semantic",
+  "q": "Quel poids ont respectivement la qualité technique et le prix dans le classement final des candidats ?",
+  "expect": [
+   "N = 0,70"
+  ],
+  "docs": [
+   "06"
+  ],
+  "why": "06 RC Art. 11: N = 0,70 × NT + 0,30 × NF"
+ },
+ {
+  "id": "H-S05",
+  "cat": "semantic",
+  "q": "Quel score minimal faut-il atteindre sur la partie technique pour que l'enveloppe de prix d'un candidat soit examinée ?",
+  "expect": [
+   "49 points sur 70"
+  ],
+  "docs": [
+   "06"
+  ],
+  "why": "06: seuil de 49 points sur 70 pour l'ouverture des offres financières"
+ },
+ {
+  "id": "H-S06",
+  "cat": "semantic",
+  "q": "Qu'arrive-t-il à un candidat qui ne prouve pas qu'il satisfait une prescription jugée de la plus haute importance ?",
+  "expect": [
+   "élimination de l'offre",
+   "élimination de l’offre"
+  ],
+  "docs": [
+   "02",
+   "03"
+  ],
+  "why": "02/03 Annexe 3: exigence 'Haute' non justifiée → élimination de l'offre"
+ },
+ {
+  "id": "H-S07",
+  "cat": "semantic",
+  "q": "Si l'administration ne répond pas à la contestation d'un candidat évincé, au bout de combien de temps celui-ci peut-il saisir l'autorité centrale de recours ?",
+  "expect": [
+   "défaut de réponse dans un délai de quinze jours"
+  ],
+  "docs": [
+   "26"
+  ],
+  "why": "26 Voies de recours: à défaut de réponse sous quinze jours → Commission nationale de la commande publique"
+ },
+ {
+  "id": "H-S08",
+  "cat": "semantic",
+  "q": "Pendant combien de temps les travaux réalisés restent-ils couverts contre les dégâts après leur achèvement ?",
+  "expect": [
+   "douze (12) mois"
+  ],
+  "docs": [
+   "01"
+  ],
+  "why": "01 Art. 18 Assurances: dommages à l'ouvrage pendant la période de garantie de douze (12) mois"
+ },
+ {
+  "id": "H-S09",
+  "cat": "semantic",
+  "q": "Combien de personnes l'entreprise employait-elle d'après l'organisme de protection sociale pour l'automne 2026 ?",
+  "expect": [
+   "87 salariés"
+  ],
+  "docs": [
+   "08"
+  ],
+  "why": "08: attestation CNSS, 87 salariés déclarés au titre d'octobre 2026"
+ },
+ {
+  "id": "H-S10",
+  "cat": "semantic",
+  "q": "Quel engin de levage le candidat met-il à disposition du chantier, et dans quel délai ?",
+  "expect": [
+   "Camion-grue 26 t"
+  ],
+  "docs": [
+   "19"
+  ],
+  "why": "19 mémoire technique: Pose | 1 | Camion-grue 26 t | Sous 15 jours"
+ },
+ {
+  "id": "H-S11",
+  "cat": "semantic",
+  "q": "Sur quelle portion de la grande route le trafic devra-t-il passer dans un seul sens à tour de rôle pendant les travaux ?",
+  "expect": [
+   "12+300"
+  ],
+  "docs": [
+   "01"
+  ],
+  "why": "01 Art. 2: circulation alternée sur la RN 2 entre les PK 12+300 et 13+150"
+ },
+ {
+  "id": "H-S12",
+  "cat": "semantic",
+  "q": "De combien le candidat dont nous avons reçu le CV a-t-il fait baisser les dépenses de serveurs et d'hébergement chez son employeur actuel ?",
+  "expect": [
+   "Réduction de 37 %"
+  ],
+  "docs": [
+   "11",
+   "12"
+  ],
+  "why": "11/12 CV: réduction de 37 % des coûts d'infrastructure (FinOps, autoscaling)"
+ },
+ {
+  "id": "H-M01",
+  "cat": "multihop",
+  "q": "Quelle note technique a obtenu l'entreprise dont la gérante a signalé par écrit des fissures sur des regards du lot 2 ?",
+  "expect": [
+   "61,5 / 70"
+  ],
+  "docs": [
+   "26"
+  ],
+  "why": "22 lettre signée Salma Benjelloun → 14 Salma Benjelloun gérante de Nord Travaux & Réseaux SARL → 26 SNTR note technique 61,5 / 70"
+ },
+ {
+  "id": "H-M02",
+  "cat": "multihop",
+  "q": "À quelle adresse est élu domicile la société dirigée par la personne assignée au ticket sur les caractères arabes inversés dans l'attestation ?",
+  "expect": [
+   "rue Ibn Batouta"
+  ],
+  "docs": [
+   "14"
+  ],
+  "why": "13 BT-1035 assigné à S. Benjelloun → 14 Salma Benjelloun, gérante, domicile élu 12, rue Ibn Batouta – Tanger"
+ },
+ {
+  "id": "H-M03",
+  "cat": "multihop",
+  "q": "Quelle adresse e-mail permet de joindre la personne chargée du ticket sur le montant TTC affiché avec un seul chiffre après la virgule ?",
+  "expect": [
+   "karim.aitlahcen@example.com"
+  ],
+  "docs": [
+   "11",
+   "12"
+  ],
+  "why": "13 BT-1041 assigné à K. Ait Lahcen → 11/12 CV Karim AIT LAHCEN: karim.aitlahcen@example.com"
+ },
+ {
+  "id": "H-M04",
+  "cat": "multihop",
+  "q": "Dans quelle école d'ingénieurs a été diplômée la personne assignée au ticket de pagination où la page 2 répète la dernière ligne ?",
+  "expect": [
+   "ENSIAS"
+  ],
+  "docs": [
+   "11",
+   "12"
+  ],
+  "why": "13 BT-1031 assigné à K. Ait Lahcen → 11/12 CV: diplôme d'ingénieur d'État – ENSIAS – Rabat"
+ },
+ {
+  "id": "H-M05",
+  "cat": "multihop",
+  "q": "Le compte de paiement du titulaire est ouvert chez l'employeur actuel de Karim Ait Lahcen : dans quelle agence ?",
+  "expect": [
+   "agence Tanger Ville"
+  ],
+  "docs": [
+   "14"
+  ],
+  "why": "11/12 Karim AIT LAHCEN travaille chez Banque Atlantique du Nord → 14 acte d'engagement: RIB ouvert auprès de Banque Atlantique du Nord, agence Tanger Ville"
+ },
+ {
+  "id": "H-M06",
+  "cat": "multihop",
+  "q": "Quel numéro de téléphone a laissé, dans son courrier manuscrit, la représentante légale de l'entreprise arrivée en tête de l'avis d'attribution provisoire ?",
+  "expect": [
+   "06 61 23 47 90"
+  ],
+  "docs": [
+   "22"
+  ],
+  "why": "26 SNTR attributaire → 14/18 Salma Benjelloun gérante/signataire pour SNTR → 22 lettre de Salma Benjelloun: rappeler au 06 61 23 47 90"
+ },
+ {
+  "id": "H-M07",
+  "cat": "multihop",
+  "q": "À combien la gérante de SNTR estime-t-elle le coût des reprises dans le courrier adressé au président de la commission de réception provisoire ?",
+  "expect": [
+   "12 450,00 DH HT"
+  ],
+  "docs": [
+   "22"
+  ],
+  "why": "14 gérante de SNTR = Salma Benjelloun + 07 président de la commission = Hicham EL OUAZZANI → 22 lettre Benjelloun → El Ouazzani: reprises 12 450,00 DH HT"
+ },
+ {
+  "id": "H-M08",
+  "cat": "multihop",
+  "q": "Qui est la gestionnaire indiquée sur la fiche bancaire et fiscale de l'entreprise ayant obtenu la meilleure note technique à l'appel d'offres ?",
+  "expect": [
+   "Corinne HAMRANI"
+  ],
+  "docs": [
+   "23"
+  ],
+  "why": "26 meilleure note technique = SNTR → 23 fiche bancaire SNTR: gestionnaire Mme Corinne HAMRANI"
+ },
+ {
+  "id": "H-M09",
+  "cat": "multihop",
+  "q": "Selon l'attestation fiscale envoyée en pièce n° 2 du bordereau faxé, quel montant d'impôt sur les sociétés a été déclaré pour l'exercice 2025 ?",
+  "expect": [
+   "412 870,00"
+  ],
+  "docs": [
+   "08"
+  ],
+  "why": "20 pièce 2 = attestation fiscale ARF-2026-118457 → 08 attestation ARF-2026-118457: IS 2025 = 412 870,00"
+ },
+ {
+  "id": "H-M10",
+  "cat": "multihop",
+  "q": "Quelle masse salariale a été déclarée à la sécurité sociale par le titulaire du compte IBAN MA64 0117 8000 0012 3456 7890 1234 ?",
+  "expect": [
+   "1 148 920,00"
+  ],
+  "docs": [
+   "08"
+  ],
+  "why": "23 IBAN MA64… → titulaire SNTR → 08 attestation CNSS de SNTR: masse salariale 1 148 920,00 DH"
+ },
+ {
+  "id": "H-M11",
+  "cat": "multihop",
+  "q": "Le procès-verbal de réception provisoire relève un tampon de mauvaise classe sur un regard : sous quelle référence article le titulaire a-t-il commandé des tampons de la classe exigée ?",
+  "expect": [
+   "TD-850"
+  ],
+  "docs": [
+   "08"
+  ],
+  "why": "07 réserve R1 RV-17: C250 au lieu de D400 → 08 bon de commande BC-2026-0457: TD-850 Tampon D400 850 x 850"
+ },
+ {
+  "id": "H-M12",
+  "cat": "multihop",
+  "q": "Le montant HT du lot 2 dans le PV de la commission d'ouverture des plis est identique au total d'un bon de commande : quel délai de livraison ce bon prévoit-il ?",
+  "expect": [
+   "Délai de livraison : 21 jours"
+  ],
+  "docs": [
+   "08"
+  ],
+  "why": "24 Lot 2 = 228 734,00 → 08 bon de commande BC-2026-0457 Total HT 228 734,00 – délai de livraison 21 jours"
+ },
+ {
+  "id": "H-M13",
+  "cat": "multihop",
+  "q": "Quel montant l'attestation de référence attribue-t-elle au lot visé par le courrier manuscrit de Mme Benjelloun sur les fissures ?",
+  "expect": [
+   "870 000,00",
+   "870.000,00"
+  ],
+  "docs": [
+   "09",
+   "10"
+  ],
+  "why": "22 lettre: réserves sur le lot n° 2 → 09/10 détail par lot: lot 2 = 870 000,00 DH"
+ },
+ {
+  "id": "H-M14",
+  "cat": "multihop",
+  "q": "L'exigence EX-001 fixe un minimum d'années d'expérience pour le chef de projet ; combien d'années d'expérience a celui proposé dans l'offre du soumissionnaire ?",
+  "expect": [
+   "14 ans d'expérience"
+  ],
+  "docs": [
+   "19"
+  ],
+  "why": "02/03 EX-001: chef de projet ≥ dix ans d'expérience → 19 mémoire technique: chef de projet ingénieur d'État, 14 ans d'expérience"
+ },
+ {
+  "id": "H-M15",
+  "cat": "multihop",
+  "q": "Combien de pages compte, dans le bordereau d'envoi faxé, la pièce justifiant les pelles CAT et compacteurs BOMAG annoncés par le candidat ?",
+  "expect": [
+   "cartes grises | 9"
+  ],
+  "docs": [
+   "20"
+  ],
+  "why": "19 matériel (Pelle CAT 320, Compacteur BOMAG BW 120) → 20 pièce 'Liste du matériel avec cartes grises' = 9 pages"
+ },
+ {
+  "id": "H-M16",
+  "cat": "multihop",
+  "q": "Quel est le prix unitaire HT, au bordereau des prix, de l'ouvrage concerné par la réserve R3 du PV de réception provisoire ?",
+  "expect": [
+   "3 150,00"
+  ],
+  "docs": [
+   "02",
+   "03",
+   "04",
+   "16"
+  ],
+  "why": "07 R3: Branchement BP-212 → 02/03/04 BPU 5.01 Branchement particulier complet PVC Ø 160: P.U. 3 150,00 (aussi 16 annexe 5)"
+ },
+ {
+  "id": "H-M17",
+  "cat": "multihop",
+  "q": "Quel montant HT figure dans l'acte d'engagement de l'entreprise retenue provisoirement par la commission d'appel d'offres réunie le 18/11/2026 ?",
+  "expect": [
+   "1 958 333,33"
+  ],
+  "docs": [
+   "14"
+  ],
+  "why": "26 attribution provisoire à SNTR → 14 acte d'engagement de SNTR: montant total HT 1 958 333,33 DH"
+ },
+ {
+  "id": "H-M18",
+  "cat": "multihop",
+  "q": "De quand date la version du CCAP applicable au marché dont la commission présidée par M. El Ouazzani a prononcé la réception provisoire avec réserves ?",
+  "expect": [
+   "version du 03/11/2026"
+  ],
+  "docs": [
+   "15"
+  ],
+  "why": "07 PV-RP (président El Ouazzani) → Marché n° 42/ARIN/2026 → 15 CCAP du marché 42/ARIN/2026 – version du 03/11/2026"
+ },
+ {
+  "id": "H-D01",
+  "cat": "docset",
+  "q": "Quels documents mentionnent le numéro ICE 001525836000078 de SNTR ?",
+  "docs_all": [
+   "04",
+   "08",
+   "14",
+   "23"
+  ],
+  "why": "ICE présent dans 04 (BPU), 08 (dossier admin), 14 (déclaration sur l'honneur), 23 (fiche bancaire)"
+ },
+ {
+  "id": "H-D02",
+  "cat": "docset",
+  "q": "Quels documents font apparaître le nom Benjelloun ?",
+  "docs_all": [
+   "13",
+   "14",
+   "18",
+   "22"
+  ],
+  "why": "13 tickets S. Benjelloun, 14 déclaration, 18 lettre de soumission, 22 lettre manuscrite"
+ },
+ {
+  "id": "H-D03",
+  "cat": "docset",
+  "q": "Quels documents indiquent un montant de 2 350 000,00 DH ?",
+  "docs_all": [
+   "09",
+   "10",
+   "14",
+   "18",
+   "26"
+  ],
+  "why": "09/10 attestations de référence, 14 acte d'engagement, 18 lettre de soumission, 26 avis d'attribution"
+ },
+ {
+  "id": "H-D04",
+  "cat": "docset",
+  "q": "Quels documents se rapportent au marché n° 42 (42/ARIN/2026 ou 42/2026) ?",
+  "docs_all": [
+   "07",
+   "09",
+   "10",
+   "15",
+   "23"
+  ],
+  "why": "07 PV réception, 09/10 attestation (42/2026), 15 CCAP, 23 fiche bancaire"
+ },
+ {
+  "id": "H-D05",
+  "cat": "docset",
+  "q": "Quels documents concernent Karim Ait Lahcen, que ce soit son CV ou des tickets qui lui sont assignés ?",
+  "docs_all": [
+   "11",
+   "12",
+   "13"
+  ],
+  "why": "11/12 CV, 13 tickets assignés à K. Ait Lahcen"
+ }
+]

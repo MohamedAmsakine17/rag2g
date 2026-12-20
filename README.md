@@ -1,0 +1,631 @@
+# rag2g: a Graph RAG that runs in 2 GB of RAM
+
+rag2g indexes business files (PDF, DOCX, XLSX, PPTX, TXT/MD, CSV, JSON, HTML, ZIP, OCR output, and with the optional built-in OCR, scanned PDFs and images) into a hybrid keyword + vector + entity-graph index. It then returns cited, ready-to-use context to an LLM agent.
+
+It works in **French, English and Arabic**, including mixed documents and questions asked in one language about documents in another (see [Languages](#languages)).
+
+Everything runs on CPU, in one Python process, with no PyTorch and no LLM inside. Answers are written by the LLM you already use (OpenAI, Anthropic, Google, a local model through Ollama, …).
+
+## Get started
+
+```bash
+pip install rag2g          # or, from this folder: pip install .
+rag2g ui                   # opens the web UI: drop files, search, open the cited page
+```
+The embedding model (~98 MB) downloads by itself on first run. Data goes to `%LOCALAPPDATA%\rag2g`
+(Windows) or `~/.local/share/rag2g`; set `RAG_DATA_DIR` to put it elsewhere.
+
+Three ways to use it:
+
+| | Command | For |
+|---|---|---|
+| **Web UI** | `rag2g ui` | people: upload files, search, check the source page |
+| **MCP server** | `rag2g mcp` | AI agents (Claude, Cursor, Codex…): they search your files and write the answer with citations, see [MCP](#mcp-server-for-ai-agents) |
+| **HTTP API** | `rag2g serve` | your own app, see [HTTP API](#6-http-api) |
+
+Docker: `docker run --memory=2g -p 8090:8090 -v rag2g-data:/data medev2002/rag2g`, then open `http://127.0.0.1:8090/` ([Docker Hub](https://hub.docker.com/r/medev2002/rag2g)).
+
+### MCP server (for AI agents)
+
+`rag2g mcp` speaks the Model Context Protocol over stdio, with no extra dependency. Tools:
+
+| Tool | What it does |
+|---|---|
+| `search` | best passages with file, page, section, `chunk_id`; `alt_queries` for translations; `files` to restrict to some files (`["cv_*"]`); `bridges` for two-step questions |
+| `read_document` | passages around a hit (`chunk_id`), or a whole file (`doc_key`): e.g. the contact block of a CV found by its skills |
+| `add_files` | index files or folders from disk into a collection |
+| `list_collections`, `list_documents`, `overview` | what is indexed; main topics of a collection |
+
+Register it in your client (use the full path to `rag2g` if it is not on `PATH`; `--collection docs` picks a default collection):
+
+```jsonc
+// Claude Desktop: claude_desktop_config.json  ·  Cursor: ~/.cursor/mcp.json
+{ "mcpServers": { "rag2g": { "command": "rag2g", "args": ["mcp"] } } }
+```
+```bash
+claude mcp add rag2g -- rag2g mcp                       # Claude Code
+# Codex: ~/.codex/config.toml ->  [mcp_servers.rag2g]  command = "rag2g"  args = ["mcp"]
+# Docker: command "docker", args ["run","-i","--rm","-v","rag2g-data:/data","medev2002/rag2g","python","-m","rag2g","mcp"]
+```
+Then ask the agent things like *"index C:\\Users\\me\\Documents\\contracts, then tell me who signed the 2025 maintenance contract and their phone number"*.
+
+### Compared with typical local RAG stacks
+
+60 sealed questions (FR/EN/AR) over 25 files. Same rules for all: CPU, 4 threads, hard 2 GB memory cap, top 5, no LLM. Details: `bench/compare/README.md` in the source tree.
+
+| | hit@5 | multi-hop | noisy | tables | Arabic questions | peak RAM | fits in 2 GB |
+|---|---|---|---|---|---|---|---|
+| **rag2g** | **0.75** | **6/10** | **8/8** | **8/8** | **16/20** | **331 MB** | ✅ |
+| LangChain + FAISS + multilingual MiniLM | 0.52 | 1/10 | 4/8 | 5/8 | 9/20 | 1,581 MB | ✅ just (2,011 MB committed) |
+| LlamaIndex + BGE-M3 | – | – | – | – | – | – | ❌ crashed under the cap |
+
+rag2g's weaker points in that run:
+- indexing is about 3.5× slower than LangChain (entity graph);
+- its French questions scored only 12/20.
+
+---
+
+| Measured on this PC (i5-12600K, Windows 10) | Result |
+|---|---|
+| Serving queries (resident memory) | **~230–270 MB** |
+| Ingesting the 26-file corpus | **25 s** (341 chunks, 13.6 chunks/s), peak working set 402 MB |
+| 200,000 chunks: insert + graph + all queries under a **hard 2 GB cap** | **438 MB** peak committed (see [Scale](#4-scale)) |
+| Docker, `--memory=2g --cpus=2`: ingest the corpus through the API, then query | **541 MiB** cgroup peak (incl. page cache) |
+| Query latency p50, graph mode (26 docs / 200k chunks) | ~15–20 ms / 262 ms |
+| Retrieval hit@5 / hit@10 on an **untouched** 40-question French test set | **0.70 / 0.82** (v0.1-like setup: 0.62 at k=5) |
+| Same on an **untouched** 75-question Arabic / English / cross-lingual test set | **0.65 / 0.76** (English 0.78, Arabic 0.61 @5) |
+| Same on a **third untouched** 70-question FR/EN/AR set | **0.70 / 0.81** (Arabic 0.77, cross-lingual 0.57 @5) |
+| Same on a **fourth untouched** 84-question set (typos, scans, slides, JSON, ZIP), in Docker `--memory=2g` | **0.81 / 0.86**; with translations 0.81 / **0.90** (see [Fourth test set](#fourth-test-set-v03-final)) |
+| **Fifth untouched** 48-question set, **30 multi-hop** (3 contact directories) | multi-hop **0.67** @5 (0.73 with translations), all 0.77 / 0.81. Fixes made after scoring: 0.70 / **0.87** (see [Fifth test set](#fifth-test-set-multi-hop-v031)) |
+| Built-in OCR (Tesseract ara+fra+eng) in Docker, `--memory=2g`: 6 scans, 59 pages | **800 MiB** cgroup peak (incl. page cache), ~1–4 s per page |
+| Disk per 1,000 chunks at scale | ~3.2 MB (text, FTS, int8 vectors, entities, graph) |
+
+---
+
+## 1. What the research said, and what we kept
+
+The research covered GitHub repos and issues, StackOverflow, papers and model cards, all from 2025–2026. **Reddit blocked automated access**, so practitioner opinion comes from blogs and papers instead of r/LocalLLaMA or r/RAG.
+
+| Question | Finding (source) | Decision |
+|---|---|---|
+| Use LightRAG, HippoRAG, MS GraphRAG, nano-graphrag? | All need an LLM to *build* the graph (LightRAG's README asks for ~30B locally); none publish RAM figures; default stores sit in RAM (NetworkX, JSON). MS GraphRAG is "largely in maintenance mode". | No framework dependency. Re-implement the LLM-free ideas. |
+| Can a graph be built without an LLM? | **LinearRAG** (ICLR 2026): entity↔passage graph via NER + PPR; 0 indexing tokens, beat HippoRAG2 on 2Wiki. **SPRIG** (2025): same idea, measured **300–761 MB** peak. | Entity↔chunk bipartite graph, Personalized PageRank, scipy sparse. LinearRAG is GPL-3.0, so the algorithm is re-implemented here, not imported. |
+| Does a graph always help? | GraphRAG-Bench (ICLR 2026): graphs win on multi-hop/summaries; plain RAG + rerank **ties or wins on single-fact lookups**. | Hybrid search is the backbone; the graph is a third signal fused in. |
+| Keyword search in French | BM25 scores **0.912** on long French documents (NanoMLDR-fr), above every small dense model (Bekko paper, Jul 2026). | SQLite FTS5 + Snowball French stemming + accent folding, applied identically to documents and queries. |
+| Keyword search in Arabic | Light stemmers (Light10, Larkey et al.) are the standard strong baseline for Arabic retrieval, ahead of root stemmers; orthographic normalisation (hamza forms, ta marbuta, alif maqsura, harakat) is required. Snowball's Arabic stemmer keeps "و" before "ال" ("والشبكات" ≠ "الشبكة"). | Own normaliser + Light10, with ambiguous attached و/ب/ل indexed under both readings. |
+| Which embedding model? | IBM **granite-embedding-97m-multilingual-r2**: Apache-2.0, official **98 MB int8 ONNX**, strong French scores, fast on CPU. EmbeddingGemma scores higher but has a restrictive licence; jina v3/v5 are non-commercial. | granite-97m-r2 int8 by default; granite-311m-r2 int8 as the quality option. |
+| PyTorch? | `import torch` alone costs ~190 MB; sentence-transformers installs 4.8 GB vs 147 MB for ONNX Runtime. | No torch. |
+| ONNX Runtime memory | The default arena grew from 206 MB to 5.8 GB on variable-length text (onnxruntime#11627). | Arena and memory pattern off. |
+| Vector store | Chroma's HNSW must sit in RAM; Qdrant local mode is "not recommended" above 20k points; LanceDB RSS grew to 42 GB (lance#7242). | **sqlite-vec** int8 vectors in the same SQLite file. |
+| Graph library | NetworkX ~426 bytes/edge vs ~8 bytes in CSR. | scipy.sparse CSR, rebuilt lazily from SQLite. |
+| Rerankers | Small multilingual rerankers made results **worse** than a good hybrid first stage (Nostrano, Dec 2026). | No reranker by default. |
+| Tiny LLMs for triples | A 0.6B triple extractor scored 0.18 entity F1; MiniRAG says graph RAG can become "inoperable" with small LMs. | No local LLM. |
+
+**Measured on this machine, not found in the sources:**
+
+- **OpenBLAS commit.** `import numpy` + `import scipy` *commit* ~1 GB on a 16-thread CPU, because OpenBLAS reserves a buffer per thread. RSS hides this; a hard memory cap exposes it. `rag2g/__init__.py` sets `OPENBLAS_NUM_THREADS=1`, which brings it to 31 MB.
+- **Tokenizer load spike.** Loading the 25 MB tokenizer spikes ~250 MB transiently. It is loaded before the ONNX session so the two spikes don't stack.
+- **Batched int8 embeddings depend on their batch.** The official int8 ONNX models use *dynamic* quantization: activation scales are computed over the whole input tensor. The same chunk embedded alone and inside a batch of 41 gave vectors with cosine **0.96**. Queries are always embedded alone, so documents now are too, with several runs in flight on one shared session. This one change lifted dense hit@5 from 0.53 to 0.61 on the dev set, and it is also faster (no padding): **7.0 → 16.5 chunks/s**.
+- **The embeddings are strongly anisotropic.** The mean of all chunk vectors has norm 0.8–0.9, so raw sign bits carry little information. This matters for any binary quantization; see the removed pre-filter in [Scale](#4-scale).
+
+## 2. How it works
+
+```
+INGEST (one file at a time, streamed)
+  file ─► parser (page by page / read-only sheets) ─► structure-aware chunks
+          │      (never cross a heading; table rows grouped with their header; the short line
+          │       just before a table is its caption; "Doc > Section > Caption" context line)
+          ├─► embedder: granite int8 ONNX, one text per run, N runs in parallel ─► int8 vector ─► sqlite-vec
+          ├─► stemmers (French or English per chunk, Arabic Light10) ─► FTS5 (BM25)
+          └─► entity extractor (regex, no LLM) ─► entities + mentions + aliases ─► SQLite
+                IDs (17/ARIN/2026 also as 17/2026, EX-007, رقم 45/2026), amounts in any notation
+                (2 350 000,00 DH == $2,350,000.00 == ٢٬٣٥٠٬٠٠٠٫٠٠ درهم), dates in FR/EN/AR (15 novembre 2026 ==
+                November 15, 2026 == ١٥ نونبر ٢٠٢٦ == 2026-11-15), emails, phones, IBAN, standards, acronyms, names
+                aliases: "Société Nord Travaux & Réseaux SARL (SNTR)"  =>  SNTR == Nord Travaux & Réseaux
+                         "Salma Benjelloun" / "S. Benjelloun" / "BENJELLOUN Salma"  =>  same person key
+                         "Ahmed Bouziane" / "السيد أحمد بوزيان"  =>  same transliteration key
+
+QUERY
+  question ─► BM25 top 50 ──────────┐
+           ─► vector top 50 ────────┼─► hybrid ─► top chunks seed PageRank
+           ─► query entities ───────┤        (exact keys + fuzzy names, one-word names only if written as proper nouns)
+               ├─► entity list: chunks that mention an entity the question names exactly
+               └─► Personalized PageRank on the entity↔chunk graph ─► graph list
+           ─► (optional) the same for each alternative phrasing / translation the caller sends
+           ─► weighted score fusion (bm25, dense, graph, entity, cross-language) ─► max 3 chunks per document
+               (BM25 weight scaled by how much of the question its best hit matches;
+                chunks in another language get keyword evidence from their dense score;
+                "which documents mention X?" questions: entity list leads, 1 chunk per document;
+                "what are these documents about?" questions: the topic overview is added to the context)
+           ─► bridge step (multi-hop, below) may take the last slot ─► top-k + cited context + bridges
+```
+
+**Multi-hop without an LLM: the bridge step** (`rag2g/bridge.py`). Example question: *"Quel est le téléphone de la gérante de SNTR ?"*
+
+1. **Answer type.** The words right after the question word say what is asked: *téléphone* → phone. Other cues give an amount, date, e-mail, IBAN, reference or name; *qui* gives a name, and a *combien* question that mentions money gives an amount.
+2. **Hop 1.** Every line of the top hybrid chunks is scored against the question's words, using IDF-weighted 6-character stem prefixes under French *and* English rules, so *présidait* matches *Président* and *chairs* matches *chaired*. Short numbers count too, so "lot 3" and "lot 6" differ.
+   - Entities on the best lines become **bridges**: "Salma Benjelloun – Gérante" matches *gérante*, so the bridge is Salma Benjelloun.
+   - On a long line, or across table cells, each word counts more the closer it is to the entity, and an exact stem counts more than a shared prefix. In "…représentée par son Directeur général M. X, et la société Y, représentée par sa Directrice générale Mme Z", *directrice générale* points to Z, not X.
+   - A table row is read cell by cell with its header ("Fonction: Directrice générale | Courriel: …"). A job title glued to a name is cut off ("James Whitfield Regional Sales Director" → James Whitfield).
+   - A name broken across a PDF line ("…Ms. Leila" / "Chaouch, and…") is read whole. If a matching line has no entity, the next line is used ("Le Président de la commission" / "M. Hicham EL OUAZZANI").
+   - **Signatures and bylines speak for their whole document.** For "who signed X", the last chunks of the top documents are read. A person in the signature block (after "Fait à…", "Signed in…", "حرر ب…", or on a "For the Supplier:" / "Pour le titulaire :" line) matches *signé / signed / وقع*. That person also inherits the words of the line that best describes the document ("l'avis d'attribution définitive"). A short byline naming a person ("Prepared by: S. Larbi", "Chair: …") inherits the same way.
+3. **Hop 2.** The chunks that mention a bridge are scored only on the part of the question that hop 1 did not use (*téléphone*, not *gérante*). The score combines lexical cover and dense similarity, plus a bonus when the chunk holds the asked type. That bonus scales with how rare the type is among the candidates, so names, which are everywhere, earn almost none.
+   - **Contact directories are scored on the bridge's own row.** One directory chunk lists 20–30 people, so 20–30 e-mails. The row naming the bridge, in any word order ("GARNIER Sophie" for Sophie Garnier), must hold the asked type for the full bonus. A row that repeats the words hop 1 used ("Directrice générale") is preferred.
+   - Directory rows with a surname in capitals and two given names ("BEN ACHOUR Mohamed Lamine") are recognised as one person.
+4. **The slot.** When top_k ≥ 3, the best *confident* hop-2 chunk that the fusion did not already put in the top k−1 takes the last slot. A chunk is confident if it holds a selective asked type (phone, amount, date, ID…) or covers at least half of the rest of the question.
+
+The response also returns `bridges` (label, type, weight), so an LLM agent can follow a bridge with a second query when one round is not enough. That is how a 3-hop question gets answered.
+
+### Languages
+
+| Layer | French | English | Arabic |
+|---|---|---|---|
+| Keyword index | Snowball French | Snowball English | normalisation + Light10 light stemmer |
+| Language choice | per chunk, from function words, French accents and elisions; tables fall back to the document's language | same | by script, word by word |
+| Questions | every word is searched under **both** Latin stems, so a question needs no language tag | same | every reading of an attached و / ب / ل |
+| Entities | French number, date and phone formats | `$1,250,000.00`, `January 12, 2026`, `03/25/2026` (US order when unambiguous), `+1 (555) 123-4567`, Ltd/LLC/PLC | Arabic-Indic digits, Maghreb and Mashriq month names, names after السيد / المهندسة…, companies after شركة / مؤسسة… |
+| Multi-hop cues | quel, combien, qui… | what, how much, who, when… | ما، كم، من، متى… |
+
+Arabic normalisation folds أ إ آ ٱ → ا, ة → ه, ى → ي, removes harakat and tatweel, and maps ٠–٩ / ۰–۹ to 0–9, identically for documents, questions and entity keys. Words with an attached و / ب / ل are indexed under both readings: "وزارة" is a word, "وتاريخ" is "and date".
+
+**Questions in one language, answers in another.** A passage in another language cannot share the question's words, so its missing keyword score is not evidence against it. Such passages receive keyword evidence equal to 0.8 × their dense score. That is scaled by how plausible a foreign-language answer is in this collection: the share of chunks in other languages, saturating at 20%. A French question over a French archive with two Arabic pages is left alone.
+
+Bilingual passages are tagged `mixed` and never get this boost, since they can match either way. On the multilingual dev set this took cross-lingual hit@5 from 0.60 to 0.73. For the rest, the caller can send `altQueries`: translations of the question from its own LLM.
+- **Keywords only, in their own language.** A translation into language L searches the keyword index, and only chunks written in L (or mixed) take its scores. Text in the question's own language is better judged by the question itself. The multilingual embedder already crosses languages, so alts do not search vectors (`alt_dense=False`).
+- **The keyword confidence is the best of the question's and its alts'.** An Arabic question over French text matches few keywords, so its own confidence is low; a French alt that matches well vouches for the keyword list.
+- **Send them freely.** Measured on the multilingual dev set, with my translations of every question into the two other languages:
+
+| Who gets `altQueries` | All @5 | Cross-lingual hit@5 / MRR | Multi-hop @5 |
+|---|---|---|---|
+| nobody | 0.793 | 0.73 / 0.54 | 0.62 |
+| every question (keywords only, the default) | **0.815** | 0.73 / **0.65** | **0.75** |
+| every question, also searching vectors (`alt_dense`) | 0.726 | 0.73 | 0.62 (semantic 0.88 → 0.50) |
+
+Translations move cross-lingual answers up (rank 3 → 1, 2 → 1) more often than they move them into the top 5. The remaining misses are also missed by the translated question on its own. On the third test set's 14 cross-lingual questions (defaults chosen on dev), translations gave hit@5 8 → 9, hit@10 10 → 11 and MRR 0.47 → 0.57.
+
+**Names written without a cue.** Arabic has no capital letters, so a bare name ("حضر الاجتماع أحمد بوزيان") is found by looking its 2–3-word spans up among the names the collection already knows from titled mentions ("السيد أحمد بوزيان"). Questions get the same lookup, so "ما هو هاتف أحمد بوزيان" or "ahmed bouziane phone" link the entity.
+
+**Translated names.** A line or table row holding one Latin and one Arabic name of the same kind links the two, e.g. "Atlas Grands Travaux S.A. / شركة الأطلس للأشغال الكبرى" or "BOUZIANE Ahmed | السيد أحمد بوزيان".
+
+**Translated company names, anywhere.** Company names are translated, not transliterated, so each organisation name also gets a **concept key** (`rag2g/concepts.py`):
+- **Common words** map through a trilingual lexicon of the words organisation names are made of (`rag2g/data/org_lexicon.tsv`: 993 concepts, written by an independent agent that never saw the test sets).
+- **Proper nouns** keep their consonant skeleton.
+- **Ignored:** word order, connectors, legal forms and generic "company" words.
+- **Example:** "Blue Valley Water Company", "Compagnie des Eaux de la Vallée Bleue" and "شركة مياه الوادي الأزرق" all become `concept:blue valley water`, and "Oasis Development Fund" = "صندوق الواحة للتنمية" = "Fonds de développement Oasis".
+- **When a key is made:** only when every word is resolved and at least one comes from the lexicon. Person names never get one ("سلمى" is a name here, not "peace").
+- **Bare mentions:** questions and untitled Arabic mentions are looked up by their 2–6-word spans.
+- **Gap:** a romanised word does not meet its translation ("Chergui" ≠ "الشرقي" = east).
+
+**Names across scripts.** Person names get a consonant-skeleton key that Arabic and Latin spellings share. Vowels, و ي ا ع, the article and doubled letters are dropped, and sound classes are merged (ش/ch/sh → s, ق/q/k → k, ح/ه/h → h, ث/th → t). So "Ahmed Bouziane" and "أحمد بوزيان" become the same graph node (`xlit:bzn hmd`), as do "EL OUAZZANI Idriss" and "إدريس الوزاني". Company names are usually *translated*, not transliterated ("Blue Rose" / "الورد الأزرق"), and are not linked this way.
+
+**Arabic PDFs.** There are two broken encodings in the wild, and both are repaired:
+- **Visual order** (doc 10 of the first test corpus): MuPDF reverses Arabic-Indic digit runs and spaced numbers, and expanding lam-alef ligatures swaps their letters.
+- **Logical order with each bidi run as its own "line"**: numbers inside an Arabic line, e.g. a phone `+212 5 37 88 14 35`, come out one group per line. Runs that touch on the same baseline are glued back; separate layout items keep a gap and stay apart, so French PDFs parse exactly as before.
+
+Arabic table cells, which come out in visual order, are flipped when word-shape evidence says so: the article starts words, and ة / ى end them.
+
+### Messy questions
+
+People type fast. Three things keep a sloppy question from missing:
+- **Typos.** A question word found nowhere in the index ("contrcat", "Northwnd", "exécutoin") is matched to index terms within one edit (two for long words), or to a stem that equals the start of the word.
+  - A correction counts only if the vector search, which typos barely disturb, has that term in its top 20 passages. Without this check, most "corrections" turned legitimate words that the corpus just doesn't use into unrelated ones ("talks" → "tank").
+  - On dev questions with two swapped-letter typos each, French dev went from 0.737 to 0.763 and the other sets stayed level. Clean questions are unchanged.
+- **Codes typed in lowercase** ("ex-007", "inv-1295") are also tried in capitals, and match only codes the collection already knows.
+- **Lowercase or bare names** are looked up among the names the collection knows (see "Names written without a cue" above).
+- **Accents** are folded in the index, so "realise" and "réalisé" search the same words. Questions without accents still lose a little on the vector side.
+
+**Doc-set questions follow aliases.** "Which documents mention Hydraulique du Nord Réseaux?" also lists the files that only say "HNR", or that write the name in another script. On the multilingual dev set, doc-set recall went from 0.92 to 0.97.
+
+### Scans and images: olmOCR first, Tesseract as fallback
+
+**Order of preference:**
+1. **olmOCR first.** It is the better OCR, especially for Arabic-Indic digits, photos and stamps. It is a 7B vision model that needs a GPU, so it runs outside rag2g, which indexes its output directly:
+   - olmOCR service JSON (`{"markdown": ...}` or `{"pages": [...]}`);
+   - olmOCR's native records (`{"text": ..., "attributes": {"pdf_page_numbers": ...}}`, `.json` or `.jsonl`), with page numbers kept;
+   - plain Markdown.
+2. **Tesseract inside rag2g as the fallback,** for scans that arrive without any OCR text.
+
+**How a caller follows that order:**
+- **Scans going to olmOCR:** upload them with `ocr=false` (CLI `--no-ocr`). rag2g skips Tesseract and reports the pages in `pages_without_text`. Send olmOCR's output when it is ready, with the same `doc_key`.
+- **Scans read by Tesseract:** they are tagged `"ocr": "tesseract"` in their metadata (see `GET .../documents`). Re-sending olmOCR's output with the same `doc_key` replaces them atomically.
+
+**The built-in fallback:** when the `tesseract` binary is present, rag2g reads text that only exists as pixels. The Docker image installs it with the Arabic, French and English models; build with `--build-arg OCR=0` to leave it out (~150 MB).
+- **Scanned PDF pages**: a page with an image and fewer than 40 characters of text is rendered at 300 dpi in greyscale and OCR'd. Pages with a real text layer never go through OCR, so native PDFs parse exactly as before.
+- **Images**: `.png .jpg .jpeg .tif .tiff .bmp`, one page per frame, so multi-page fax TIFFs work.
+- Tesseract runs as a separate process, one page at a time, with one thread. Its memory (~100–150 MB) is never added to the service's, and a crash or timeout (180 s) loses one page, not the service.
+- The ingest result reports `pages_ocr`. Without Tesseract, or with `RAG_OCR=off`, scanned pages are counted in `pages_without_text` as before, for OCR upstream.
+
+Measured in the container under `--memory=2g`, on six real-world scans (59 pages: a bilingual FR/AR certificate, a phone photo, a 3-page fax, scanned tables, a 45-page scan, an app screenshot):
+- the cgroup peaked at 800 MiB, page cache included;
+- OCR took 0.7–4 s per page;
+- French, Arabic, fax and screenshot questions all returned the right document first.
+
+Quality is that of Tesseract: good on clean print, poor on photos, handwriting, stamps and Arabic-Indic digits (see [limits](#8-known-limits-and-roadmap)). olmOCR output remains the better input when it exists.
+
+**Storage.** One folder per tenant and collection: `data/<tenant>/<collection>/index.sqlite` holds documents, chunks, FTS5, vectors, entities, mentions and aliases. `graph/*.npz` holds the derived graph, rebuilt lazily after writes; the cache key includes the build-rules version.
+
+**Why RAM stays flat.** Data lives in SQLite, not in Python objects. The OS page cache (reclaimable) holds hot pages; SQLite's own cache is capped at 32 MB and mmap at 128 MB.
+
+**Fusion.** Each signal's scores are min-max normalised, then combined as a weighted sum. Rank-only fusion (RRF) was tried first: it dropped exact-ID hits that topped BM25 by a wide margin but were absent from the vector list.
+
+## 3. Evaluation
+
+Corpus: 26 real-world business files (tender CPS/BPU, CVs, minutes, letters, a 45-page inventory, a ZIP pack, a DOCX). Native files go through our parsers; scans come in as olmOCR output.
+
+**Three question sets.** v0.1 was tuned and scored on the same 38 questions, so its numbers were optimistic.
+
+| Set | Questions | Written by | Use |
+|---|---|---|---|
+| `bench/questions.json` | 38 | the developer | development |
+| `bench/questions_heldout.json` | 45 | an independent agent that never saw the code or the first set | held out for one run, then used for development (it exposed overfitting) |
+| `bench/questions_test2.json` | 40 | a second independent agent | **final test: scored once, never tuned on** |
+
+The questions cover four kinds:
+- **lookup:** exact IDs and values;
+- **semantic:** paraphrases with no shared keywords;
+- **multi-hop:** the answer chunk does not contain the entity named in the question; test2 has ten 2-hop and five 3-hop questions;
+- **doc-set:** "which documents mention X", scored as document recall@10.
+
+Scores are hit@5 / MRR.
+
+**Final test (test2, 40 questions, untouched):**
+
+| Mode | Lookup | Semantic | Multi-hop | Doc-set | **All @5** |
+|---|---|---|---|---|---|
+| bm25 | 0.88 / 0.79 | 0.17 / 0.17 | 0.87 / 0.40 | 1.00 | 0.68 |
+| dense | 0.75 / 0.48 | 0.42 / 0.30 | 0.67 / 0.36 | 0.23 | 0.55 |
+| hybrid | 0.88 / 0.70 | 0.42 / 0.29 | 0.60 / 0.42 | 1.00 | 0.65 |
+| **graph** (default) | **0.88 / 0.79** | 0.42 / 0.28 | **0.73 / 0.50** | **1.00** | **0.70** (k=10: **0.82**) |
+| graph, v0.2 before multilingual work | 0.88 / 0.79 | 0.33 / 0.21 | 0.73 / 0.44 | 1.00 | 0.68 (k=10: 0.78) |
+| graph, v0.1-like setup* | 0.88 / 0.63 | 0.33 / 0.27 | 0.60 / 0.33 | 1.00 | 0.62 |
+| graph, granite-311m-r2 (v0.2 code) | 0.88 / 0.79 | 0.42 / 0.31 | 0.80 / 0.47 | 1.00 | 0.72 |
+
+\* The v0.1-era index (batched embeddings, no table captions), queried with the entity list and the bridge slot switched off.
+
+test2 was scored a second time, once, after the multilingual work, which was tuned on the dev sets only. It rose from 0.68 to 0.70 @5 and from 0.78 to 0.82 @10, so the language changes cost French nothing.
+
+**All three sets, graph mode @5, default model:**
+
+| Set | v0.1-like | Now |
+|---|---|---|
+| dev (38) | 0.81 | 0.95 |
+| held-out (45) | 0.70 | 0.78 |
+| **test2 (40)** | **0.62** | **0.70** |
+
+What these numbers mean, honestly:
+- **The gain that survives on unseen questions is about +6 points** (0.62 → 0.68 at k=5), mostly in multi-hop (0.60 → 0.73) and lookup ranking (MRR 0.63 → 0.79). Dev gained 14 points; most of that difference is overfitting, which is why the held-out and test sets exist.
+- **Ablations on test2:**
+  - The exact-entity list is worth +0.06 on multi-hop and +0.04 on doc-set.
+  - The bridge slot changed nothing on test2. It helped on dev (+0.25) and on held-out (+0.06), so it is kept, but its general value is unproven.
+- **Semantic paraphrase is the weakest category** (0.33 @5, 0.50 @10). The larger granite-311m-r2 helps (0.42) at 3.3× the ingestion time and ~670 MB peak.
+- **The fusion still under-uses the best signal per question type.** On test2, BM25 alone beats it on multi-hop (0.87 vs 0.73 @5). Two query-type-aware rules are in:
+  - BM25's weight shrinks when its best hit matches little of the question;
+  - "which documents…" questions are led by the entity list.
+
+  A general classifier that lets dense lead on paraphrases was not found without overfitting the dev sets.
+- **Use k=8–10 for LLM context.** At k=10, test2 multi-hop reaches 0.87 and overall 0.78, and the context stays within `maxContextChars`.
+
+### Arabic, English and cross-lingual
+
+Corpus: `bench/ml_corpus`, 28 fictional files about one water programme, written by an independent agent:
+- 10 English, 10 Arabic, 4 French and 4 mixed Arabic+French / Arabic+English files;
+- md, txt, docx, html, xlsx, csv and pdf, including Arabic PDFs;
+- Arabic-Indic digits, harakat, tatweel, Maghreb and Mashriq month names, and deliberate spelling variants (أحمد / احمد, القادري / القادرى).
+
+The same agent wrote 45 dev and 75 test questions. Cross-lingual questions are asked in one language with the answer in another.
+
+**Final test (75 questions, untouched), hit@5 / MRR:**
+
+| Mode | Lookup | Semantic | Multi-hop | Cross-lingual | Doc-set | **All @5** | Arabic | English | French→other |
+|---|---|---|---|---|---|---|---|---|---|
+| bm25 | 1.00 / 0.89 | 0.60 / 0.46 | 0.36 / 0.25 | 0.12 / 0.04 | 0.68 | 0.48 | 0.51 | 0.55 | 0.11 |
+| dense | 0.80 / 0.50 | 0.73 / 0.66 | 0.43 / 0.21 | 0.52 / 0.33 | 0.62 | 0.61 | 0.62 | 0.67 | 0.33 |
+| hybrid | 1.00 / 0.82 | 0.73 / 0.62 | 0.36 / 0.25 | 0.52 / 0.21 | 0.81 | 0.65 | 0.61 | 0.78 | 0.33 |
+| **graph** | **1.00 / 0.78** | **0.80 / 0.58** | **0.43 / 0.25** | 0.44 / 0.22 | **0.81** | **0.65** (k=10: **0.76**) | 0.61 | 0.78 | 0.33 |
+
+The dev set scored 0.77 @5, so part of what was tuned there did not carry over. Honest reading:
+- **Within one language it works.** English and Arabic lookups score 1.00, semantic 0.80.
+- **Multi-hop** is 0.43 @5 and 0.71 @10. The chains here often cross languages: the bridge is found in an English contract, the answer sits in a French or Arabic file.
+- **Cross-lingual questions depend on the embedding model.** Keyword search cannot match "cement" to "ciment" to "الإسمنت". In graph mode the same-language keyword hits push the answer down (0.44 vs 0.52 for dense alone; 0.60 @10). Use k=10 for such corpora; query translation by the agent's LLM is the real fix.
+- What fixed what on the dev set (graph @5):
+  - Arabic PDF repair and the multilingual extractor: 0.69;
+  - caps-first and transliterated names with the title-case filter: multi-hop 0.25 → 0.62, all 0.75;
+  - doc-set intent and max-normalised entity list: 0.77.
+
+Memory and speed are the same as for French: the 28 files ingest in 8 s with a 329 MB peak working set, and graph queries take ~17 ms.
+
+### Third test set, after the last round of work
+
+The ML test above was spent, so the last round of work (cross-language evidence, bare and lowercase names, translated company names, `altQueries`, the topic overview, doc-set intent) had nothing honest left to measure on. A third independent agent wrote a new corpus and questions that nobody tuned on: `bench/corpus3`, 24 files about a fictional regional hospital network.
+- 8 French, 6 English, 6 Arabic and 4 bilingual files; docx, pdf (2 Arabic, 1 bilingual), md, txt, html, xlsx, csv.
+- Names spelt differently between files (Leila / Layla Tazi, Youssef El Amrani / Yousef Al-Amrani), surnames in capitals first, companies named in Arabic in some files and in English or French in others, Arabic-Indic digits.
+- 70 questions, 14 per category, asked in French (25), English (23) and Arabic (22).
+
+**Scored once, hit@5 / MRR:**
+
+| Mode | Lookup | Semantic | Multi-hop | Cross-lingual | Doc-set | **All @5** | **All @10** | Arabic | English | French |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bm25 | 0.93 / 0.80 | 0.71 / 0.58 | 0.29 / 0.10 | 0.07 / 0.07 | 0.68 | 0.54 | 0.61 | 0.57 | 0.44 | 0.59 |
+| dense | 0.93 / 0.79 | 0.71 / 0.55 | 0.36 / 0.18 | **0.64** / 0.50 | 0.65 | 0.66 | 0.74 | 0.60 | 0.65 | **0.72** |
+| hybrid | 0.93 / 0.82 | 0.71 / 0.58 | 0.43 / 0.18 | **0.64** / 0.41 | 0.75 | 0.69 | 0.75 | 0.74 | 0.62 | **0.72** |
+| **graph** | 0.93 / 0.76 | 0.71 / 0.58 | **0.50** / 0.21 | 0.57 / 0.47 | **0.79** | **0.70** | **0.81** | **0.77** | **0.66** | 0.68 |
+
+At k=10, graph mode reaches lookup 1.00, multi-hop 0.79 and cross-lingual 0.71. Compared with the ML test, Arabic rose from 0.61 to 0.77 and cross-lingual from 0.44 to 0.57. These are different corpora, so the comparison is indicative only.
+
+The 21 graph misses at k=5 fall into three groups:
+- **Right document, wrong chunk (11).** The answer is in a retrieved file but in a chunk ranked 6th or lower. At k=10 most of them are found.
+- **Doc-set lists that miss files in the other script (10 questions).** A Latin name such as "Blue Cedar" or "Nimbus" is not linked to an Arabic file that writes it only as الأرز الأزرق / نيمبوس, unless a bilingual line pairs the two names somewhere. Person names cross scripts better, because they get a transliteration key.
+- **The second hop to a contact directory (5).** For example, "the email of the coordinator named in the grant agreement". The first hop is found and the name is in `bridges`, but the directory row ranks lower. One more query by the agent, using the name in `bridges`, answers these.
+
+Graph mode is slightly behind dense search on cross-lingual questions (0.57 vs 0.64 @5): same-language keyword hits still push some answers down. Translations in `altQueries` written by the agent's LLM raise it to 9/14 @5 and 11/14 @10 (see [Languages](#languages)).
+
+### Fourth test set (v0.3 final)
+
+All three earlier test sets had been used, so a fourth independent agent wrote `bench/corpus4`: 26 files about a fictional tramway authority.
+- 8 French, 6 English, 6 Arabic and 3 bilingual files; pdf (2 Arabic), docx, xlsx, **pptx, json, zip**, csv, html, md, txt.
+- **3 scans**: an image-only PDF, a JPEG letter, and a 2-page French/Arabic TIFF, rasterised with slight rotation and noise.
+- Organisations named in Arabic in some files and in French or English in others; people spelt several ways.
+
+It also wrote 84 questions, including a new **noisy** category (typos, missing accents, lowercase names, Arabic spelling variants), and its own translations of every question for `altQueries`.
+
+The lexicon above was written by a separate agent that never saw this set. I did see this set's organisation names in the corpus agent's report, which is why I did not write the lexicon myself.
+
+**Scored once, in the Docker image under `--memory=2g --cpus=2`**, with the scans OCR'd by the built-in Tesseract. Hit@5 / MRR:
+
+| Mode | Lookup | Semantic | Multi-hop | Cross-lingual | Noisy | Doc-set | **All @5** | **All @10** | Arabic | English | French |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bm25 | 0.93 / 0.89 | 0.79 / 0.58 | 0.29 / 0.18 | 0.14 / 0.03 | 0.93 / 0.61 | 0.56 | 0.61 | 0.69 | 0.64 | 0.52 | 0.66 |
+| dense | 0.79 / 0.67 | 0.79 / 0.62 | 0.36 / 0.08 | 0.71 / 0.46 | 0.71 / 0.57 | 0.59 | 0.66 | 0.75 | 0.66 | 0.63 | 0.68 |
+| hybrid | 0.93 / 0.80 | 0.79 / 0.59 | 0.43 / 0.12 | 0.79 / 0.45 | 0.93 / 0.58 | 0.76 | 0.77 | 0.82 | 0.81 | 0.77 | 0.73 |
+| **graph** | 0.93 / 0.73 | **0.86** / 0.70 | **0.50** / 0.13 | **0.79** / 0.45 | **0.93** / 0.57 | **0.85** | **0.81** | **0.86** | **0.86** | **0.79** | **0.77** |
+| graph + translations | 0.93 / 0.73 | 0.79 / 0.65 | 0.57 / 0.19 | 0.79 / **0.58** | 0.93 / 0.55 | **0.87** | **0.81** | **0.90** | 0.83 | 0.83 | 0.78 |
+
+At k=10, graph mode with translations gets multi-hop to 0.86, cross-lingual to 0.86 and noisy to 1.00.
+
+The 26 files ingest in 19 s, including OCR of the 3 scans. The container peaked at 848 MiB (page cache and OCR included), and graph queries take ~17 ms.
+
+What still fails at k=5 (graph):
+- **The second hop into a contact directory (6 multi-hop questions).** The directory comes up, or ranks 5th, but not the right row. This is the main remaining weakness.
+- **Doc-set lists (7 questions) miss 1–4 files each.** These are mostly files that name the entity only in another script, or only inside a spreadsheet or a scan.
+- **Right document, wrong chunk (7).** Most are found at k=10.
+- **Scans: 3 of 5 scan-only questions found.** One miss is the right scan with the wrong chunk. The other is an Arabic question whose answer is only in the French scan.
+
+Reproduce (needs Tesseract for the scans, hence Docker):
+```
+docker run --rm --memory=2g --cpus=2 -v "<repo>/bench:/app/bench:ro" rag2g:dev sh -c \
+  "python bench/ingest_corpus.py c4 && python bench/evaluate.py c4 5 --questions=bench/questions_c4_test.json \
+   && python bench/evaluate.py c4 10 graph --questions=bench/questions_c4_test.json --alts=bench/questions_c4_alts.json"
+```
+
+### Fifth test set (multi-hop, v0.3.1)
+
+The fourth set showed that the second hop into a contact directory was the main weakness. A fifth independent agent wrote `bench/corpus5`: 18 files about a fictional university-hospital building project and its research grants.
+- **3 contact directories in different shapes:** a 27-person bilingual xlsx, a supplier CSV, and a "Points de contact" table inside a Word file. Some people appear in two of them.
+- People named by role in running text, signature blocks, bylines and committee minutes, often in another form than in the directories: initial + surname, Arabic script only, another transliteration, a name broken across PDF lines.
+- 48 questions: **30 multi-hop** (22 two-hop, 8 three-hop; 20 end in an e-mail or phone number), 10 lookup and 8 semantic as regression checks. A third are asked in another language than the documents that hold the facts.
+
+**Scored once with the code frozen**, graph mode, hit@5. The v0.3 bridge code ran on the same index:
+
+| Code | Multi-hop | All | With translations: multi-hop | All |
+|---|---|---|---|---|
+| v0.3 | 0.63 (19/30) | 0.75 | 0.70 | 0.79 |
+| **v0.3.1, sealed** | **0.67 (20/30)** | **0.77** | **0.73** | **0.81** |
+
+The honest gain on unseen questions is therefore small: +1 question, with or without translations. Lookup (1.00) and semantic (0.88) did not move.
+
+The set was then used for diagnosis, so the numbers below are **not** sealed:
+- 4 misses reached the right directory but the wrong chunk, or never found the person. Two causes were general: initials ("S. Larbi") were not treated as a person's name, and the "Prepared by" byline did not inherit the document's description.
+- Matching hop-1 lines with the translations (`alt_bridge`), rejected in v0.3, now helped (+3) and changed nothing on the other sets, so it is on.
+
+| Multi-hop hit@5, same local indexes | v0.3 | v0.3.1 | v0.3.1 with translations |
+|---|---|---|---|
+| Fifth set (30) | 0.63 | 0.70 | **0.87** |
+| Fourth set (14; scans not OCR'd locally) | 0.57 | **0.79** | **0.86** |
+| Third set (14) | 0.50 | 0.57 | 0.57 |
+| ML dev (8) | 0.62 | **0.75** | 0.62 |
+| French dev (8) / held-out (18) | 1.00 / 0.72 | 1.00 / 0.72 | – |
+
+Whole sets with no translations: ML dev 0.798 → **0.820**, French dev 0.947 and held-out 0.778 unchanged, fourth set 0.78 → 0.81 locally. With translations, ML dev drops 0.798 → 0.775, from one multi-hop question that now ties between two signatories. Graph queries take 23 ms p50 on these corpora, and 302 ms p50 / ~540 ms max at 200k chunks (285 / ~550 before).
+
+Reproduce:
+```
+python bench/ingest_corpus.py c5          # collections named c5* use bench/corpus5
+python bench/evaluate.py c5 5 graph --questions=bench/questions_c5_test.json
+python bench/evaluate.py c5 5 graph --questions=bench/questions_c5_test.json --alts=bench/questions_c5_alts.json
+```
+
+Reproduce the third set:
+```
+python bench/ingest_corpus.py c3          # collections named c3* use bench/corpus3
+python bench/evaluate.py c3 5 --questions=bench/questions_c3_test.json
+python bench/ingest_corpus.py ml          # collections named ml* use bench/ml_corpus
+python bench/evaluate.py ml 5 --questions=bench/questions_ml_test.json
+python bench/ingest_corpus.py dev
+python bench/evaluate.py dev 5 bm25 dense hybrid graph --questions=bench/questions_test2.json
+python bench/evaluate.py dev 5 graph --bridge_slot=0 --w_entity=0       # ablations: any QueryOptions field
+python bench/run_capped.py 1024 -- <absolute path to python> bench/ingest_corpus.py dev   # hard memory cap
+```
+
+## 4. Scale
+
+`bench/scale_test.py` inserts N synthetic chunks. The text is sampled from the corpus plus unique IDs, companies and amounts, which grows the graph realistically.
+
+The vectors are **mixes of two real chunk embeddings plus noise**, so the vector space is clustered like real data. That makes binary-vs-exact recall meaningful; v0.1 used random vectors. Queries use the real embedder and the 83 dev and held-out questions. Ingestion speed is not part of this test.
+
+Results at **200,000 chunks** (400 docs, 422k entities, 3.7M graph edges, 653 MB on disk). The whole run is **under a hard 2048 MB cap** (Windows Job Object):
+
+| Phase | Memory | Time |
+|---|---|---|
+| Inserting 200k chunks | RSS **flat at 267–269 MB** from 20k to 200k chunks | 299 s (synthetic vectors, regex extraction included) |
+| Graph build | 469 MB peak working set | 5–7 s |
+| Insert + graph + all query modes | **peak committed 438 MB**; graph + queries alone: 421 MB | exit 0 |
+
+Query latency at 200k chunks:
+
+| Mode | p50 | max |
+|---|---|---|
+| bm25 | 15 ms | 202 ms |
+| dense | 147 ms | 274 ms |
+| hybrid | 159 ms | 293 ms |
+| graph (with entity list + bridge step) | **262 ms** | 420 ms |
+
+The first 200k run measured graph p50 at 1,087 ms. The bridge step was letting entities mentioned in up to 2% of the corpus (4,000 chunks) through, and was re-stemming ~1,800 hop-2 candidates per query. Two changes fixed it:
+- bridge entities are capped at 50 mentions, with at most 300 hop-2 candidates;
+- token stemming is cached.
+
+Neither change affects the small corpus: the three question sets give identical scores.
+
+**Tried and removed in the last round** (each measured on the dev sets only):
+
+| Idea | Result | Decision |
+|---|---|---|
+| Cross-encoder reranker (gte-multilingual-reranker-base, int8 ONNX, 341 MB) | Reordering the top 20 gained +1, +2 and +1 questions on the three dev sets. It costs ~70 ms per passage (~1.5 s per query on 2 threads) and ~600 MB of RAM. | Not worth a third of the memory budget |
+| Boost for candidates holding the asked type (phone, amount…) | Lower at every weight: ML multi-hop 0.62 → 0.50, French semantic 0.88 → 0.82 | Removed |
+| Matching multi-hop lines with the translations too | v0.3: multi-hop 0.75 → 0.50. After the v0.3.1 hop-1 changes: fifth set +3 multi-hop questions, other sets unchanged | **On** since v0.3.1 (`alt_bridge`) |
+| Boosting people as bridges for e-mail / phone questions, penalising document codes | No measurable effect on any multi-hop set | Removed (v0.3.1) |
+| Folding accents before stemming | Accent-less questions hit the same stems, but nothing measurable was gained, and one held-out question was lost | Reverted |
+| Matching company names across scripts by embedding their labels | Cosines cluster at 0.73–0.85; "نورثفيلد التجاري" (Northfield Commercial) is a mutual best match for "Northwind" | Replaced by concept keys |
+
+**Tried and removed: a 1-bit vector pre-filter.** It used sign codes centred on the collection mean, a hamming scan in sqlite-vec, then int8 rescoring. At 200k it reached a recall of only 0.34 against exact search, and was **not faster** (87 vs 129 ms). sqlite-vec's brute-force scan is dominated by per-row overhead, not distance arithmetic, so 8× smaller vectors buy nothing.
+
+**Re-measured after the multilingual work** on the same 200k collection, under the same hard 2 GB cap, with the 83 dev and held-out questions:
+- query p50 / max: bm25 24 / 193 ms, hybrid 171 / 367 ms, graph 275 / 532 ms. After the v0.3 final round, re-measured: hybrid 179 / 368 ms, graph 285 / ~550 ms. Typo checks cost 10–80 ms, only for questions with words absent from the index;
+- the first question with a detectable language counted the chunks per language by reading every chunk row: up to 7.5 s on a cold 200k collection. An index on the language column made it an index-only count of 28 ms;
+- peak committed memory: 327 MB;
+- the topic overview: 21.6 s once, then cached, 369 MB peak committed.
+
+Query terms found in more than half of the chunks ("2026" in a tender archive) are now left out of the FTS query above 2,000 chunks. BM25 gives them zero weight anyway, but scanning their postings cost ~90 ms each at 200k.
+
+How the system scales:
+- **RAM stays flat** as the corpus grows: data stays in SQLite and the OS page cache.
+- **Query time grows linearly.** Vector search is an exact int8 scan, about 0.7 ms per 1,000 chunks, so ~0.7 s at 1M chunks. That is acceptable next to LLM generation time.
+- **The graph is rebuilt in full** after writes. Its transient peak grows by about 1 KB per edge.
+- **Practical ceiling inside 2 GB: about 1M chunks per collection.** Typical collections (one per agent, team or project) are far below that.
+- Beyond that, the next steps are:
+  - a real ANN index (sqlite-vec's DiskANN is still pre-release);
+  - incremental graph updates.
+
+## 5. Quick start
+
+```bash
+pip install .                                          # from this folder (or: pip install -r requirements.txt)
+rag2g download-model                                   # optional: ~98 MB, resumable; else on first run
+
+rag2g ingest --collection docs ./my_folder
+rag2g query  --collection docs "Quel est le montant du marché 17/ARIN/2026 ?"
+rag2g query  --collection docs "who knows Kubernetes?" --files "cv_*"   # only some files
+rag2g serve  --port 8090                               # HTTP API + web UI, one worker
+rag2g mcp                                              # MCP server on stdio
+```
+In a source checkout, `python -m rag2g …` works the same and keeps data in `./data`, models in `./models`.
+
+**Web UI.** Open `http://127.0.0.1:8090/` once the server runs:
+- **Upload.** Drag and drop files, or a ZIP of a folder. Each file shows upload progress, then its pages, passages, entities and OCR'd pages once indexed.
+- **Search.** One bar for French, English or Arabic questions. Pick the mode (Graph, Hybrid, Keyword, Semantic) and the number of results. Optionally add other phrasings or translations of the question.
+- **Results.** Each passage comes with:
+  - its file, page and section;
+  - the query words highlighted, accent- and Arabic-insensitive;
+  - which signals found it, with their rank;
+  - its entities, which can be clicked to search them.
+- **"How the answer was found".** A small graph from the question, through the entities it names and the people or organisations found by multi-hop, to the files.
+- **Source viewer.** Opens the cited PDF page as an image with the passage highlighted on it. The server renders the page with PyMuPDF, so no PDF viewer is needed. Images and text files open as they are; Office files can be downloaded.
+- **Topics.** Before the first search, the collection's main topics are listed (from `/overview`).
+- **Links.** `/?col=docs&q=…&open=1` runs a search on load and opens the source of result #1. `/?tenant=bench` browses another tenant.
+
+To make this possible, uploads through the API keep a copy of the original file next to the index (`<collection>/files/`). The copy is on disk only; `RAG_KEEP_FILES=0` turns it off. Files indexed from the command line have no copy, so their results show the passage only.
+
+Docker, sized for `--memory=2g`. The image is on Docker Hub as [`medev2002/rag2g`](https://hub.docker.com/r/medev2002/rag2g):
+```bash
+docker run --memory=2g -p 8090:8090 -v rag2g-data:/data -e RAG_SERVICE_TOKEN=change-me medev2002/rag2g
+# or build it yourself from this folder:
+docker build -t rag2g . && docker run --memory=2g -p 8090:8090 -v rag2g-data:/data rag2g
+```
+Validated on 2026-12-20 with `--memory=2g --cpus=2`. The image is a 333 MB download (1.26 GB unpacked), model and Tesseract OCR included, and runs as non-root uid 10001.
+
+| Step | Result |
+|---|---|
+| Idle after start | 341 MiB |
+| Whole 26-file corpus uploaded through the API | 41 s (the 45-page inventory alone: 25 s) |
+| cgroup memory peak during ingest and queries (anonymous + page cache) | **541 MiB**; process peak 537 MB |
+| After ingest | anonymous 246 MiB + page cache 72 MiB |
+| Query latency | 16–24 ms |
+| Request without the token | 401 |
+
+Re-validated after the multilingual work, with the same limits. Six Arabic, English, French and mixed files (two Arabic PDFs, a bilingual XLSX) were uploaded, then queried in Arabic and English: the answers were correct, process peak 491 MB, 290 MiB afterwards, 14–36 ms per query.
+
+The Linux container shows ~100 MB more idle memory than Windows (glibc arenas, ONNX Runtime build), still a quarter of the limit.
+
+## 6. HTTP API
+
+Every `/v1/*` call carries two headers:
+- `Authorization: Bearer <RAG_SERVICE_TOKEN>` when the token is set.
+- `X-Tenant-Id: <tenant>`. Each tenant gets its own data folder.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/health` | status, RSS, peak, model |
+| POST | `/v1/collections/{c}/documents` | multipart `file`, optional `doc_key`, `metadata` (JSON), `force`. Same `doc_key` replaces atomically; identical content returns `unchanged`. Form field `ocr` (default `true`): `false` skips the built-in Tesseract, so scans come back in `pages_without_text` for olmOCR. Otherwise scanned pages and images are read by Tesseract when it is installed (`pages_ocr`, metadata `"ocr": "tesseract"`). olmOCR JSON, `.jsonl` and Markdown are indexed directly. |
+| GET | `/v1/collections/{c}/documents` | list documents |
+| DELETE | `/v1/collections/{c}/documents/{doc_key}` | remove one document (chunks, vectors, entities, aliases) |
+| GET / DELETE | `/v1/collections/{c}` | stats / drop collection |
+| GET | `/v1/collections` | list the tenant's collections |
+| POST | `/v1/query` | `{"collection","query","topK":5,"mode":"graph","maxContextChars":6000,"maxPerDoc":3,"altQueries":[],"files":[]}`. `files`: glob patterns on file names (or doc keys) to search only some files, e.g. `["cv_*"]`. `altQueries`: up to 4 translations of the question from the agent's LLM, into the collection's other languages (see [Languages](#languages)). |
+| GET | `/v1/collections/{c}/documents/{doc_key}/file` | the original uploaded file (PDF, images and text inline, other types as a download; never rendered as HTML) |
+| GET | `/v1/collections/{c}/documents/{doc_key}/page/{n}.png?hl=…` | page *n* of a kept PDF as a PNG, the lines of `hl` (a cited passage) highlighted; headers `X-Page-Count`, `X-Highlights`, `X-Highlight-Top` |
+| GET | `/` | the web UI |
+| GET | `/v1/collections/{c}/overview?topics=8` | the main topics: k-means over chunk vectors, each topic with distinctive words, entities, main documents and two central passages. No LLM; cached until the collection changes. 0.3 s for 200 chunks, 22 s for 200k (bounded memory: 20k-chunk sample). |
+
+The query response includes:
+- `context`: a citation-numbered block to paste into the prompt, e.g. `[1] doc.pdf — p. 3 — Doc > Section⏎text…`;
+- `chunks[]`: doc, pages, section, text, score, per-signal ranks (`bm25`, `dense`, `graph`, `entity`, `bridge`) and entities;
+- `entities[]`: the query entities the graph linked;
+- `bridges[]`: entities linked to the question by the best-matching lines. An agent can re-query with one of them, e.g. "téléphone de Salma Benjelloun";
+- `overview[]`: only for questions about the whole collection ("what are the main topics?", "de quoi parlent ces documents ?", "ما هي المواضيع الرئيسية؟"). The `context` then starts with the topic map;
+- `took_ms`.
+
+## 7. Configuration
+
+| Env | Default | Meaning |
+|---|---|---|
+| `RAG_DATA_DIR` | `./data` in a source checkout, else `%LOCALAPPDATA%\rag2g\data` / `~/.local/share/rag2g/data` | where collections live |
+| `RAG_MODELS_DIR` / `RAG_EMBED_MODEL` | `./models` (checkout) or next to the data folder / `granite-97m-r2` (downloaded on first run) | embedding model folder; `granite-311m-r2` = better semantic recall, 3.3× slower ingestion, ~670 MB peak. A collection must be re-indexed to change model. |
+| `RAG_SERVICE_TOKEN` | *(empty = no auth)* | bearer token |
+| `RAG_MEMORY_LIMIT_MB` | `0` (off) | refuse new uploads (503) above 85% of this RSS |
+| `RAG_MAX_UPLOAD_MB` | `100` | upload size cap |
+| `RAG_TENANT` / `RAG_COLLECTION` | `default` / *(auto)* | MCP server: tenant, and default collection when the agent does not name one |
+| `RAG_KEEP_FILES` | `1` | keep a copy of each uploaded file for the web UI's source viewer (`0` = index only) |
+| `RAG_THREADS` | min(2, CPUs) | ONNX intra-op threads per embedding run |
+| `RAG_EMBED_PARALLEL` | min(8, CPUs / threads) | embedding runs in flight (shared weights). In containers `os.cpu_count()` sees the host: the Dockerfile sets 2. |
+| `RAG_EMBED_MAX_TOKENS` | `512` | truncation |
+| `RAG_SPACY_MODEL` | *(empty)* | optional spaCy NER on top of regex (e.g. `fr_core_news_sm`); not needed by default |
+| `RAG_OCR` / `RAG_TESSERACT` | *(on if found)* / `tesseract` on PATH | `off` disables OCR of scans and images; path to the binary |
+| `RAG_OCR_LANGS` / `RAG_OCR_DPI` | `ara+fra+eng` / `300` | Tesseract models (only installed ones are used); render resolution for scanned PDF pages |
+
+Retrieval knobs are `QueryOptions` fields in `rag2g/engine.py`: weights `w_bm25`, `w_dense`, `w_graph`, `w_entity`, `w_bridge`, plus `bridge_slot`, `max_per_doc`, `bm25_confidence`, `docset_intent`, `candidates` and others.
+
+**Re-index after upgrading.** Collections built before the multilingual text format (`TEXT_FORMAT = "2"`) still answer, but log a warning: their keyword index lacks Arabic normalisation and English stems.
+
+## 8. Known limits and roadmap
+
+- **Semantic paraphrase in French** is the weakest category: 0.42 @5 on test2. granite-311m-r2 helps where ingestion volume allows.
+- **Cross-lingual questions** rely on the embedding model, a boost for other-language chunks, and optional translations in `altQueries`. Results:
+  - third test set: 0.57 @5 / 0.71 @10;
+  - fourth test set: 0.79 @5, and 0.86 @10 with translations.
+  - Use k=10 when questions and documents are often in different languages.
+- **Arabic names** are recognised after an honorific (السيد، المهندسة، الدكتور…), or bare once the collection knows them from such a mention. A name that never appears with a title is not found as an entity; keyword and dense search still find its text.
+- **Translated company names** link through concept keys when every word is in the lexicon or is a proper noun. A name with a word the lexicon lacks, or a romanised adjective ("Chergui" vs "الشرقي"), stays unlinked unless a bilingual line pairs the two forms. Doc-set lists are still the second-largest source of misses (fourth test set: 0.85 doc recall).
+- **Bilingual PDF lines** that interleave a French and an Arabic column on the same baseline still come out mixed.
+- **Multi-hop** is still the weakest category. Sealed fifth set: 0.67 @5 (0.73 with translations); after fixing what it revealed, 0.70 / 0.87. The remaining failures:
+  - the deciding document is in another language and no translation is sent: hop 1 matches words, so "won lot 3" does not meet "Attributaire". Send `altQueries`;
+  - 3-hop chains, where one round finds only the first bridge. An agent that follows `bridges` with a second query answers these;
+  - near-ties between two people on the same line.
+  A relation pass through the agent's LLM on the core chunks (the KET-RAG idea) remains the next step.
+- **Ingestion speed.** 13–16 chunks/s with the 97m model on this 16-thread CPU; the 2-CPU container took 41 s for the corpus. Ingestion is a background job: it costs time, not memory.
+- **Graph rebuilds are full.** This is fine to 1M chunks per collection; incremental updates would be needed beyond that.
+- **Global questions** are answered from a topic map built without an LLM. It describes topics, it does not summarise them: the agent's LLM writes the summary from it.
+- **Built-in OCR is basic.** Tesseract reads clean scans and faxes well in all three languages. It is weak on photos, handwriting and stamps, and it misreads **Arabic-Indic digits** in scans: "١٢/١١/٢٠٢٦" came out as "١7/١١/7١55". The more accurate "best" models did no better. For such documents, send olmOCR output instead.
+- **OCR is slow** on CPU: ~3.7 s per dense page with one thread, so a 45-page scan takes ~3 minutes, inside the upload request. Run large scan batches as a background job.
+
+## License
+
+MIT, see the `LICENSE` file.

@@ -1,0 +1,1075 @@
+[
+ {
+  "id": "c4-fr-01",
+  "q": "Quel est le montant TTC du marché du lot 3 (alimentation électrique) de la ligne T1 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "97 300 000"
+  ],
+  "docs": [
+   "fr01"
+  ]
+ },
+ {
+  "id": "c4-fr-02",
+  "q": "Pendant quelle période de l'année est-il interdit de déboiser les rives de la rivière que franchit le tram ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "1er mars et le 30 juin"
+  ],
+  "docs": [
+   "fr04"
+  ]
+ },
+ {
+  "id": "c4-fr-03",
+  "q": "Quelle est l'adresse e-mail de la personne qui a signé l'avis d'attribution définitive des marchés de la ligne T1 ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "m.benachour@artt.tl"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-fr-04",
+  "q": "Quelle est la marge appliquée au-dessus de l'EURIBOR pour le prêt de la BMD finançant le tramway ?",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "expect": [
+   "0.85%"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c4-fr-05",
+  "q": "Quels documents mentionnent la Compagnie d'Assurances L'Olivier ?",
+  "cat": "docset",
+  "lang": "fr",
+  "docs_all": [
+   "ar02",
+   "fr08",
+   "mx01"
+  ]
+ },
+ {
+  "id": "c4-fr-06",
+  "q": "c koi le numero du recepisse de consignation pour la parcelle de mme el amrani",
+  "cat": "noisy",
+  "lang": "fr",
+  "expect": [
+   "CONS-2025-0457"
+  ],
+  "docs": [
+   "sc03"
+  ],
+  "scan": true
+ },
+ {
+  "id": "c4-fr-07",
+  "q": "Combien d'heures de conduite sur simulateur comprend la formation des conducteurs du tramway ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "60 h"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c4-fr-08",
+  "q": "Combien de remarques les habitants ont-ils formulées lors de la consultation du public sur le projet ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "412 observations"
+  ],
+  "docs": [
+   "fr04"
+  ]
+ },
+ {
+  "id": "c4-fr-09",
+  "q": "Quel assureur couvre le titulaire du lot matériel roulant, et sous quel numéro de police ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "PH-TRP-24-5531"
+  ],
+  "docs": [
+   "fr08",
+   "sc02"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-fr-10",
+  "q": "Quel objectif de disponibilité mensuelle est fixé pour les valideurs embarqués dans le contrat de niveau de service de la billettique ?",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "expect": [
+   "99.0%"
+  ],
+  "docs": [
+   "en02",
+   "en04"
+  ]
+ },
+ {
+  "id": "c4-fr-11",
+  "q": "Quels documents mentionnent Mme Elena Varga ?",
+  "cat": "docset",
+  "lang": "fr",
+  "docs_all": [
+   "ar06",
+   "en01",
+   "en03",
+   "fr02",
+   "mx01"
+  ]
+ },
+ {
+  "id": "c4-fr-12",
+  "q": "salaire brut conducteur stagiaire tram taldra pendant la formation combien",
+  "cat": "noisy",
+  "lang": "fr",
+  "expect": [
+   "4 850"
+  ],
+  "docs": [
+   "fr03",
+   "ar04"
+  ]
+ },
+ {
+  "id": "c4-fr-13",
+  "q": "Quel est le numéro de l'appel d'offres international lancé pour les marchés de la ligne T1 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "AOI-T1-2023-07"
+  ],
+  "docs": [
+   "fr01"
+  ]
+ },
+ {
+  "id": "c4-fr-14",
+  "q": "Quelle part du coût de formation de la première vague de conducteurs sera prise en charge par un fonds ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "35 % seront remboursés"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c4-fr-15",
+  "q": "Quel est le numéro de téléphone du chef de mission du maître d'oeuvre qui a signé l'ordre de service n° 14 ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "31 71 05 50"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-fr-16",
+  "q": "Combien coûte la carte Mouja elle-même ?",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "expect": [
+   "بثمن 15"
+  ],
+  "docs": [
+   "ar05"
+  ]
+ },
+ {
+  "id": "c4-fr-17",
+  "q": "Quels documents parlent de M. Ahmed Bensalem ?",
+  "cat": "docset",
+  "lang": "fr",
+  "docs_all": [
+   "ar01",
+   "ar03",
+   "en05",
+   "fr02",
+   "fr05",
+   "fr06",
+   "sc01"
+  ]
+ },
+ {
+  "id": "c4-fr-18",
+  "q": "nom de l'expert mandate par l'assureur pour la rame 07 abimee au port",
+  "cat": "noisy",
+  "lang": "fr",
+  "expect": [
+   "Brennan Loss Adjusting"
+  ],
+  "docs": [
+   "sc02"
+  ],
+  "scan": true
+ },
+ {
+  "id": "c4-fr-19",
+  "q": "À quelle date et à quelle heure le constat contradictoire de l'état des lieux du tronçon suspendu était-il fixé ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "9 h 00"
+  ],
+  "docs": [
+   "sc01"
+  ],
+  "scan": true
+ },
+ {
+  "id": "c4-fr-20",
+  "q": "Quel niveau de bruit maximal est attendu la nuit devant les habitations une fois le tram en circulation ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "58 dB(A)"
+  ],
+  "docs": [
+   "fr04"
+  ]
+ },
+ {
+  "id": "c4-fr-21",
+  "q": "Quel montant total d'indemnité le juge a-t-il fixé pour la parcelle dont le contentieux a provoqué la suspension des travaux du lot 1 ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "4 575 000"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-fr-22",
+  "q": "Quel est le plafond de la responsabilité civile envers les tiers dans la police tous risques chantier de la ligne T1 ?",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "expect": [
+   "60 000 000"
+  ],
+  "docs": [
+   "ar02"
+  ]
+ },
+ {
+  "id": "c4-fr-23",
+  "q": "Quels documents mentionnent le Centre d'arbitrage et de médiation de Taldra (CAMT) ?",
+  "cat": "docset",
+  "lang": "fr",
+  "docs_all": [
+   "en03",
+   "en06",
+   "fr02",
+   "fr05",
+   "fr07",
+   "mx01"
+  ]
+ },
+ {
+  "id": "c4-fr-24",
+  "q": "montant reclamation constructions du croissant lot1 retard",
+  "cat": "noisy",
+  "lang": "fr",
+  "expect": [
+   "47 800 000"
+  ],
+  "docs": [
+   "fr02",
+   "fr05"
+  ]
+ },
+ {
+  "id": "c4-fr-25",
+  "q": "Combien de rames étaient arrivées au centre de maintenance lors du comité de pilotage n° 7 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "neuf rames"
+  ],
+  "docs": [
+   "fr02"
+  ]
+ },
+ {
+  "id": "c4-fr-26",
+  "q": "De combien le deuxième meilleur candidat pour le génie civil était-il plus cher que le gagnant ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "écart de prix de 4,1 %"
+  ],
+  "docs": [
+   "fr01"
+  ]
+ },
+ {
+  "id": "c4-fr-27",
+  "q": "Quelle est l'adresse e-mail de la directrice générale de la société avec laquelle l'avenant n° 1 du marché de billettique a été signé ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "s.garnier@hourglass-digital.tl"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-fr-28",
+  "q": "Quel est le taux de fréquence des accidents avec arrêt sur les chantiers au deuxième trimestre 2025 ?",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "expect": [
+   "3.27"
+  ],
+  "docs": [
+   "en05"
+  ]
+ },
+ {
+  "id": "c4-en-01",
+  "q": "What commitment fee is charged on the undisbursed balance of the MDB loan for the Taldra tramway?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "0.25%"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c4-en-02",
+  "q": "How fast must the ticketing supplier fully fix an outage that stops fare collection across the network?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "4 hours"
+  ],
+  "docs": [
+   "en02"
+  ]
+ },
+ {
+  "id": "c4-en-03",
+  "q": "Which insurer covers the contractor that won the rolling stock lot, and what is the email of that insurer's claims contact?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "m.benslimane@lephare-assurances.tl"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 3
+ },
+ {
+  "id": "c4-en-04",
+  "q": "What minimum score must a trainee tram driver get in the final assessment to be certified?",
+  "cat": "crosslingual",
+  "lang": "en",
+  "expect": [
+   "14 sur 20"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c4-en-05",
+  "q": "Which documents mention Lighthouse Insurance?",
+  "cat": "docset",
+  "lang": "en",
+  "docs_all": [
+   "fr02",
+   "fr08",
+   "mx01",
+   "sc02"
+  ]
+ },
+ {
+  "id": "c4-en-06",
+  "q": "lighthouse insurance survey date tram 07 port",
+  "cat": "noisy",
+  "lang": "en",
+  "expect": [
+   "12 June 2025"
+  ],
+  "docs": [
+   "sc02"
+  ],
+  "scan": true
+ },
+ {
+  "id": "c4-en-07",
+  "q": "How long is the grace period of loan MDB-TL-2023-044?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "grace period of 6 years"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c4-en-08",
+  "q": "How many workers were hurt badly enough to miss work on the tram sites between April and June 2025?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "Two lost-time injuries"
+  ],
+  "docs": [
+   "en05"
+  ]
+ },
+ {
+  "id": "c4-en-09",
+  "q": "Which company insures the lot 1 contractor for civil liability, and under what policy number?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "DR-RCD-24-0973"
+  ],
+  "docs": [
+   "fr08"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-en-10",
+  "q": "How many fruit trees did the court-appointed expert count on Mr. Bensalem's orchard?",
+  "cat": "crosslingual",
+  "lang": "en",
+  "expect": [
+   "86 شجرة"
+  ],
+  "docs": [
+   "ar03"
+  ]
+ },
+ {
+  "id": "c4-en-11",
+  "q": "Which documents mention Hourglass Digital, the ticketing supplier?",
+  "cat": "docset",
+  "lang": "en",
+  "docs_all": [
+   "ar02",
+   "ar05",
+   "en02",
+   "en04",
+   "fr01",
+   "fr08",
+   "mx01",
+   "mx03"
+  ]
+ },
+ {
+  "id": "c4-en-12",
+  "q": "whats the loan closing date mdb taldra tramway",
+  "cat": "noisy",
+  "lang": "en",
+  "expect": [
+   "31 December 2029"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c4-en-13",
+  "q": "What was the root cause of incident INC-2025-0193 in the fare collection system?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "expired TLS certificate"
+  ],
+  "docs": [
+   "en04"
+  ]
+ },
+ {
+  "id": "c4-en-14",
+  "q": "What share of complaints from the public arrive through the toll-free phone line?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "58%"
+  ],
+  "docs": [
+   "en05"
+  ]
+ },
+ {
+  "id": "c4-en-15",
+  "q": "What is the phone number of the person who chairs the committee reviewing unresolved grievances?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "31 44 52 52"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-en-16",
+  "q": "What fee is charged to recover the remaining balance of a lost personal Mouja card?",
+  "cat": "crosslingual",
+  "lang": "en",
+  "expect": [
+   "10 دنانير"
+  ],
+  "docs": [
+   "ar05"
+  ]
+ },
+ {
+  "id": "c4-en-17",
+  "q": "Which documents refer to Three Rivers Engineering?",
+  "cat": "docset",
+  "lang": "en",
+  "docs_all": [
+   "ar02",
+   "ar06",
+   "en03",
+   "en06",
+   "fr01",
+   "fr02",
+   "fr05",
+   "mx01",
+   "sc01"
+  ]
+ },
+ {
+  "id": "c4-en-18",
+  "q": "free hotline number for complains about tram works",
+  "cat": "noisy",
+  "lang": "en",
+  "expect": [
+   "0800 33 71 71"
+  ],
+  "docs": [
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c4-en-19",
+  "q": "When does the evidentiary hearing start in the CAMT arbitration between the lot 1 contractor and TRTA?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "2026-09-14"
+  ],
+  "docs": [
+   "en06"
+  ]
+ },
+ {
+  "id": "c4-en-20",
+  "q": "What must the lender receive before it releases any money for the trains?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "advance payment guarantee"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c4-en-21",
+  "q": "What is the phone number of the project director of the company that won lot 2?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "662 15 30 40"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-en-22",
+  "q": "What deductible applies to flood or earthquake damage under the contractors' all-risks policy?",
+  "cat": "crosslingual",
+  "lang": "en",
+  "expect": [
+   "5% من مبلغ الخسارة"
+  ],
+  "docs": [
+   "ar02"
+  ]
+ },
+ {
+  "id": "c4-en-23",
+  "q": "Which documents mention Leila Chaouch?",
+  "cat": "docset",
+  "lang": "en",
+  "docs_all": [
+   "en03",
+   "en05",
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c4-en-24",
+  "q": "advance on costs arbitraton crescent v TRTA how much",
+  "cat": "noisy",
+  "lang": "en",
+  "expect": [
+   "1,150,000"
+  ],
+  "docs": [
+   "en06"
+  ]
+ },
+ {
+  "id": "c4-en-25",
+  "q": "What is the monthly maintenance fee for the fare collection system under the SLA?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "186,000"
+  ],
+  "docs": [
+   "en02"
+  ]
+ },
+ {
+  "id": "c4-en-26",
+  "q": "Which loan withdrawal paid for the batch of trams that included the set damaged at the port, and how much was it?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "WA-07",
+   "9.6"
+  ],
+  "docs": [
+   "ar06"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-en-27",
+  "q": "Which documents mention the Sidi Bouzar depot?",
+  "cat": "docset",
+  "lang": "en",
+  "docs_all": [
+   "ar01",
+   "ar02",
+   "ar04",
+   "ar05",
+   "en02",
+   "en03",
+   "fr02",
+   "fr03",
+   "fr07",
+   "fr08",
+   "mx03",
+   "sc02"
+  ]
+ },
+ {
+  "id": "c4-en-28",
+  "q": "dpo email artt taldra data protection officer",
+  "cat": "noisy",
+  "lang": "en",
+  "expect": [
+   "dpo@artt.tl"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c4-ar-01",
+  "q": "ما هو رقم عقد التأمين ضد جميع أخطار الورش الخاص بالخط الأول للترامواي؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "OLV-TRC-2024-1187"
+  ],
+  "docs": [
+   "ar02",
+   "fr08"
+  ]
+ },
+ {
+  "id": "c4-ar-02",
+  "q": "ما السن المطلوب في من يريد أن يصبح سائقا للترامواي؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "23 سنة على الأقل"
+  ],
+  "docs": [
+   "ar04"
+  ]
+ },
+ {
+  "id": "c4-ar-03",
+  "q": "ما هو البريد الإلكتروني لممثل الهيئة في اللجنة الإدارية للتقييم المكلفة بتحديد التعويضات؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "a.zeroual@artt.tl"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-ar-04",
+  "q": "ما هي مدة صلاحية تذكرة الرحلة الواحدة في الترامواي؟",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "expect": [
+   "90 minutes"
+  ],
+  "docs": [
+   "en04",
+   "fr07"
+  ]
+ },
+ {
+  "id": "c4-ar-05",
+  "q": "ما هي الوثائق التي تذكر البنك المتوسطي للتنمية؟",
+  "cat": "docset",
+  "lang": "ar",
+  "docs_all": [
+   "ar06",
+   "en01",
+   "en03",
+   "en05",
+   "fr01",
+   "fr02",
+   "fr04",
+   "fr07",
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c4-ar-06",
+  "q": "قداش المبلغ اللي تودع لفايده فاطمه العمراني فالخزينه",
+  "cat": "noisy",
+  "lang": "ar",
+  "expect": [
+   "1 204 000"
+  ],
+  "docs": [
+   "fr06",
+   "sc03"
+  ]
+ },
+ {
+  "id": "c4-ar-07",
+  "q": "ما هي نسبة القسط في عقد التأمين ضد جميع أخطار الورش؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "0.42%"
+  ],
+  "docs": [
+   "ar02"
+  ]
+ },
+ {
+  "id": "c4-ar-08",
+  "q": "كم طلب مالك البستان أن يدفع له عن كل متر مربع عندما لجأ إلى القضاء؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "2600 دينار"
+  ],
+  "docs": [
+   "ar03"
+  ]
+ },
+ {
+  "id": "c4-ar-09",
+  "q": "ما هو رقم هاتف مدير الأخطار الكبرى الذي وقع عقد التأمين ضد جميع أخطار الورش؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "31 62 18 00"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-ar-10",
+  "q": "ما هو المبلغ المرصود للعربات (الحصة 2) في ميزانية الاستثمار لسنة 2026؟",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "expect": [
+   "121,5"
+  ],
+  "docs": [
+   "fr07"
+  ]
+ },
+ {
+  "id": "c4-ar-11",
+  "q": "ما هي الوثائق التي تذكر شركة إنشاءات الهلال؟",
+  "cat": "docset",
+  "lang": "ar",
+  "docs_all": [
+   "ar02",
+   "ar06",
+   "en06",
+   "fr01",
+   "fr02",
+   "fr05",
+   "fr08",
+   "mx01",
+   "sc01"
+  ]
+ },
+ {
+  "id": "c4-ar-12",
+  "q": "تعويض الحاج احمد بن سالم المحكمه الاداريه كم للمتر",
+  "cat": "noisy",
+  "lang": "ar",
+  "expect": [
+   "1900"
+  ],
+  "docs": [
+   "ar03",
+   "fr06"
+  ]
+ },
+ {
+  "id": "c4-ar-13",
+  "q": "متى يجرى الاختبار الكتابي لمباراة توظيف سائقي الترامواي؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "18 أكتوبر 2025"
+  ],
+  "docs": [
+   "ar04"
+  ]
+ },
+ {
+  "id": "c4-ar-14",
+  "q": "من هو الشخص الذي يقود اللجنة التي تقدر ثمن الأراضي المنزوعة؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "مصطفى الرحموني"
+  ],
+  "docs": [
+   "ar01"
+  ]
+ },
+ {
+  "id": "c4-ar-15",
+  "q": "ما هو الأجل الجديد لإنهاء صفقة الشركة التي أنجزت نظام بطاقة موجة؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "15 أبريل 2026"
+  ],
+  "docs": [
+   "mx03"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c4-ar-16",
+  "q": "من هو المحكم الذي عينته الهيئة في النزاع مع إنشاءات الهلال؟",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "expect": [
+   "Tarek Lazrak"
+  ],
+  "docs": [
+   "en06"
+  ]
+ },
+ {
+  "id": "c4-ar-17",
+  "q": "ما هي الوثائق التي تذكر السيدة فاطمة الزهراء العمراني؟",
+  "cat": "docset",
+  "lang": "ar",
+  "docs_all": [
+   "ar01",
+   "fr06",
+   "sc03"
+  ]
+ },
+ {
+  "id": "c4-ar-18",
+  "q": "رقم خدمه الزبناء ديال بطاقه موجه",
+  "cat": "noisy",
+  "lang": "ar",
+  "expect": [
+   "0800 44 12 12"
+  ],
+  "docs": [
+   "ar05",
+   "mx01"
+  ]
+ },
+ {
+  "id": "c4-ar-19",
+  "q": "كم بلغ مجموع المبالغ المصروفة من قرض البنك المتوسطي للتنمية إلى غاية 30 نونبر 2025 بملايين اليورو؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "128.0"
+  ],
+  "docs": [
+   "ar06"
+  ]
+ },
+ {
+  "id": "c4-ar-20",
+  "q": "أين تحفظ المعلومات الشخصية للذين يستعملون بطاقة موجة؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "مركز البيانات التابع للهيئة بسيدي بوزار"
+  ],
+  "docs": [
+   "ar05",
+   "mx03"
+  ]
+ },
+ {
+  "id": "c4-ar-21",
+  "q": "ما هو البريد الإلكتروني للمكلفة بزبناء المقاولات لدى شركة التأمين التي تؤمن صاحب الحصة 1 ضد المسؤولية المدنية؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "h.belkacem@deuxrives.tl"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 3
+ },
+ {
+  "id": "c4-ar-22",
+  "q": "إلى أي مقطع طلب من المقاول إعادة نشر عماله ومعداته بعد توقيف الأشغال في قطاع واد الأخضر؟",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "expect": [
+   "PK 9+000"
+  ],
+  "docs": [
+   "sc01"
+  ],
+  "scan": true
+ },
+ {
+  "id": "c4-ar-23",
+  "q": "ما هي الوثائق التي تتحدث عن المحكمة الإدارية بتلدرة؟",
+  "cat": "docset",
+  "lang": "ar",
+  "docs_all": [
+   "ar01",
+   "ar03",
+   "en05",
+   "fr02",
+   "fr06"
+  ]
+ },
+ {
+  "id": "c4-ar-24",
+  "q": "كم مده الضمان ديال التامين ضد اخطار الورش من امتى لامتى",
+  "cat": "noisy",
+  "lang": "ar",
+  "expect": [
+   "31 يناير 2027"
+  ],
+  "docs": [
+   "ar02"
+  ]
+ },
+ {
+  "id": "c4-ar-25",
+  "q": "إلى متى سيستمر المتطوعون في تجربة البطاقة دون أداء؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "31 مارس 2026"
+  ],
+  "docs": [
+   "ar05"
+  ]
+ },
+ {
+  "id": "c4-ar-26",
+  "q": "ما هو الحد الأقصى للضجيج المسموح به نهارا خلال الأشغال، والذي تم تجاوزه قرب محطة باب الأخضر؟",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "expect": [
+   "70 dB(A)"
+  ],
+  "docs": [
+   "en05"
+  ]
+ },
+ {
+  "id": "c4-ar-27",
+  "q": "ما هي الوثائق التي ورد فيها اسم باتريك لومير؟",
+  "cat": "docset",
+  "lang": "ar",
+  "docs_all": [
+   "en06",
+   "fr02",
+   "fr05",
+   "mx01",
+   "sc01"
+  ]
+ },
+ {
+  "id": "c4-ar-28",
+  "q": "رقم هاتف Karim Bouzid المدير المالي",
+  "cat": "noisy",
+  "lang": "ar",
+  "expect": [
+   "31 44 52 20"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ }
+]

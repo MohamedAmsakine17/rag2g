@@ -1,0 +1,605 @@
+[
+ {
+  "id": "mld-en-01",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "What is the contract price of contract ZRWA/C/2026/014 with Northwind Hydraulics Ltd.?",
+  "expect": [
+   "£4,870,250.00"
+  ],
+  "docs": [
+   "en02",
+   "en10"
+  ],
+  "why": "Clause 3 of the contract agreement; also listed as original contract price in the Variation Order No. 2 letter."
+ },
+ {
+  "id": "mld-en-02",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "By what date and time must bids for ITT No. ZRWA/T/2026/07 be delivered?",
+  "expect": [
+   "February 16, 2026 at 11:00"
+  ],
+  "docs": [
+   "en01"
+  ],
+  "why": "Section 8 of the invitation to tender."
+ },
+ {
+  "id": "mld-en-03",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "What is the number of the container carrying the delayed RO membrane elements?",
+  "expect": [
+   "MSKU 418273-6"
+  ],
+  "docs": [
+   "en06"
+  ],
+  "why": "First email of the membrane delay thread."
+ },
+ {
+  "id": "mld-en-04",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "What ABA routing number should be used to pay Sahelis Membranes LLC?",
+  "expect": [
+   "122 409 867"
+  ],
+  "docs": [
+   "en03"
+  ],
+  "why": "Bank details sheet of the Sahelis invoice workbook."
+ },
+ {
+  "id": "mld-en-05",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "How many man-hours were worked in the second quarter of 2026 without a lost-time injury?",
+  "expect": [
+   "61,250"
+  ],
+  "docs": [
+   "en04"
+  ],
+  "why": "HSE section of Quarterly Progress Report No. 2."
+ },
+ {
+  "id": "mld-en-06",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "If the pumping-station builder hands over the works late, how much does it owe for each day of lateness?",
+  "expect": [
+   "0.1% of the Contract Price"
+  ],
+  "docs": [
+   "en02"
+  ],
+  "why": "Clause 8 Delay Damages (paraphrase: lateness/owe vs delay damages/fails to complete)."
+ },
+ {
+  "id": "mld-en-07",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "How loud is a pumping unit allowed to be when you stand right next to it?",
+  "expect": [
+   "82 dB(A)"
+  ],
+  "docs": [
+   "en07"
+  ],
+  "why": "Section 2.7: sound pressure level limit at 1 m (paraphrase of noise/sound pressure)."
+ },
+ {
+  "id": "mld-en-08",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "Which patch of ground at the treatment plant was set aside for the membrane supplier to keep its equipment and materials?",
+  "expect": [
+   "north of clarifier No. 2"
+  ],
+  "docs": [
+   "en08"
+  ],
+  "why": "Kick-off minutes item 5: laydown area allocated to the Contractor."
+ },
+ {
+  "id": "mld-en-09",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "If talks fail to settle a disagreement between the water authority and Northwind, who decides the matter?",
+  "expect": [
+   "Zerhana Centre for Mediation and Arbitration"
+  ],
+  "docs": [
+   "en02"
+  ],
+  "why": "Clause 14 Disputes: arbitration by ZCMA after amicable settlement fails."
+ },
+ {
+  "id": "mld-en-10",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "What is the mobile phone number of the person who signed contract ZRWA/C/2026/014 on behalf of the Employer?",
+  "expect": [
+   "+212 6 70 11 52 38"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2,
+  "why": "en02: signed for the Employer by Dr. Idriss El Ouazzani -> mx01 staff directory gives his mobile."
+ },
+ {
+  "id": "mld-en-11",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "At the public bid opening, what amount did the company whose Project Director is John A. Carter offer?",
+  "expect": [
+   "4 870 250,00 GBP"
+  ],
+  "docs": [
+   "fr04"
+  ],
+  "hops": 2,
+  "why": "en05/en02: John A. Carter is Project Director of Northwind Hydraulics -> fr04 bid-opening minutes list Northwind's offer."
+ },
+ {
+  "id": "mld-en-12",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "What is the mobile number of the official who represents the Employer in monitoring the Tamazirt reservoir contract?",
+  "expect": [
+   "+212 6 64 90 27 15"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2,
+  "why": "ar01 article 13: the Employer is represented by Eng. Omar Belhaj -> mx01 gives his mobile."
+ },
+ {
+  "id": "mld-en-13",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "What is the telephone number of the resident engineer who wrote Quarterly Progress Report No. 2?",
+  "expect": [
+   "+44 161 496 0782"
+  ],
+  "docs": [
+   "en06",
+   "en09",
+   "mx01"
+  ],
+  "hops": 2,
+  "why": "en04: author is Thomas Fairley, Resident Engineer -> his phone appears in the email signature (en06), vendor register (en09) and directory (mx01)."
+ },
+ {
+  "id": "mld-en-14",
+  "cat": "docset",
+  "lang": "en",
+  "q": "Which documents mention the SCADA contractor Blue Rose Water Technologies?",
+  "docs_all": [
+   "ar06",
+   "ar10",
+   "en04",
+   "en09",
+   "mx03"
+  ],
+  "why": "Company appears in English and Arabic spellings (with and without hamza)."
+ },
+ {
+  "id": "mld-en-15",
+  "cat": "docset",
+  "lang": "en",
+  "q": "List every document that mentions Thomas Fairley.",
+  "docs_all": [
+   "ar10",
+   "en02",
+   "en04",
+   "en06",
+   "en08",
+   "en09",
+   "en10",
+   "fr04",
+   "mx01"
+  ],
+  "why": "Resident engineer appears in English, French and Arabic documents."
+ },
+ {
+  "id": "mld-ar-01",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "ما هو مبلغ الضمان النهائي في صفقة خزان تامزيرت؟",
+  "expect": [
+   "1.153.500,00"
+  ],
+  "docs": [
+   "ar01"
+  ],
+  "why": "المادة 5 من صفقة الأشغال."
+ },
+ {
+  "id": "mld-ar-02",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "ما هو رقم الحساب البنكي (RIB) لشركة الأطلس للأشغال الكبرى؟",
+  "expect": [
+   "350 810 0004521987630012 77"
+  ],
+  "docs": [
+   "ar08"
+  ],
+  "why": "استمارة المعطيات البنكية."
+ },
+ {
+  "id": "mld-ar-03",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "كم يوما تبلغ العطلة السنوية الأساسية لموظف الوكالة الجهوية للماء بزرهانة؟",
+  "expect": [
+   "22 يوم عمل"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "why": "البند 3 من دليل الموارد البشرية."
+ },
+ {
+  "id": "mld-ar-04",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "متى يستحق أول قسط من أقساط سداد قرض صندوق الواحة للتنمية؟",
+  "expect": [
+   "15 كانون الثاني 2032"
+  ],
+  "docs": [
+   "ar07"
+  ],
+  "why": "جدول شروط القرض في رسالة الصندوق (PDF)."
+ },
+ {
+  "id": "mld-ar-05",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "ما هو مبلغ الضمان المؤقت المطلوب في طلب العروض الخاص بنظام المراقبة والتحكم عن بعد؟",
+  "expect": [
+   "150.000,00"
+  ],
+  "docs": [
+   "ar02"
+  ],
+  "why": "إعلان طلب العروض ZRWA/T/2026/11 (PDF عربي)."
+ },
+ {
+  "id": "mld-ar-06",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "كم من الوقت يحق للعاملة أن تتغيب بعد الولادة مع الاحتفاظ بكامل راتبها؟",
+  "expect": [
+   "14 أسبوعا"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "why": "البند 5: رخصة الأمومة (صياغة مختلفة: الولادة/راتبها بدل الأمومة/بأجر كامل)."
+ },
+ {
+  "id": "mld-ar-07",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "ما الحد المالي الذي لا يجوز تجاوزه في العطايا التي يتلقاها العاملون من المزوّدين؟",
+  "expect": [
+   "500 درهم"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "why": "البند 11: الهدايا وتضارب المصالح (العطايا/المزودين بدل الهدية/الموردين)."
+ },
+ {
+  "id": "mld-ar-08",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "ما معدل صلابة المواد المصبوبة في ورش تامزيرت حسب التقرير الشهري الخامس؟",
+  "expect": [
+   "٣٤٫٦ ميغاباسكال"
+  ],
+  "docs": [
+   "ar09"
+  ],
+  "why": "البند 4 مراقبة الجودة: مقاومة الخرسانة للضغط (أرقام هندية)."
+ },
+ {
+  "id": "mld-ar-09",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "ما الحل الذي اقترحته الشركة الأردنية لنقل بيانات منشأة بئر لالة بعد أن تبين أن الإرسال الخلوي هناك غير كافٍ؟",
+  "expect": [
+   "433 ميغاهرتز"
+  ],
+  "docs": [
+   "ar10"
+  ],
+  "why": "الرسالة الأولى: رابط راديوي بدل شبكة GSM."
+ },
+ {
+  "id": "mld-ar-10",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "ما هو رقم الهاتف المحمول لمدير المشروع الذي يمثل المقاول في صفقة خزان تامزيرت؟",
+  "expect": [
+   "+212 6 61 23 47 90"
+  ],
+  "docs": [
+   "fr02"
+  ],
+  "hops": 2,
+  "why": "ar01 المادة 13: يمثل المقاول المهندس كريم المنصوري -> السيرة الذاتية بالفرنسية fr02 تتضمن هاتفه."
+ },
+ {
+  "id": "mld-ar-11",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "متى تنتهي صلاحية ضمان حسن التنفيذ الذي قدمته الشركة التي وقّع جون كارتر عقدها مع الوكالة؟",
+  "expect": [
+   "21 أكتوبر 2029"
+  ],
+  "docs": [
+   "mx02"
+  ],
+  "hops": 2,
+  "why": "en02: جون كارتر وقّع عن شركة نورثويند الصفقة 014 -> mx02 ضمان حسن التنفيذ لهذه الصفقة ينتهي في 21 أكتوبر 2029."
+ },
+ {
+  "id": "mld-ar-12",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "ما هو البريد الإلكتروني للمهندس الذي أعدّ التقرير الشهري رقم 5 عن أشغال خزان تامزيرت؟",
+  "expect": [
+   "o.belhaj@arez-zerhana.ma"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2,
+  "why": "ar09: أعدّه المهندس عمر بلحاج -> mx01 دليل الهاتف يعطي بريده."
+ },
+ {
+  "id": "mld-ar-13",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "ما هي نسبة رسم الخدمة السنوي على القرض الذي يموّل المحطة التي تورّد لها شركة ساهيليس ممبرينز الأغشية؟",
+  "expect": [
+   "1.5% سنويا"
+  ],
+  "docs": [
+   "ar07"
+  ],
+  "hops": 2,
+  "why": "en08/en03: Sahelis تورد الأغشية لمحطة بئر لالة -> ar07 قرض صندوق الواحة لمحطة بئر لالة برسم خدمة 1.5%."
+ },
+ {
+  "id": "mld-ar-14",
+  "cat": "docset",
+  "lang": "ar",
+  "q": "ما هي جميع الوثائق التي يرد فيها اسم السيد أحمد بوزيان؟",
+  "docs_all": [
+   "ar02",
+   "en01",
+   "fr03",
+   "fr04",
+   "mx01"
+  ],
+  "why": "يرد الاسم بالهمزة وبدونها وبالحروف اللاتينية."
+ },
+ {
+  "id": "mld-ar-15",
+  "cat": "docset",
+  "lang": "ar",
+  "q": "ما هي الوثائق التي تذكر صندوق الواحة للتنمية؟",
+  "docs_all": [
+   "ar05",
+   "ar07",
+   "mx04"
+  ],
+  "why": "الصندوق مذكور بالعربية والإنجليزية."
+ },
+ {
+  "id": "mld-x-01",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Quel est le montant de l'avance prévue pour Sahelis Membranes lors de la réunion de démarrage du contrat ZRWA/C/2026/021 ?",
+  "expect": [
+   "$231,560.00"
+  ],
+  "docs": [
+   "en08"
+  ],
+  "why": "Question FR, réponse dans le compte rendu anglais (point 4)."
+ },
+ {
+  "id": "mld-x-02",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Quelle est la durée de la période d'essai des cadres et ingénieurs de l'Agence ?",
+  "expect": [
+   "ستة (6) أشهر"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "why": "Question FR sur la politique RH en arabe (point 8)."
+ },
+ {
+  "id": "mld-x-03",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Combien d'unités RTU l'entreprise jordanienne avait-elle installées au 6 septembre 2026 ?",
+  "expect": [
+   "22 وحدة"
+  ],
+  "docs": [
+   "ar10"
+  ],
+  "why": "Question FR, réponse dans le fil de courriels arabe."
+ },
+ {
+  "id": "mld-x-04",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Quel montant minimal d'assurance responsabilité civile par sinistre Northwind doit-il souscrire ?",
+  "expect": [
+   "£2,000,000"
+  ],
+  "docs": [
+   "en02"
+  ],
+  "why": "Question FR sémantique (sinistre/responsabilité civile) sur la clause 11 du contrat anglais."
+ },
+ {
+  "id": "mld-x-05",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Avant quelle date l'accord de prêt du Fonds de développement Oasis devait-il être signé ?",
+  "expect": [
+   "30 حزيران 2026"
+  ],
+  "docs": [
+   "ar07"
+  ],
+  "why": "Question FR, réponse dans la lettre arabe (mois du Machrek)."
+ },
+ {
+  "id": "mld-x-06",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "What is the tax identification number of Atlas Grands Travaux?",
+  "expect": [
+   "40218765"
+  ],
+  "docs": [
+   "ar08"
+  ],
+  "why": "English question; answer in the Arabic bank-details form."
+ },
+ {
+  "id": "mld-x-07",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "How many operators will the SCADA contractor train in October 2026?",
+  "expect": [
+   "12 مشغلا"
+  ],
+  "docs": [
+   "ar10"
+  ],
+  "why": "English question; answer in the Arabic email thread."
+ },
+ {
+  "id": "mld-x-08",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "What daily allowance does a ZRWA employee receive when sent on a mission abroad?",
+  "expect": [
+   "180 دولار"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "why": "English question; HR policy in Arabic, section 7."
+ },
+ {
+  "id": "mld-x-09",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "How much had actually been paid out under the programme by 30 June 2026, as reported to the steering committee?",
+  "expect": [
+   "71.640.000"
+  ],
+  "docs": [
+   "ar05"
+  ],
+  "why": "English semantic question; Arabic steering committee minutes, item 4."
+ },
+ {
+  "id": "mld-x-10",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "What is the cumulative value of the interim statements for the reservoir contract at the end of September 2026?",
+  "expect": [
+   "١٤٬٨٢٠٬٥٥٠٫٠٠"
+  ],
+  "docs": [
+   "ar09"
+  ],
+  "why": "English question; Arabic report with Arabic-Indic digits."
+ },
+ {
+  "id": "mld-x-11",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "ما هي المدة الإجمالية المحددة لإنجاز محطتي الضخ PS-3 وPS-4؟",
+  "expect": [
+   "540 days"
+  ],
+  "docs": [
+   "en01",
+   "en02"
+  ],
+  "why": "سؤال عربي؛ الجواب في وثيقة طلب العروض والعقد بالإنجليزية."
+ },
+ {
+  "id": "mld-x-12",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "ما هي القدرة القصوى لمحرك كل مضخة في المحطة PS-4؟",
+  "expect": [
+   "37 kW"
+  ],
+  "docs": [
+   "en07"
+  ],
+  "why": "سؤال عربي؛ جدول ظروف التشغيل في المواصفة التقنية الإنجليزية."
+ },
+ {
+  "id": "mld-x-13",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "ما هو مبلغ العرض الذي قدمته شركة Hydro-Maghreb Équipements في جلسة فتح الأظرفة؟",
+  "expect": [
+   "61 245 000,00"
+  ],
+  "docs": [
+   "fr04"
+  ],
+  "why": "سؤال عربي؛ محضر فتح الأظرفة بالفرنسية."
+ },
+ {
+  "id": "mld-x-14",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "ما هي كمية الإسمنت التي يجب أن يحتويها كل متر مكعب من خرسانة الخزان؟",
+  "expect": [
+   "400 kg/m³"
+  ],
+  "docs": [
+   "fr01"
+  ],
+  "why": "سؤال عربي دلالي؛ المادة 5 من دفتر الشروط الخاصة بالفرنسية."
+ },
+ {
+  "id": "mld-x-15",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "ما هو تاريخ ميلاد جون كارتر؟",
+  "expect": [
+   "14/09/1976"
+  ],
+  "docs": [
+   "en05"
+  ],
+  "why": "سؤال عربي؛ السيرة الذاتية بالإنجليزية."
+ }
+]

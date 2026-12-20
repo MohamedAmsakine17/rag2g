@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Incident Report INC-2026-1103-01</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:auto;font-size:14px}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;text-align:left}
+h1{font-size:20px}h2{font-size:16px;border-bottom:1px solid #ccc}</style></head>
+<body>
+<p><i>Oued Sebrine Regional Hospital Network — Information Systems Department — CONFIDENTIAL</i></p>
+<h1>Major Incident Report INC-2026-1103-01</h1>
+<table>
+<tr><th>Title</th><td>Laboratory interface outage following phishing-led credential compromise</td></tr>
+<tr><th>Date of incident</th><td>Tuesday 3 November 2026</td></tr>
+<tr><th>Severity</th><td>P1 (critical)</td></tr>
+<tr><th>Affected service</th><td>MedTrak laboratory interface (server LABIF-02), Kasbat Nour and Tiznar laboratories</td></tr>
+<tr><th>Report prepared by</th><td>Soukaina Belhaj, Network Engineer</td></tr>
+<tr><th>Approved by</th><td>Omar Lahlou, CIO</td></tr>
+</table>
+
+<h2>1. Summary</h2>
+<p>On the morning of 3 November, results stopped flowing from the laboratory analysers into the electronic medical record. The interface server had been taken offline automatically by the endpoint protection agent after it detected an attempt to run an unknown encryption tool. Investigation showed that the attacker had used the credentials of a laboratory technician, obtained two days earlier through a phishing email that imitated a password-expiry notice from "Nimbus support". No patient data is known to have left the network.</p>
+
+<h2>2. Timeline</h2>
+<ul>
+<li>07:52 — Endpoint protection isolates LABIF-02; service desk receives first calls from the Kasbat Nour laboratory.</li>
+<li>08:20 — Incident declared P1; the CIO and the vendor's on-call engineer are notified.</li>
+<li>09:05 — Laboratories switch to the paper downtime procedure; results are phoned to wards.</li>
+<li>11:30 — Compromised account identified and disabled; firewall rules tightened between the laboratory VLAN and the server segment.</li>
+<li>13:10 — LABIF-02 restored from the 02:00 snapshot and scanned clean.</li>
+<li>14:32 — Interface back in service; message queues drained by 15:10.</li>
+</ul>
+<p>Total downtime of the interface: <b>6 h 40 min</b>.</p>
+
+<h2>3. Impact</h2>
+<p>About 1,140 laboratory results had to be transcribed manually into patient records after recovery. The emergency department reported longer waits for discharge decisions during the morning. Two blood-gas results were phoned with a delay of more than 30 minutes; the clinical teams reviewed both cases and found no harm to patients.</p>
+
+<h2>4. Root cause</h2>
+<p>Multi-factor authentication was enforced for remote access but not yet for internal logins to the laboratory workstations. The phishing message passed the mail filter because it was sent from a recently registered look-alike domain. The compromised account had local administrator rights on two workstations, which were not required for the technician's job.</p>
+
+<h2>5. Corrective actions</h2>
+<table>
+<tr><th>#</th><th>Action</th><th>Owner</th><th>Due</th></tr>
+<tr><td>1</td><td>Reset passwords for all 312 laboratory and pharmacy accounts</td><td>S. Belhaj</td><td>Done 4 Nov</td></tr>
+<tr><td>2</td><td>Enforce multi-factor authentication on all internal clinical logins</td><td>O. Lahlou</td><td>15 Dec 2026</td></tr>
+<tr><td>3</td><td>Remove local administrator rights from clinical workstations</td><td>Service desk</td><td>30 Nov 2026</td></tr>
+<tr><td>4</td><td>Phishing awareness session for laboratory and pharmacy staff</td><td>HR training unit</td><td>January 2027</td></tr>
+<tr><td>5</td><td>Vendor to provide a signed list of its official support domains</td><td>Nimbus</td><td>20 Nov 2026</td></tr>
+</table>
+
+<h2>6. Notifications</h2>
+<p>The incident was reported to the Regional Health Directorate on 4 November and to the national data protection authority within 72 hours, as a precaution. The Director General was briefed on the day of the incident.</p>
+
+<h2>7. Lessons learned</h2>
+<p>The downtime procedure worked, but laboratory staff on the night shift had not practised it for over a year. Quarterly downtime drills will be added to the business continuity plan, starting with the Tiznar laboratory after its migration to MedTrak in February.</p>
+</body></html>

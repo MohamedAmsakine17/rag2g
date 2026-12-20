@@ -1,0 +1,612 @@
+[
+ {
+  "id": "c5-fr-01",
+  "q": "Quelle est l'adresse e-mail de la personne qui a présidé la commission ayant attribué les lots du nouveau bâtiment en mars 2025 ?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "fr",
+  "expect": [
+   "r.amokrane@chu-tafrent.alm"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-fr-02",
+  "q": "Quel est le taux d'intérêt fixé dans la convention de prêt signée avec la BNE ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "4,25"
+  ],
+  "docs": [
+   "fr02"
+  ]
+ },
+ {
+  "id": "c5-fr-03",
+  "q": "Quel est le numéro de portable de la personne qui a signé, au nom de la fondation, la convention de subvention du projet GENOCARD ?",
+  "cat": "multihop",
+  "hops": 3,
+  "lang": "fr",
+  "expect": [
+   "+219 661 02 71 46"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-fr-04",
+  "q": "Jusqu'à quelle date est valable la garantie bancaire de l'entreprise titulaire du lot dont les travaux ont provoqué le dégât des eaux déclaré en octobre 2025 ?",
+  "cat": "multihop",
+  "hops": 3,
+  "lang": "fr",
+  "expect": [
+   "31/12/2026"
+  ],
+  "docs": [
+   "mx03"
+  ]
+ },
+ {
+  "id": "c5-fr-05",
+  "q": "Pour quelle raison le lot des gaz médicaux n'a-t-il pas pu être attribué lors de la première séance de la commission ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "ISO 7396-1"
+  ],
+  "docs": [
+   "fr01"
+  ]
+ },
+ {
+  "id": "c5-fr-06",
+  "q": "Quel est l'e-mail de la personne qui a préparé la présentation du comité de pilotage de novembre 2025 ?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "fr",
+  "expect": [
+   "s.larbi@ingeplan-conseil.alm"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-fr-07",
+  "q": "Quelle est la franchise applicable par sinistre au titre de la police Tous Risques Chantier ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "2 750 000"
+  ],
+  "docs": [
+   "fr05"
+  ]
+ },
+ {
+  "id": "c5-fr-08",
+  "q": "Quel est le numéro de téléphone du gestionnaire sinistres de l'assureur auprès duquel le CHU a déclaré le dégât des eaux ?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "fr",
+  "expect": [
+   "+219 21 69 90 41"
+  ],
+  "docs": [
+   "fr05",
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-fr-09",
+  "q": "À quelle adresse e-mail joindre le chargé de clientèle de l'assureur qui couvre la responsabilité décennale du titulaire du lot 2 ?",
+  "cat": "multihop",
+  "hops": 3,
+  "lang": "fr",
+  "expect": [
+   "l.benali@mai-mutuelle.alm"
+  ],
+  "docs": [
+   "fr05"
+  ]
+ },
+ {
+  "id": "c5-fr-10",
+  "q": "Qu'a-t-on décidé pour éviter qu'une nouvelle inondation ne touche le local technique du sous-sol ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "clapet anti-retour"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c5-fr-11",
+  "q": "Quel numéro de protocole le comité d'éthique a-t-il attribué au projet financé par la convention FY-2025-07 ?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "fr",
+  "expect": [
+   "CERB-T-2025-014"
+  ],
+  "docs": [
+   "en02"
+  ]
+ },
+ {
+  "id": "c5-fr-12",
+  "q": "Dans quelle salle se tiendra la réunion de chantier qui suit la réunion n° 14 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "B-114"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c5-fr-13",
+  "q": "Quel est le courriel du contact chez le sous-traitant verrier proposé par Verrallia Façades ?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "fr",
+  "expect": [
+   "p.lemoine@lumiver-glass.example"
+  ],
+  "docs": [
+   "en03"
+  ]
+ },
+ {
+  "id": "c5-fr-14",
+  "q": "À quelle date est prévu le décaissement de la tranche 3 du prêt du bailleur qui cofinance le projet aux côtés de la BNE ?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "fr",
+  "expect": [
+   "15 February 2026"
+  ],
+  "docs": [
+   "en04"
+  ]
+ },
+ {
+  "id": "c5-fr-15",
+  "q": "Pour quel montant le lot façades et menuiseries extérieures a-t-il été attribué ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "416 000 000"
+  ],
+  "docs": [
+   "fr01"
+  ]
+ },
+ {
+  "id": "c5-fr-16",
+  "q": "Quel montant la fondation a-t-elle accordé au projet dont le protocole a été approuvé sous réserve de modifications par le comité d'éthique ?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "fr",
+  "expect": [
+   "31 200 000"
+  ],
+  "docs": [
+   "fr06"
+  ]
+ },
+ {
+  "id": "c5-en-01",
+  "q": "What is the phone number of the bank official who signed the BNE loan agreement on the bank's behalf?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "en",
+  "expect": [
+   "+219 21 52 30 14"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-en-02",
+  "q": "What warranty period applies to the medical imaging equipment under contract M-2025/039?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "36 months"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c5-en-03",
+  "q": "What is the email address of the project director of the company that won lot 3?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "en",
+  "expect": [
+   "r.ouali@thermaxis-energie.alm"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-en-04",
+  "q": "According to the lender's independent engineer, what is holding up the building envelope works?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "curtain-wall anchors"
+  ],
+  "docs": [
+   "en04"
+  ]
+ },
+ {
+  "id": "c5-en-05",
+  "q": "Give me the mobile number of the person who chaired the ethics committee meeting in June 2025.",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "en",
+  "expect": [
+   "+219 661 88 17 34"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-en-06",
+  "q": "In which office does the purchaser's technical representative sit, under the contract of the company whose project director is Graham Pelling?",
+  "cat": "multihop",
+  "hops": 3,
+  "lang": "en",
+  "expect": [
+   "B-214"
+  ],
+  "docs": [
+   "ar03"
+  ]
+ },
+ {
+  "id": "c5-en-07",
+  "q": "When is the new building due to be handed over, according to the November 2025 steering committee?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "30 June 2027"
+  ],
+  "docs": [
+   "en05"
+  ]
+ },
+ {
+  "id": "c5-en-08",
+  "q": "What is the email of the contact at the subcontractor whose request was accepted with reservations for the company holding the HVAC lot?",
+  "cat": "multihop",
+  "hops": 3,
+  "lang": "en",
+  "expect": [
+   "w.chaoui@kaltwerk-maghreb.alm"
+  ],
+  "docs": [
+   "en03"
+  ]
+ },
+ {
+  "id": "c5-en-09",
+  "q": "Why did the ethics board postpone its decision on the antimicrobial resistance study?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "data protection impact assessment"
+  ],
+  "docs": [
+   "en02"
+  ]
+ },
+ {
+  "id": "c5-en-10",
+  "q": "How much is the cable-supply subcontract approved for the company that won the electricity lot?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "en",
+  "expect": [
+   "38 750 000"
+  ],
+  "docs": [
+   "ar04"
+  ]
+ },
+ {
+  "id": "c5-en-11",
+  "q": "Into which bank account will the grant for the GENOCARD project be paid?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "en",
+  "expect": [
+   "0042 1187 0003 5521 8846 17"
+  ],
+  "docs": [
+   "ar02"
+  ]
+ },
+ {
+  "id": "c5-en-12",
+  "q": "What overall physical progress did the independent engineer report in monitoring report No. 3?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "38%"
+  ],
+  "docs": [
+   "en04"
+  ]
+ },
+ {
+  "id": "c5-en-13",
+  "q": "What is the email of the administrative and financial manager of the lab whose protocol CERB-T-2025-014 was approved?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "en",
+  "expect": [
+   "k.ziani@chu-tafrent.alm"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-en-14",
+  "q": "How is the project protected against exchange-rate swings on the imported imaging equipment?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "forward contract"
+  ],
+  "docs": [
+   "en05"
+  ]
+ },
+ {
+  "id": "c5-en-15",
+  "q": "Which email should I use to reach the claims handler at the insurer covering the professional liability of Julien Marchetti's firm?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "en",
+  "expect": [
+   "fiona.carrick@northgate-ins.example"
+  ],
+  "docs": [
+   "fr05"
+  ]
+ },
+ {
+  "id": "c5-en-16",
+  "q": "What is the phone number of the person who signed the insurance certificate for the construction all-risks policy?",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "en",
+  "expect": [
+   "+219 21 69 90 10"
+  ],
+  "docs": [
+   "fr05"
+  ]
+ },
+ {
+  "id": "c5-ar-01",
+  "q": "ما هو البريد الإلكتروني لمديرة المشروع لدى مقاول الواجهات التي قدّمت خطة استدراك حسب تقرير المهندس المستقل؟",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "ar",
+  "expect": [
+   "c.duvernoy@verrallia.alm"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-ar-02",
+  "q": "ما هو رقم شهادة التأمين التي أصدرتها شركة الأمان للتأمين لفائدة المركز الاستشفائي الجامعي؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "ATT-2025-3307"
+  ],
+  "docs": [
+   "mx02"
+  ]
+ },
+ {
+  "id": "c5-ar-03",
+  "q": "ما هو رقم هاتف جهة الاتصال لدى المناول المكلّف بحديد التسليح لحساب الشركة الفائزة بالحصة رقم 1؟",
+  "cat": "multihop",
+  "hops": 3,
+  "lang": "ar",
+  "expect": [
+   "+219 25 31 77 40"
+  ],
+  "docs": [
+   "en03"
+  ]
+ },
+ {
+  "id": "c5-ar-04",
+  "q": "لماذا رُفض طلب الاستعانة بمناول لتوريد مضخات التفريغ الطبي؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "شهادة التأهيل"
+  ],
+  "docs": [
+   "ar04"
+  ]
+ },
+ {
+  "id": "c5-ar-05",
+  "q": "ما هو البريد الإلكتروني لمسؤولة القروض لدى المؤسسة المالية التي تشارك البنك الوطني للتجهيز في تمويل المشروع؟",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "ar",
+  "expect": [
+   "r.sabry@mhib.example"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-ar-06",
+  "q": "ما هو البريد الإلكتروني للمكلّفة بالأعمال لدى البنك الذي أصدر ضمان حسن التنفيذ للشركة الفائزة بالحصة 4؟",
+  "cat": "multihop",
+  "hops": 3,
+  "lang": "ar",
+  "expect": [
+   "m.hadjsaid@bne.alm"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-ar-07",
+  "q": "ما هو مبلغ منحة البحث المنصوص عليه في الاتفاقية رقم FY-2025-07؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "42 500 000"
+  ],
+  "docs": [
+   "ar02",
+   "fr06"
+  ]
+ },
+ {
+  "id": "c5-ar-08",
+  "q": "ما هو مبلغ العرض المقبول للشركة التي تشغل فيها مليكة حمداني منصب المديرة التجارية؟",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "ar",
+  "expect": [
+   "214 350 000"
+  ],
+  "docs": [
+   "ar01"
+  ]
+ },
+ {
+  "id": "c5-ar-09",
+  "q": "ماذا يترتب على تأخر المخبر في تسليم تقريره العلمي المرحلي إلى الجهة المانحة؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "تعليق صرف الدفعة"
+  ],
+  "docs": [
+   "ar02"
+  ]
+ },
+ {
+  "id": "c5-ar-10",
+  "q": "ما هو رقم هاتف الشخص الذي وقّع التصريح بحادث تسرب المياه لدى شركة التأمين؟",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "ar",
+  "expect": [
+   "+219 21 40 10 58"
+  ],
+  "docs": [
+   "fr05",
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-ar-11",
+  "q": "في أي مكتب يوجد الشخص الذي حرّر محضر اجتماع الورشة رقم 14؟",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "ar",
+  "expect": [
+   "B-220"
+  ],
+  "docs": [
+   "ar03"
+  ]
+ },
+ {
+  "id": "c5-ar-12",
+  "q": "ما هو مرجع الاستشارة الثانية الخاصة بحصة الموائع الطبية؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "AO-NBMC-L5-R2/2025"
+  ],
+  "docs": [
+   "ar01"
+  ]
+ },
+ {
+  "id": "c5-ar-13",
+  "q": "ما هو مرجع ضمان حسن التنفيذ الخاص بالشركة التي فازت بالحصة التي أُعلن عدم جدواها في مارس 2025؟",
+  "cat": "multihop",
+  "hops": 3,
+  "lang": "ar",
+  "expect": [
+   "CPA-GAR-25-0907"
+  ],
+  "docs": [
+   "mx03"
+  ]
+ },
+ {
+  "id": "c5-ar-14",
+  "q": "لماذا تقرر نقل فريق المشروع إلى مكاتب جديدة؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "شبكة التبريد"
+  ],
+  "docs": [
+   "ar03"
+  ]
+ },
+ {
+  "id": "c5-ar-15",
+  "q": "ما هو رقم الهاتف المحمول لمسيّر الأشغال لدى الشركة الفائزة بالحصة 1؟",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "ar",
+  "expect": [
+   "+219 669 58 20 74"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c5-ar-16",
+  "q": "ما هو البريد الإلكتروني لمدير المشروع لدى الشركة التي فازت بالحصة 6؟",
+  "cat": "multihop",
+  "hops": 2,
+  "lang": "ar",
+  "expect": [
+   "g.pelling@radiantis-systems.example"
+  ],
+  "docs": [
+   "mx01",
+   "en03"
+  ]
+ }
+]

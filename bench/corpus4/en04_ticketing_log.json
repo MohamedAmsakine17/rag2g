@@ -1,0 +1,115 @@
+{
+  "system": "Mouja fare collection system - Taldra tramway Line T1",
+  "supplier": "Hourglass Digital",
+  "contract": "ARTT/T1/24-04",
+  "export_date": "2025-11-30",
+  "environment": "pre-production (trial operation from 2025-12-01)",
+  "prepared_by": "Hourglass Digital service desk",
+  "fare_products": [
+    {
+      "code": "SGL",
+      "name": "Single trip",
+      "price_DN": 8,
+      "validity": "90 minutes, transfers allowed between tram and bus"
+    },
+    {
+      "code": "DAY",
+      "name": "Day pass",
+      "price_DN": 20,
+      "validity": "until end of service day"
+    },
+    {
+      "code": "MON",
+      "name": "Monthly pass",
+      "price_DN": 210,
+      "validity": "calendar month"
+    },
+    {
+      "code": "STU",
+      "name": "Student monthly pass",
+      "price_DN": 95,
+      "validity": "calendar month, student card required"
+    },
+    {
+      "code": "SEN",
+      "name": "Senior monthly pass (65+)",
+      "price_DN": 70,
+      "validity": "calendar month"
+    }
+  ],
+  "releases": [
+    {
+      "version": "3.2.0",
+      "date": "2025-09-09",
+      "notes": "Factory acceptance test (FAT) baseline signed off by TRTA"
+    },
+    {
+      "version": "3.3.2",
+      "date": "2025-09-26",
+      "notes": "Hotfix: certificate monitoring added to SAM gateway after INC-2025-0193"
+    },
+    {
+      "version": "3.4.1",
+      "date": "2025-10-20",
+      "notes": "QR ticket validation on all validators (Amendment No. 1)"
+    },
+    {
+      "version": "3.5.0",
+      "date": "2025-11-24",
+      "notes": "Mobile app beta: card top-up, QR purchase, trip history"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-2025-0193",
+      "opened": "2025-09-12T06:05",
+      "priority": "P1",
+      "component": "SAM gateway",
+      "summary": "All validators rejecting contactless card taps on the test fleet",
+      "root_cause": "expired TLS certificate on the SAM gateway",
+      "duration_minutes": 340,
+      "service_credit_pct": 0.5,
+      "status": "closed"
+    },
+    {
+      "id": "INC-2025-0208",
+      "opened": "2025-09-30T17:40",
+      "priority": "P2",
+      "component": "ticket vending machine",
+      "summary": "Bank card payments refused at 6 machines (Gare Centrale, Bab Lakhdar)",
+      "root_cause": "payment terminal firmware mismatch",
+      "duration_minutes": 410,
+      "service_credit_pct": 0,
+      "status": "closed"
+    },
+    {
+      "id": "INC-2025-0231",
+      "opened": "2025-10-22T08:15",
+      "priority": "P3",
+      "component": "validator",
+      "summary": "QR codes printed on glossy paper not read by 3 validators on tram No. 04",
+      "root_cause": "scanner exposure setting",
+      "duration_minutes": 2880,
+      "service_credit_pct": 0,
+      "status": "closed"
+    },
+    {
+      "id": "INC-2025-0257",
+      "opened": "2025-11-18T05:50",
+      "priority": "P1",
+      "component": "central back office",
+      "summary": "CBO database failover did not complete; card top-ups unavailable network-wide",
+      "root_cause": "misconfigured replication on the backup site at TRTA headquarters",
+      "duration_minutes": 195,
+      "service_credit_pct": 0,
+      "status": "under review"
+    }
+  ],
+  "kpi_october_2025": {
+    "cbo_availability_pct": 99.81,
+    "validator_availability_pct": 98.6,
+    "tvm_availability_pct": 97.4,
+    "cards_issued_test": 1460
+  },
+  "notes": "Validator availability below the 99.0% target in October 2025; remediation plan requested by TRTA CIO Rania Mansouri on 2025-11-07."
+}

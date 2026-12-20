@@ -1,0 +1,13 @@
+ref_sinistre;date_survenance;date_declaration;lot;entreprise;assureur;police;nature_du_sinistre;lieu;montant_estime_DN;franchise_DN;statut
+OLV-S-24-001;2024-07-18;2024-07-19;1;Constructions du Croissant;Compagnie d'Assurances L'Olivier;OLV-TRC-2024-1187;inondation d'une tranchée après un orage;station Marché Central;640 000;250 000;réglé
+DR-S-24-017;2024-10-02;2024-10-04;1;Constructions du Croissant;Mutuelle des Deux Rives;DR-RCD-24-0973;rupture d'une conduite d'eau potable (responsabilité civile);avenue de l'Indépendance;385 000;50 000;réglé
+OLV-S-24-002;2024-11-26;2024-11-28;3;Énergie du Cèdre;Compagnie d'Assurances L'Olivier;OLV-TRC-2024-1187;vol de câbles de cuivre sur stock de chantier;sous-station n° 2;212 000;250 000;classé sans suite (sous franchise)
+DR-S-25-004;2025-01-14;2025-01-15;1;Constructions du Croissant;Mutuelle des Deux Rives;DR-RCD-24-0973;fissures sur façade d'un immeuble riverain;rue des Orfèvres;730 000;50 000;en expertise
+OLV-S-25-003;2025-02-21;2025-02-24;1;Constructions du Croissant;Compagnie d'Assurances L'Olivier;OLV-TRC-2024-1187;effondrement partiel d'un blindage de fouille;PK 3+450;1 120 000;250 000;réglé
+DR-S-25-009;2025-04-08;2025-04-08;1;Constructions du Croissant;Mutuelle des Deux Rives;DR-RCD-24-0973;accident corporel d'un piéton dans une zone balisée;carrefour Bab Lakhdar;460 000;50 000;en cours
+LH-CL-25-0412;2025-06-03;2025-06-04;2;Étoile du Nord Systèmes Ferroviaires;Assurances Le Phare;PH-TRP-24-5531;choc de la rame n° 07 lors du déchargement;port de Taldra quai 4;1 870 000;150 000;en expertise
+OLV-S-25-004;2025-07-30;2025-08-01;3;Énergie du Cèdre;Compagnie d'Assurances L'Olivier;OLV-TRC-2024-1187;incendie d'un transformateur en essai;sous-station n° 3;2 640 000;250 000;en expertise
+OLV-S-25-005;2025-09-19;2025-09-22;1;Constructions du Croissant;Compagnie d'Assurances L'Olivier;OLV-TRC-2024-1187;crue de l'oued Lakhdar - affouillement d'une pile provisoire;viaduc de l'oued Lakhdar;3 950 000;1 000 000;en expertise
+LH-CL-25-0533;2025-10-11;2025-10-13;2;Étoile du Nord Systèmes Ferroviaires;Assurances Le Phare;PH-TRP-24-5531;rayures et bris de vitrage pendant le transport routier de la rame n° 11;rocade nord;96 000;150 000;classé sans suite (sous franchise)
+DR-S-25-021;2025-11-03;2025-11-05;1;Constructions du Croissant;Mutuelle des Deux Rives;DR-RCD-24-0973;dommage à un réseau de fibre optique;boulevard des Martyrs;158 000;50 000;déclaré
+OLV-S-25-006;2025-11-27;2025-11-28;4;Sablier Numérique;Compagnie d'Assurances L'Olivier;OLV-TRC-2024-1187;dégât des eaux sur 6 distributeurs de titres stockés;dépôt de Sidi Bouzar;174 000;250 000;classé sans suite (sous franchise)

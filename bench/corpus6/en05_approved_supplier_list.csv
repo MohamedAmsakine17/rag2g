@@ -1,0 +1,35 @@
+supplier_code,supplier_name,country,city,category,contact_name,contact_email,phone,approved_since,status,rating
+SUP-087,Nordavia Components,Finland,Vantaa,Wheels & brakes,Mikko Lehtinen,m.lehtinen@nordavia.example.com,+358 9 555 0187,2014-09-01,Suspended,58
+SUP-104,Hydraulix SARL,Almara,Port-Azur,Hydraulics,Julien Mercadier,j.mercadier@hydraulix.example.com,+999 21 44 70 12,2016-02-15,Approved,92
+SUP-118,Turbofan Parts Ltd,United Kingdom,Derby,Wheels & brakes; landing gear,Graham Pellow,g.pellow@turbofan-parts.example.com,+44 1332 555 118,2021-11-22,Approved,88
+SUP-131,Al-Rimal Avionics,Almara,Tazrit,Avionics repair,Hicham Berrada,h.berrada@alrimal-avionics.example.org,+999 28 61 31 31,2019-06-03,Approved,90
+SUP-141,Sahel Industrial Gases,Almara,Port-Azur,Industrial gases,Peter Novak,p.novak@sahel.example.com,+999 26 63 92 11,2024-10-11,Approved,82
+SUP-147,Sealtek Fluids,France,Toulouse,Sealants & chemicals,Eva Brahimi,e.brahimi@sealtek.example.com,+351 514 707 648,2011-12-27,Approved,85
+SUP-150,Cedar IT Services,Almara,Port-Azur,IT services,Youness Moreau,y.moreau@cedar.example.com,+999 28 83 28 83,2013-11-10,Approved,86
+SUP-153,Sirocco Fire Safety,Almara,Belkassem,Fire safety equipment,Hassan Larsen,h.larsen@sirocco.example.com,+999 21 95 26 13,2015-02-25,Approved,76
+SUP-156,Mistral Cabin Interiors,France,Marseille,Cabin interiors,Sami Larsen,s.larsen@mistral.example.com,+41 984 438 250,2015-11-02,Approved,75
+SUP-159,Corvel Wheels GmbH,Germany,Hamburg,Wheels & tyres,Hassan Brahimi,h.brahimi@corvel.example.com,+31 387 446 818,2023-05-18,Approved,86
+SUP-161,Granite Cranes & Lifts,Almara,Belkassem,Lifting equipment,Ruben Larsen,r.larsen@granite.example.com,+999 27 72 28 81,2024-09-24,Approved,84
+SUP-162,Azur Office Supply,Almara,Port-Azur,Office supplies,Olga Rossi,o.rossi@azur.example.com,+999 21 95 76 43,2009-08-11,Approved,64
+SUP-163,Meridian Aero Spares,Netherlands,Rotterdam,Rotables pool,Clara Rossi,c.rossi@meridian.example.com,+1 848 922 923,2021-07-12,Approved,81
+SUP-164,Helix Bearings,Czech Republic,Brno,Bearings,Sami Dubois,s.dubois@helix.example.com,+1 165 851 671,2022-04-04,Approved,75
+SUP-167,Ridgeway Seals,United Kingdom,Leeds,Seals & O-rings,Laura Rossi,l.rossi@ridgeway.example.com,+31 479 211 163,2017-08-24,Approved,92
+SUP-170,Delta Paint Systems,Germany,Stuttgart,Paint & coatings,Anna Costa,a.costa@delta.example.com,+32 870 298 746,2023-10-11,Approved,79
+SUP-173,Zenith Hose & Fittings,France,Lyon,Hoses & fittings,Marco Moreau,m.moreau@zenith.example.com,+420 195 945 445,2019-12-07,Approved,78
+SUP-175,Borealis Tooling,Sweden,Linkoping,Special tooling,Marco Costa,m.costa@borealis.example.com,+32 173 567 597,2014-02-18,Approved,89
+SUP-176,Andalus Uniforms,Almara,Port-Azur,Workwear & PPE,Marco Brahimi,m.brahimi@andalus.example.com,+999 24 69 73 65,2015-05-12,Approved,83
+SUP-179,Kepler Optics,Switzerland,Basel,Borescopes & optics,Clara Rossi,c.rossi@kepler.example.com,+33 204 567 260,2012-06-22,Approved,80
+SUP-187,Oasis Catering,Almara,Port-Azur,Canteen services,Eva Sefrioui,e.sefrioui@oasis.example.com,+999 27 23 22 88,2010-05-15,Approved,95
+SUP-208,Tamarin Logistics,Almara,Port-Azur,Freight forwarding,Peter Garcia,p.garcia@tamarin.example.com,+999 26 57 95 61,2011-05-13,Approved,93
+SUP-209,Tazrit Metal Works,Almara,Tazrit,Machining,Eva Meyer,e.meyer@tazrit.example.com,+999 23 13 15 69,2008-03-26,Approved,96
+SUP-210,Atlas Ground Equipment,Almara,Port-Azur,Ground support equipment,Tarik Meyer,t.meyer@atlas.example.com,+999 24 25 12 47,2016-03-07,Approved,71
+SUP-221,Vega Composites,Spain,Seville,Composite materials,Marco Haddadi,m.haddadi@vega.example.com,+1 943 662 617,2011-09-15,Approved,69
+SUP-222,Polaris Batteries,Norway,Oslo,Batteries,Hassan Haddadi,h.haddadi@polaris.example.com,+420 205 163 971,2022-05-08,Approved,84
+SUP-224,Nimbus Electrical,Portugal,Porto,Wiring & connectors,Laura Meyer,l.meyer@nimbus.example.com,+39 351 341 429,2016-02-19,Approved,70
+SUP-226,Orion NDT Supplies,Italy,Turin,NDT consumables,Eva Haddadi,e.haddadi@orion.example.com,+31 595 333 668,2012-11-16,Approved,96
+SUP-229,Falcon Lubricants,Belgium,Antwerp,Oils & lubricants,Nabil Brahimi,n.brahimi@falcon.example.com,+39 855 605 887,2018-03-10,Approved,90
+SUP-237,Kestrel Calibration Lab,Almara,Belkassem,Calibration services,Eva Moreau,e.moreau@kestrel.example.com,+999 25 16 58 48,2017-05-08,Approved,87
+SUP-239,Pelican Packaging,Almara,Tazrit,Packaging,Sami Rossi,s.rossi@pelican.example.com,+999 25 77 58 10,2013-06-09,Under review,65
+SUP-257,Ibis Training Media,Almara,Port-Azur,Training material,Nabil Dubois,n.dubois@ibis.example.com,+999 25 42 84 86,2010-02-28,Approved,64
+SUP-259,Cobalt Fasteners Inc,United States,Wichita,Fasteners,Mona Moreau,m.moreau@cobalt.example.com,+32 656 235 183,2022-01-16,Approved,96
+SUP-260,Quantum Test Systems,Canada,Montreal,Test equipment,Clara Larsen,c.larsen@quantum.example.com,+31 390 465 513,2010-12-04,Approved,74

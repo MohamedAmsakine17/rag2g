@@ -1,0 +1,6 @@
+.venv
+data
+models
+bench
+**/__pycache__
+*.sqlite

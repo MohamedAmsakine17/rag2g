@@ -1,0 +1,738 @@
+[
+ {
+  "id": "c6-fr-01",
+  "q": "Quel est le montant du forfait annuel prévu par le contrat de maintenance Air Sahelia signé en février 2025 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "2 115 000"
+  ],
+  "docs": [
+   "fr02"
+  ]
+ },
+ {
+  "id": "c6-fr-02",
+  "q": "Quel taux de conformité global l'audit AQ-2026-03 a-t-il mesuré ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "91,4 %",
+   "91,4"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c6-fr-03",
+  "q": "Quel budget d'investissement le conseil d'administration a-t-il approuvé pour la construction du hangar 3 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "42,5 millions"
+  ],
+  "docs": [
+   "fr05"
+  ]
+ },
+ {
+  "id": "c6-fr-04",
+  "q": "En combien de jours la visite C record de l'ATR 72-600 AL-SHE a-t-elle été bouclée selon AMA Infos n° 27 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "11 jours"
+  ],
+  "docs": [
+   "fr08"
+  ]
+ },
+ {
+  "id": "c6-fr-05",
+  "q": "Dans l'accord actuellement en vigueur avec Air Sahelia, de combien de temps l'équipe dispose-t-elle pour se mobiliser quand un appareil est cloué au sol ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "4 heures"
+  ],
+  "docs": [
+   "fr02"
+  ]
+ },
+ {
+  "id": "c6-fr-06",
+  "q": "Combien un salarié touche-t-il par jour lorsqu'il est envoyé travailler hors du pays ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "210 DAL"
+  ],
+  "docs": [
+   "fr04"
+  ]
+ },
+ {
+  "id": "c6-fr-07",
+  "q": "Quel outil de serrage a servi sur un avion alors que sa vérification périodique n'était plus valable ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "TQ-48812"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c6-fr-08",
+  "q": "D'après les auditeurs, combien d'heures de perfectionnement les mécaniciens certifiés suivent-ils en moyenne chaque année ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "21 heures"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c6-fr-09",
+  "q": "Quelle est l'adresse e-mail de la personne qui a signé pour AMA le contrat de maintenance Air Sahelia de 2025 ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "l.mansour@ama-aero.alm"
+  ],
+  "docs": [
+   "en06"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c6-fr-10",
+  "q": "Quel est le numéro de téléphone du fournisseur à qui a été adressé le bon de commande BC-2026-0412 ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "+999 21 44 70 12"
+  ],
+  "docs": [
+   "en05"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c6-fr-11",
+  "q": "À quelle date a pris effet la nomination du successeur du directeur commercial qui avait signé le contrat Air Sahelia de 2024 ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "1er janvier 2025"
+  ],
+  "docs": [
+   "fr05"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c6-fr-12",
+  "q": "Quelle expérience minimale faut-il pour suivre la formation d'inspection boroscopique du moteur PW127M ?",
+  "cat": "crosslang",
+  "lang": "fr",
+  "expect": [
+   "2 years of engine shop experience"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c6-fr-13",
+  "q": "Quelle somme annuelle est allouée à chaque technicien certificateur pour son outillage personnel ?",
+  "cat": "crosslang",
+  "lang": "fr",
+  "expect": [
+   "DAL 650"
+  ],
+  "docs": [
+   "en09"
+  ]
+ },
+ {
+  "id": "c6-fr-14",
+  "q": "Quel est le montant total du contrat de formation signé avec Atlas Bleu Cargo ?",
+  "cat": "crosslang",
+  "lang": "fr",
+  "expect": [
+   "412.000"
+  ],
+  "docs": [
+   "ar02"
+  ]
+ },
+ {
+  "id": "c6-fr-15",
+  "q": "Quelle moyenne a obtenue la major de la promotion 2026 de l'Académie ?",
+  "cat": "crosslang",
+  "lang": "fr",
+  "expect": [
+   "17.85"
+  ],
+  "docs": [
+   "ar05"
+  ]
+ },
+ {
+  "id": "c6-fr-16",
+  "q": "mastic perime trouve au magasin de belkassem c quoi le numero de lot",
+  "cat": "noisy",
+  "lang": "fr",
+  "expect": [
+   "LOT 77-3051",
+   "77-3051"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c6-fr-17",
+  "q": "delai moyen de livraison nordavia pr les freins atr ?? c pour ca qu on a changé de fournisseur",
+  "cat": "noisy",
+  "lang": "fr",
+  "expect": [
+   "38 jours"
+  ],
+  "docs": [
+   "fr07"
+  ]
+ },
+ {
+  "id": "c6-fr-18",
+  "q": "pendant les travaux de la piste 2 les essais moteur se font ou",
+  "cat": "noisy",
+  "lang": "fr",
+  "expect": [
+   "P4"
+  ],
+  "docs": [
+   "mx02"
+  ]
+ },
+ {
+  "id": "c6-fr-19",
+  "q": "Quel est le statut du fournisseur Nordavia Components dans la liste des fournisseurs approuvés ?",
+  "cat": "table",
+  "lang": "fr",
+  "expect": [
+   "Suspended"
+  ],
+  "docs": [
+   "en05"
+  ]
+ },
+ {
+  "id": "c6-fr-20",
+  "q": "Quel chiffre d'affaires (en millions de DAL) le segment Formation a-t-il réalisé au T3 2026 ?",
+  "cat": "table",
+  "lang": "fr",
+  "expect": [
+   "3.9"
+  ],
+  "docs": [
+   "en07"
+  ]
+ },
+ {
+  "id": "c6-en-01",
+  "q": "How many days does the ATR 72-600 B1/B2 type rating course last?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "62 days"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c6-en-02",
+  "q": "What was the on-time redelivery rate in Q3 2026?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "88%"
+  ],
+  "docs": [
+   "en07"
+  ]
+ },
+ {
+  "id": "c6-en-03",
+  "q": "On what date did the towing incident IR-2026-031 occur?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "22 May 2026"
+  ],
+  "docs": [
+   "en04"
+  ]
+ },
+ {
+  "id": "c6-en-04",
+  "q": "According to SB-2026-07, what is the maximum state of charge for stored spare lithium batteries?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "30%"
+  ],
+  "docs": [
+   "en08"
+  ]
+ },
+ {
+  "id": "c6-en-05",
+  "q": "If I pull out of an Academy class less than two weeks before it begins, how much of the price will I still be billed?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "30%"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c6-en-06",
+  "q": "A mechanic can't find one of their instruments after finishing a job: how long do they have to tell their supervisor?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "15 minutes"
+  ],
+  "docs": [
+   "en08"
+  ]
+ },
+ {
+  "id": "c6-en-07",
+  "q": "What was the underlying reason the tug lost its connection to the aircraft during the May towing event?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "TB-SP-220"
+  ],
+  "docs": [
+   "en04"
+  ]
+ },
+ {
+  "id": "c6-en-08",
+  "q": "Which airline committed to a five-year deal for ramp-side servicing at Belkassem, according to the third-quarter review?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "Corniche Airways"
+  ],
+  "docs": [
+   "en07"
+  ]
+ },
+ {
+  "id": "c6-en-09",
+  "q": "What is the phone extension of the person who reported incident IR-2026-031?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "2420"
+  ],
+  "docs": [
+   "en06"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c6-en-10",
+  "q": "What is the e-mail address of the Academy coordinator named in the training contract with Atlas Bleu Cargo?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "ka.benali@ama-aero.alm"
+  ],
+  "docs": [
+   "en06"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c6-en-11",
+  "q": "What budget did the health and safety committee approve following the towing incident in which an ATR wingtip struck a ground power unit?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "38.000"
+  ],
+  "docs": [
+   "ar06"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c6-en-12",
+  "q": "What is the e-mail address of the contact person at the supplier that replaced Nordavia Components for ATR brake assemblies?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "g.pellow@turbofan-parts.example.com"
+  ],
+  "docs": [
+   "en05"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c6-en-13",
+  "q": "What hourly labour rate for out-of-scope work was set in the 2024 Air Sahelia maintenance contract?",
+  "cat": "crosslang",
+  "lang": "en",
+  "expect": [
+   "145 DAL"
+  ],
+  "docs": [
+   "fr01"
+  ]
+ },
+ {
+  "id": "c6-en-14",
+  "q": "What is the total amount including VAT of purchase order BC-2026-0412?",
+  "cat": "crosslang",
+  "lang": "en",
+  "expect": [
+   "96 480"
+  ],
+  "docs": [
+   "fr06"
+  ]
+ },
+ {
+  "id": "c6-en-15",
+  "q": "How many working days of paid annual leave are AMA employees entitled to?",
+  "cat": "crosslang",
+  "lang": "en",
+  "expect": [
+   "26 jours"
+  ],
+  "docs": [
+   "fr04"
+  ]
+ },
+ {
+  "id": "c6-en-16",
+  "q": "During Ramadan, at what time does the first staff shuttle bus leave?",
+  "cat": "crosslang",
+  "lang": "en",
+  "expect": [
+   "07:15"
+  ],
+  "docs": [
+   "ar01"
+  ]
+ },
+ {
+  "id": "c6-en-17",
+  "q": "were do i pick up my badge on my 1st day",
+  "cat": "noisy",
+  "lang": "en",
+  "expect": [
+   "room 012",
+   "salle 012"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c6-en-18",
+  "q": "borescope pw127 course how much does it cost",
+  "cat": "noisy",
+  "lang": "en",
+  "expect": [
+   "5,400"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c6-en-19",
+  "q": "What is the extension number of Karima Benali?",
+  "cat": "table",
+  "lang": "en",
+  "expect": [
+   "2315"
+  ],
+  "docs": [
+   "en06"
+  ]
+ },
+ {
+  "id": "c6-en-20",
+  "q": "What is the calibration interval for pressure gauges under policy TCP-04?",
+  "cat": "table",
+  "lang": "en",
+  "expect": [
+   "6 months"
+  ],
+  "docs": [
+   "en09"
+  ]
+ },
+ {
+  "id": "c6-ar-01",
+  "q": "متى ينتهي الدوام الإداري خلال شهر رمضان حسب التعميم رقم 14/2026؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "15:00"
+  ],
+  "docs": [
+   "ar01"
+  ]
+ },
+ {
+  "id": "c6-ar-02",
+  "q": "كم عدد الفنيين الذين سيستفيدون من التكوين بموجب العقد TR-2026-ABC-09؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "14"
+  ],
+  "docs": [
+   "ar02",
+   "en07"
+  ]
+ },
+ {
+  "id": "c6-ar-03",
+  "q": "كم بلغ عدد خريجي دفعة 2026 بأكاديمية ألمارا؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "29"
+  ],
+  "docs": [
+   "ar05"
+  ]
+ },
+ {
+  "id": "c6-ar-04",
+  "q": "متى موعد الاجتماع القادم للجنة الصحة والسلامة؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "2026-09-09"
+  ],
+  "docs": [
+   "ar06"
+  ]
+ },
+ {
+  "id": "c6-ar-05",
+  "q": "على أي بعد من الحظيرة يسمح لي بإشعال سيجارة؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "50 مترا"
+  ],
+  "docs": [
+   "ar04"
+  ]
+ },
+ {
+  "id": "c6-ar-06",
+  "q": "مع أي مؤسسة جامعية اتفقت الأكاديمية على إطلاق شهادة مهنية مشتركة؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "جامعة بلقاسم التقنية"
+  ],
+  "docs": [
+   "ar05"
+  ]
+ },
+ {
+  "id": "c6-ar-07",
+  "q": "ما هي المهلة الممنوحة لمستودع تازريت لمعالجة النقائص التي رصدها رجال الإطفاء؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "15 يوما"
+  ],
+  "docs": [
+   "ar03"
+  ]
+ },
+ {
+  "id": "c6-ar-08",
+  "q": "أين يجب على العمال ترك مركباتهم ما دامت أشغال التوسعة جارية؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "P2"
+  ],
+  "docs": [
+   "ar01"
+  ]
+ },
+ {
+  "id": "c6-ar-09",
+  "q": "ما هو رقم الهاتف المحمول للشخص المكلف بالترخيص لتجارب المحركات أثناء إغلاق المدرج 2؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "+999 661 73 58 24"
+  ],
+  "docs": [
+   "en06"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c6-ar-10",
+  "q": "ما هو سعر الوحدة في قائمة أسعار 2026 لصمام المؤازرة الذي طلب في أمر الشراء BC-2026-0412؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "20120"
+  ],
+  "docs": [
+   "en03"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c6-ar-11",
+  "q": "كم يكلف في كتالوج التدريب مقرر العوامل البشرية الذي يجب على الموظفين الجدد متابعته خلال أسبوعهم الأول؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "2,100"
+  ],
+  "docs": [
+   "en01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c6-ar-12",
+  "q": "كم عدد الملاحظات من المستوى الأول في تقرير التدقيق AQ-2026-03؟",
+  "cat": "crosslang",
+  "lang": "ar",
+  "expect": [
+   "Constats de niveau 1 : 4"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c6-ar-13",
+  "q": "ما رقم الخط الساخن للسلامة حسب النشرة SB-2026-07؟",
+  "cat": "crosslang",
+  "lang": "ar",
+  "expect": [
+   "4444"
+  ],
+  "docs": [
+   "en08",
+   "mx01"
+  ]
+ },
+ {
+  "id": "c6-ar-14",
+  "q": "كم مره التاخير في الشهر يعطيك انذار كتابي",
+  "cat": "noisy",
+  "lang": "ar",
+  "expect": [
+   "ثلاث مرات"
+  ],
+  "docs": [
+   "ar04"
+  ]
+ },
+ {
+  "id": "c6-ar-15",
+  "q": "شو رقم الدعم المعلوماتي للموظفين الجدد",
+  "cat": "noisy",
+  "lang": "ar",
+  "expect": [
+   "5000"
+  ],
+  "docs": [
+   "mx01"
+  ]
+ },
+ {
+  "id": "c6-ar-16",
+  "q": "مجلس الاداره وافق على كم ميزانيه للحظيره 3",
+  "cat": "noisy",
+  "lang": "ar",
+  "expect": [
+   "42,5 millions"
+  ],
+  "docs": [
+   "fr05"
+  ]
+ },
+ {
+  "id": "c6-ar-17",
+  "q": "ما هو البريد الإلكتروني لكريم بن علي رئيس المخازن؟",
+  "cat": "table",
+  "lang": "ar",
+  "expect": [
+   "kbenali.stores@ama-aero.alm"
+  ],
+  "docs": [
+   "en06",
+   "fr07"
+  ]
+ },
+ {
+  "id": "c6-ar-18",
+  "q": "ما هو سعر الوحدة للقطعة HX-7730-12 في قائمة أسعار سنة 2025؟",
+  "cat": "table",
+  "lang": "ar",
+  "expect": [
+   "18950"
+  ],
+  "docs": [
+   "en02"
+  ]
+ },
+ {
+  "id": "c6-ar-19",
+  "q": "كم عدد طفايات الحريق المنتهية الصلاحية التي رصدها تقرير تفتيش مستودع تازريت؟",
+  "cat": "table",
+  "lang": "ar",
+  "expect": [
+   "7 طفايات"
+  ],
+  "docs": [
+   "ar03"
+  ]
+ },
+ {
+  "id": "c6-ar-20",
+  "q": "ما هو موقع تخزين حاسوب بيانات الهواء RIM-ADC-3300 في قائمة أسعار 2026؟",
+  "cat": "table",
+  "lang": "ar",
+  "expect": [
+   "BKM-R14-B3"
+  ],
+  "docs": [
+   "en03"
+  ]
+ }
+]

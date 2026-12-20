@@ -1,0 +1,888 @@
+[
+ {
+  "id": "c3-fr-01",
+  "q": "Quel montant Blue Cedar a-t-il proposé pour le lot 2 (scanner) lors de l'ouverture des plis de l'appel d'offres 07/RHROS/2026 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "6 950 000,00"
+  ],
+  "docs": [
+   "fr01"
+  ]
+ },
+ {
+  "id": "c3-fr-02",
+  "q": "Quel est le numéro de série du scanner Blue Cedar Helix 64 installé au CHR Kasbat Nour ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "BC-CT64-2026-0457"
+  ],
+  "docs": [
+   "fr02",
+   "en05"
+  ]
+ },
+ {
+  "id": "c3-fr-03",
+  "q": "Combien est payée une période d'astreinte à domicile de 24 heures depuis la revalorisation de 2026 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "180 TZD"
+  ],
+  "docs": [
+   "fr05"
+  ]
+ },
+ {
+  "id": "c3-fr-04",
+  "q": "Quel est le numéro du mandat de paiement émis pour régler la facture FAC-PCS-26-04417 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "MP-2026-2291"
+  ],
+  "docs": [
+   "fr07"
+  ]
+ },
+ {
+  "id": "c3-fr-05",
+  "q": "Quelle est la date limite de dépôt des plis pour l'appel d'offres n° 19/RHROS/2026 ?",
+  "cat": "lookup",
+  "lang": "fr",
+  "expect": [
+   "mardi 8 décembre 2026"
+  ],
+  "docs": [
+   "mx03"
+  ]
+ },
+ {
+  "id": "c3-en-01",
+  "q": "What is the IBAN of the dedicated bank account for grant GMHF-TZ-2026-031?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "ZR12 0045 1200 0331 8745 9921 004"
+  ],
+  "docs": [
+   "en03"
+  ]
+ },
+ {
+  "id": "c3-en-02",
+  "q": "What is the 24/7 support hotline number for the MedTrak 5 system?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "+33 4 72 55 18 99"
+  ],
+  "docs": [
+   "en02"
+  ]
+ },
+ {
+  "id": "c3-en-03",
+  "q": "How long was the laboratory interface down during incident INC-2026-1103-01?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "6 h 40 min"
+  ],
+  "docs": [
+   "en04"
+  ]
+ },
+ {
+  "id": "c3-en-04",
+  "q": "What is the company registration number of Blue Cedar Medical Imaging Ltd in England and Wales?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "08817342"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c3-en-05",
+  "q": "How much of the maternal health grant had been spent by 30 September 2026?",
+  "cat": "lookup",
+  "lang": "en",
+  "expect": [
+   "USD 318,400"
+  ],
+  "docs": [
+   "en06"
+  ]
+ },
+ {
+  "id": "c3-ar-01",
+  "q": "ما هو مبلغ غرامة التأخير المفروضة بسبب سند الطلب رقم BC-PH-2026-0912؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "18.616,00"
+  ],
+  "docs": [
+   "ar02"
+  ]
+ },
+ {
+  "id": "c3-ar-02",
+  "q": "كم عدد المناصب المفتوحة في مباراة توظيف الممرضين والقابلات وتقنيي الأشعة؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "٢٤ منصبا"
+  ],
+  "docs": [
+   "ar01"
+  ]
+ },
+ {
+  "id": "c3-ar-03",
+  "q": "كم عدد المستعملين المرجعيين الذين تم تعيينهم استعدادا لانطلاق نظام ميدتراك؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "٤٨ «مستعملا مرجعيا»"
+  ],
+  "docs": [
+   "ar06"
+  ]
+ },
+ {
+  "id": "c3-ar-04",
+  "q": "كم عدد جلسات تصفية الدم المنجزة خلال شهر غشت ٢٠٢٦ لدى مركز الوفاق؟",
+  "cat": "lookup",
+  "lang": "ar",
+  "expect": [
+   "١٠٤٨"
+  ],
+  "docs": [
+   "ar05"
+  ]
+ },
+ {
+  "id": "c3-en-06",
+  "q": "What does the imaging vendor owe the hospital network if it finishes the installation behind schedule?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "one-thousandth (1/1000)"
+  ],
+  "docs": [
+   "en01"
+  ]
+ },
+ {
+  "id": "c3-en-07",
+  "q": "Why was the intruder able to log on to the lab workstations without a second verification step?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "not yet for internal logins"
+  ],
+  "docs": [
+   "en04"
+  ]
+ },
+ {
+  "id": "c3-en-08",
+  "q": "Which kinds of spending can never be charged to the donor-funded childbirth programme?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "taxes recoverable by the Grantee"
+  ],
+  "docs": [
+   "en03"
+  ]
+ },
+ {
+  "id": "c3-en-09",
+  "q": "How is the software company compensated against if it is slow to restore a site-wide outage after go-live?",
+  "cat": "semantic",
+  "lang": "en",
+  "expect": [
+   "Service credits of 2 %"
+  ],
+  "docs": [
+   "en02"
+  ]
+ },
+ {
+  "id": "c3-fr-06",
+  "q": "Que reçoit un agent qui a assuré plus de nuits de permanence que le maximum rémunéré dans le mois ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "repos compensateur"
+  ],
+  "docs": [
+   "fr05"
+  ]
+ },
+ {
+  "id": "c3-fr-07",
+  "q": "À quelle température doivent voyager les produits fragiles comme l'insuline livrés par le grossiste ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "entre 2 °C et 8 °C"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c3-fr-08",
+  "q": "Pourquoi la proposition la moins chère pour le tomodensitomètre n'a-t-elle pas été retenue ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "techniquement non conforme"
+  ],
+  "docs": [
+   "fr01"
+  ]
+ },
+ {
+  "id": "c3-fr-09",
+  "q": "Quel danger les auditeurs voient-ils si la caution bancaire couvrant l'acompte versé pour l'IRM n'est pas allongée ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "perdrait toute couverture"
+  ],
+  "docs": [
+   "fr06"
+  ]
+ },
+ {
+  "id": "c3-fr-10",
+  "q": "Qui fournit les traitements contre l'anémie des patients dialysés dans le centre privé ?",
+  "cat": "semantic",
+  "lang": "fr",
+  "expect": [
+   "fournis par la pharmacie du Réseau"
+  ],
+  "docs": [
+   "fr04"
+  ]
+ },
+ {
+  "id": "c3-ar-05",
+  "q": "هل سيظل بإمكان الأطباء إرسال طلبات التحاليل على الورق بعد تشغيل النظام الجديد؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "لن تُقبل الطلبات الورقية"
+  ],
+  "docs": [
+   "ar06"
+  ]
+ },
+ {
+  "id": "c3-ar-06",
+  "q": "هل كان الماء المستعمل في جلسات تصفية الكلي سليما من الناحية الميكروبية خلال الصيف؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "مطابقة للمعايير"
+  ],
+  "docs": [
+   "ar05"
+  ]
+ },
+ {
+  "id": "c3-ar-07",
+  "q": "هل يمكن لشخص يبلغ من العمر خمسين عاما أن يترشح لمناصب التمريض المعلن عنها؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "٤٥ سنة"
+  ],
+  "docs": [
+   "ar01"
+  ]
+ },
+ {
+  "id": "c3-ar-08",
+  "q": "كيف عوضت الطبيبة التي قامت بحراسة زائدة عن الحد المسموح به في أكتوبر؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "راحة تعويضية"
+  ],
+  "docs": [
+   "ar04"
+  ]
+ },
+ {
+  "id": "c3-ar-09",
+  "q": "هل يحق للموظف أن يطالب باسترجاع فواتير المطعم خلال تنقله في مهمة داخل البلاد؟",
+  "cat": "semantic",
+  "lang": "ar",
+  "expect": [
+   "مصاريف الأكل"
+  ],
+  "docs": [
+   "mx04"
+  ]
+ },
+ {
+  "id": "c3-en-10",
+  "q": "What is the phone number of the person who signed the imaging equipment supply contract on behalf of the supplier?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "+44 161 496 0732"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-en-11",
+  "q": "What is the email address of the project coordinator named in the GMHF grant agreement?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "fz.idrissi@rhros-sebrine.org"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-en-12",
+  "q": "What is the email address of the implementation lead at the vendor whose product was affected by incident INC-2026-1103-01?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "d.mercer@nimbus-hi.com"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 3
+ },
+ {
+  "id": "c3-en-13",
+  "q": "What is the serial number of the MRI system covered by the contract signed in Kasbat Nour on 24 March 2026?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "BC-MR15-2026-0213"
+  ],
+  "docs": [
+   "en05"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-en-14",
+  "q": "What is the IBAN of the supplier that issued credit note AV-PCS-26-0098?",
+  "cat": "multihop",
+  "lang": "en",
+  "expect": [
+   "ZR58 0031 0700 4412 9085 3317 260"
+  ],
+  "docs": [
+   "fr03",
+   "mx02"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-fr-11",
+  "q": "Quel est le numéro de téléphone de l'associé du cabinet qui a relevé un écart d'inventaire de 3,8 % à la pharmacie centrale ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "+219 5 22 47 90 12"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-fr-12",
+  "q": "À quelle date a eu lieu la réception provisoire du scanner livré par l'entreprise dont James Whitfield est le directeur régional des ventes ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "9 septembre 2026"
+  ],
+  "docs": [
+   "fr02"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-fr-13",
+  "q": "Combien de séances de dialyse ont été réalisées au troisième trimestre 2026 par le prestataire signataire de la convention CS-DIA-2026-02 ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "٣٢٤٠"
+  ],
+  "docs": [
+   "ar05"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-fr-14",
+  "q": "Quel est le courriel de la personne qui a signé, par délégation, la lettre de mise en demeure relative au bon de commande BC-PH-2026-0912 ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "k.bensouda@rhros-sebrine.org"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-fr-15",
+  "q": "Quelle est l'estimation du lot 1 de l'appel d'offres lancé pour les équipements financés par le bailleur dont Ingrid Solberg est chargée de programme ?",
+  "cat": "multihop",
+  "lang": "fr",
+  "expect": [
+   "1 684 000,00"
+  ],
+  "docs": [
+   "mx03"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-ar-10",
+  "q": "ما هو البريد الإلكتروني للمسؤول الذي أعد تقرير الفصل الثالث حول جلسات تصفية الدم؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "r.alaoui@rhros-sebrine.org"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-ar-11",
+  "q": "ما هو رقم الحساب البنكي الدولي (IBAN) للشركة التي تقرر إشعارها بغرامات التأخير بسبب جهاز الرنين المغناطيسي؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "GB47 BCMI 4021 7765 0193 58"
+  ],
+  "docs": [
+   "en01",
+   "mx02"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-ar-12",
+  "q": "ما هو رقم هاتف مديرة مشروع التركيب لدى الشركة التي سلمت جهاز السكانير للمركز الاستشفائي الجهوي؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "+44 161 496 0745"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-ar-13",
+  "q": "ما هو البريد الإلكتروني لمسؤولة الحساب لدى الشركة التي تنجز النظام المعلوماتي الذي سينطلق يوم ١ دجنبر ٢٠٢٦؟",
+  "cat": "multihop",
+  "lang": "ar",
+  "expect": [
+   "p.raman@nimbus-hi.com"
+  ],
+  "docs": [
+   "mx01",
+   "mx02"
+  ],
+  "hops": 2
+ },
+ {
+  "id": "c3-en-15",
+  "q": "Which documents mention Blue Cedar Medical Imaging?",
+  "cat": "docset",
+  "lang": "en",
+  "docs_all": [
+   "ar03",
+   "en01",
+   "en02",
+   "en05",
+   "fr01",
+   "fr02",
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c3-ar-14",
+  "q": "ما هي الوثائق التي تذكر شركة الصيدلية المركزية للجنوب؟",
+  "cat": "docset",
+  "lang": "ar",
+  "docs_all": [
+   "ar02",
+   "ar03",
+   "fr03",
+   "fr06",
+   "fr07",
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c3-fr-16",
+  "q": "Quels documents mentionnent la société Nimbus Health Informatics ?",
+  "cat": "docset",
+  "lang": "fr",
+  "docs_all": [
+   "ar03",
+   "ar06",
+   "en02",
+   "en04",
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c3-fr-17",
+  "q": "Quels documents mentionnent le Centre de dialyse Al Wifaq ?",
+  "cat": "docset",
+  "lang": "fr",
+  "docs_all": [
+   "ar03",
+   "ar04",
+   "ar05",
+   "fr04",
+   "fr06",
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c3-en-16",
+  "q": "Which documents mention the Global Maternal Health Fund?",
+  "cat": "docset",
+  "lang": "en",
+  "docs_all": [
+   "en03",
+   "en05",
+   "en06",
+   "fr08",
+   "mx01",
+   "mx03",
+   "mx04"
+  ]
+ },
+ {
+  "id": "c3-ar-15",
+  "q": "ما هي الوثائق التي يرد فيها اسم ليلى التازي؟",
+  "cat": "docset",
+  "lang": "ar",
+  "docs_all": [
+   "ar03",
+   "en01",
+   "en02",
+   "en03",
+   "en06",
+   "fr03",
+   "fr04",
+   "fr05",
+   "mx01",
+   "mx04"
+  ]
+ },
+ {
+  "id": "c3-fr-18",
+  "q": "Quels documents mentionnent Youssef El Amrani ?",
+  "cat": "docset",
+  "lang": "fr",
+  "docs_all": [
+   "ar03",
+   "en01",
+   "en05",
+   "fr01",
+   "fr02",
+   "mx01"
+  ]
+ },
+ {
+  "id": "c3-ar-16",
+  "q": "ما هي الوثائق التي تذكر هشام الوزاني؟",
+  "cat": "docset",
+  "lang": "ar",
+  "docs_all": [
+   "ar02",
+   "ar03",
+   "fr03",
+   "fr07",
+   "mx01"
+  ]
+ },
+ {
+  "id": "c3-en-17",
+  "q": "Which documents mention the Banque Atlantique de Tazrout?",
+  "cat": "docset",
+  "lang": "en",
+  "docs_all": [
+   "en03",
+   "fr03",
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c3-fr-19",
+  "q": "Quels documents mentionnent le logiciel MedTrak ?",
+  "cat": "docset",
+  "lang": "fr",
+  "docs_all": [
+   "ar06",
+   "en02",
+   "en04"
+  ]
+ },
+ {
+  "id": "c3-ar-17",
+  "q": "ما هي الوثائق التي تذكر مكتب الحضرمي وشركاؤه؟",
+  "cat": "docset",
+  "lang": "ar",
+  "docs_all": [
+   "fr06",
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c3-en-18",
+  "q": "Which documents mention the Tiznar Provincial Hospital?",
+  "cat": "docset",
+  "lang": "en",
+  "docs_all": [
+   "ar01",
+   "ar02",
+   "ar03",
+   "ar04",
+   "ar05",
+   "ar06",
+   "en02",
+   "en05",
+   "fr04",
+   "mx01"
+  ]
+ },
+ {
+  "id": "c3-ar-18",
+  "q": "ما هي الوثائق التي تذكر عبد العالي الكتاني؟",
+  "cat": "docset",
+  "lang": "ar",
+  "docs_all": [
+   "ar05",
+   "fr04",
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c3-fr-20",
+  "q": "Quels documents mentionnent Mustapha Haddaoui ?",
+  "cat": "docset",
+  "lang": "fr",
+  "docs_all": [
+   "fr03",
+   "fr07",
+   "mx01",
+   "mx02"
+  ]
+ },
+ {
+  "id": "c3-en-19",
+  "q": "What is the price per haemodialysis session under the agreement with the Al Wifaq centre?",
+  "cat": "crosslingual",
+  "lang": "en",
+  "expect": [
+   "850,00 TZD"
+  ],
+  "docs": [
+   "fr04"
+  ]
+ },
+ {
+  "id": "c3-en-20",
+  "q": "What is the maximum yearly value of orders under pharmacy framework agreement AC-PH-2026-03?",
+  "cat": "crosslingual",
+  "lang": "en",
+  "expect": [
+   "9 600 000,00"
+  ],
+  "docs": [
+   "fr03"
+  ]
+ },
+ {
+  "id": "c3-en-21",
+  "q": "How many patients were being treated at the Al Wifaq dialysis centre at the end of September 2026?",
+  "cat": "crosslingual",
+  "lang": "en",
+  "expect": [
+   "٨٤ مريضا"
+  ],
+  "docs": [
+   "ar05"
+  ]
+ },
+ {
+  "id": "c3-en-22",
+  "q": "What average supplier payment delay did the auditors find in the 2025-2026 review?",
+  "cat": "crosslingual",
+  "lang": "en",
+  "expect": [
+   "94 jours"
+  ],
+  "docs": [
+   "fr06"
+  ]
+ },
+ {
+  "id": "c3-en-23",
+  "q": "What amount of late-delivery penalties was estimated for the MRI at the October 2026 follow-up committee?",
+  "cat": "crosslingual",
+  "lang": "en",
+  "expect": [
+   "1.085.280,00"
+  ],
+  "docs": [
+   "ar03"
+  ]
+ },
+ {
+  "id": "c3-fr-21",
+  "q": "Quel est le montant total de la subvention accordée par le Global Maternal Health Fund ?",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "expect": [
+   "USD 1,250,000"
+  ],
+  "docs": [
+   "en03"
+  ]
+ },
+ {
+  "id": "c3-fr-22",
+  "q": "Combien de comptes ont vu leur mot de passe réinitialisé après l'incident d'hameçonnage de novembre 2026 ?",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "expect": [
+   "312 laboratory and pharmacy accounts"
+  ],
+  "docs": [
+   "en04"
+  ]
+ },
+ {
+  "id": "c3-fr-23",
+  "q": "Pendant combien de temps l'ancien système d'information restera-t-il consultable en lecture seule après le démarrage de MedTrak ?",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "expect": [
+   "ستة أشهر"
+  ],
+  "docs": [
+   "ar06"
+  ]
+ },
+ {
+  "id": "c3-fr-24",
+  "q": "Quand est prévue la réception définitive du projet MedTrak 5 ?",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "expect": [
+   "30 April 2027"
+  ],
+  "docs": [
+   "en02"
+  ]
+ },
+ {
+  "id": "c3-fr-25",
+  "q": "Combien de sages-femmes avaient été formées aux urgences obstétricales à la fin du troisième trimestre 2026 ?",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "expect": [
+   "22 midwives out of the 60"
+  ],
+  "docs": [
+   "en06"
+  ]
+ },
+ {
+  "id": "c3-ar-19",
+  "q": "ما هو تاريخ انتهاء اتفاقية خدمات تصفية الدم مع مركز الوفاق؟",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "expect": [
+   "31 mars 2028"
+  ],
+  "docs": [
+   "fr04"
+  ]
+ },
+ {
+  "id": "c3-ar-20",
+  "q": "ما هو مبلغ الشريحة الثانية من منحة الصندوق العالمي لصحة الأم بالدولار؟",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "expect": [
+   "437,500"
+  ],
+  "docs": [
+   "en03"
+  ]
+ },
+ {
+  "id": "c3-ar-21",
+  "q": "ما هو مبلغ الإشعار الدائن الذي أصدرته الصيدلية المركزية للجنوب لتصحيح الفاتورة المتنازع عليها؟",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "expect": [
+   "37 500,00 TZD"
+  ],
+  "docs": [
+   "fr07"
+  ]
+ },
+ {
+  "id": "c3-ar-22",
+  "q": "كم يبلغ مبلغ التسبيق المؤدى لشركة الأرز الأزرق للتصوير الطبي؟",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "expect": [
+   "3,184,500.00"
+  ],
+  "docs": [
+   "en01"
+  ]
+ }
+]

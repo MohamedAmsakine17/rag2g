@@ -1,0 +1,506 @@
+[
+ {
+  "id": "T-L01",
+  "cat": "lookup",
+  "q": "Quel est le numéro de série de l'équipement inventorié sous la référence INV-0037 ?",
+  "expect": [
+   "SN347211"
+  ],
+  "docs": [
+   "17"
+  ],
+  "why": "17: inventaire annexe 9, ligne INV-0037 Vanne murale DN 200, n° série SN347211"
+ },
+ {
+  "id": "T-L02",
+  "cat": "lookup",
+  "q": "Selon la clause réf. Q-105 des clauses techniques détaillées du CPS, dans quel délai le bureau de contrôle archive-t-il les fiches de contrôle des matériaux ?",
+  "expect": [
+   "matériaux dans un délai de 9 jours"
+  ],
+  "docs": [
+   "25"
+  ],
+  "why": "25: (réf. Q-105) le bureau de contrôle archive les fiches de contrôle des matériaux dans un délai de 9 jours calendaires"
+ },
+ {
+  "id": "T-L03",
+  "cat": "lookup",
+  "q": "Quel est le numéro de dossier indiqué sur la fiche d'identification bancaire et fiscale de SNTR ?",
+  "expect": [
+   "DOS-2026-0008-B810"
+  ],
+  "docs": [
+   "23"
+  ],
+  "why": "23: fiche d'identification bancaire et fiscale, N° de dossier DOS-2026-0008-B810"
+ },
+ {
+  "id": "T-L04",
+  "cat": "lookup",
+  "q": "Quel est le montant HT de l'article 5.01 (branchement particulier complet en PVC Ø 160 mm) dans le bordereau des prix – détail estimatif ?",
+  "expect": [
+   "1 297 800,00"
+  ],
+  "docs": [
+   "02",
+   "03",
+   "04"
+  ],
+  "why": "02/03/04: BPU, article 5.01, 412 U x 3 150,00 = 1 297 800,00"
+ },
+ {
+  "id": "T-L05",
+  "cat": "lookup",
+  "q": "Quelle est la priorité de l'exigence EX-008 dans la matrice des exigences techniques ?",
+  "expect": [
+   "15 km. | Basse"
+  ],
+  "docs": [
+   "02",
+   "03"
+  ],
+  "why": "02/03: annexe 3, EX-008 déblais excédentaires vers décharge à moins de 15 km, priorité Basse"
+ },
+ {
+  "id": "T-L06",
+  "cat": "lookup",
+  "q": "Quel problème est décrit dans le ticket d'anomalie BT-1039 ?",
+  "expect": [
+   "colonnes tronquées"
+  ],
+  "docs": [
+   "13"
+  ],
+  "why": "13: BT-1039 Export PDF du BPU : colonnes tronquées en paysage"
+ },
+ {
+  "id": "T-L07",
+  "cat": "lookup",
+  "q": "Quelle est la réserve R4 relevée dans le procès-verbal de réception provisoire PV-RP-2026-031 ?",
+  "expect": [
+   "affaissement de 3 cm"
+  ],
+  "docs": [
+   "07"
+  ],
+  "why": "07: relevé des réserves, R4 chaussée rue 14 : affaissement de 3 cm sur 12 m2"
+ },
+ {
+  "id": "T-L08",
+  "cat": "lookup",
+  "q": "Dans le bordereau des prix (lot unique) de l'offre SNTR, quelle est la référence fournisseur de l'article 3.18 ?",
+  "expect": [
+   "15-5112-80"
+  ],
+  "docs": [
+   "21"
+  ],
+  "why": "21: BPU dense, article 3.18 canalisation béton armé Ø 800, réf. fourn. 15-5112-80"
+ },
+ {
+  "id": "T-S01",
+  "cat": "semantic",
+  "q": "Quel est le maximum que peuvent atteindre, au total, les sanctions financières infligées à l'entreprise qui dépasse le délai contractuel ?",
+  "expect": [
+   "plafonné à 10 %"
+  ],
+  "docs": [
+   "01"
+  ],
+  "why": "01: art. 12 pénalités de retard, montant cumulé plafonné à 10 % du montant initial"
+ },
+ {
+  "id": "T-S02",
+  "cat": "semantic",
+  "q": "Quel score minimal un candidat doit-il obtenir sur l'évaluation qualitative de son dossier pour que sa proposition de prix soit examinée ?",
+  "expect": [
+   "49 points sur 70"
+  ],
+  "docs": [
+   "06"
+  ],
+  "why": "06: RC art. 11, note technique >= 49 points sur 70 pour ouverture des offres financières"
+ },
+ {
+  "id": "T-S03",
+  "cat": "semantic",
+  "q": "De combien l'architecte cloud a-t-il fait baisser les dépenses d'hébergement de la banque grâce à l'optimisation financière et au dimensionnement automatique ?",
+  "expect": [
+   "Réduction de 37 %"
+  ],
+  "docs": [
+   "11",
+   "12"
+  ],
+  "why": "11/12: CV, réduction de 37 % des coûts d'infrastructure (FinOps, autoscaling)"
+ },
+ {
+  "id": "T-S04",
+  "cat": "semantic",
+  "q": "Quel engin de levage l'entreprise compte-t-elle mobiliser pour la mise en place des conduites, et de quelle capacité ?",
+  "expect": [
+   "Camion-grue 26 t"
+  ],
+  "docs": [
+   "19"
+  ],
+  "why": "19: mémoire technique, poste Pose : 1 camion-grue 26 t"
+ },
+ {
+  "id": "T-S05",
+  "cat": "semantic",
+  "q": "D'après le post-scriptum du courrier manuscrit, qui détient de quoi ouvrir la salle des installations techniques ?",
+  "expect": [
+   "gardien"
+  ],
+  "docs": [
+   "22"
+  ],
+  "why": "22: P.S. les clés du local technique sont chez le gardien (bât. B, porte 3)"
+ },
+ {
+  "id": "T-S06",
+  "cat": "semantic",
+  "q": "Quelle garantie de bonne fin l'entreprise retenue doit-elle déposer, et à hauteur de quelle proportion du prix ?",
+  "expect": [
+   "égale à 3 %"
+  ],
+  "docs": [
+   "26"
+  ],
+  "why": "26: pièces à produire, caution définitive égale à 3 % du montant du marché sous 30 jours"
+ },
+ {
+  "id": "T-S07",
+  "cat": "semantic",
+  "q": "Que représente, hors taxes et tous lots confondus, la seconde partie optionnelle des travaux ?",
+  "expect": [
+   "892 360,00"
+  ],
+  "docs": [
+   "16"
+  ],
+  "why": "16: récapitulatif financier, total tranche conditionnelle 2 = 892 360,00 DH HT"
+ },
+ {
+  "id": "T-S08",
+  "cat": "semantic",
+  "q": "À quelle adresse l'entreprise a-t-elle choisi de recevoir officiellement les correspondances liées à l'appel d'offres ?",
+  "expect": [
+   "rue Ibn Batouta"
+  ],
+  "docs": [
+   "14"
+  ],
+  "why": "14: déclaration sur l'honneur, domicile élu 12, rue Ibn Batouta – Tanger 90000"
+ },
+ {
+  "id": "T-S09",
+  "cat": "semantic",
+  "q": "Dans le calendrier d'exécution, combien de temps est réservé à la mise en place des conduites principales ?",
+  "expect": [
+   "Ø 800 | 6 mois"
+  ],
+  "docs": [
+   "05"
+  ],
+  "why": "05: annexe 6 planning, Pose collecteurs Ø 400 – Ø 800 : 6 mois"
+ },
+ {
+  "id": "T-S10",
+  "cat": "semantic",
+  "q": "À quelle date le maître d'ouvrage a-t-il signé le certificat confirmant que l'entreprise a bien exécuté les travaux de réseau d'eaux usées ?",
+  "expect": [
+   "15 novembre 2026"
+  ],
+  "docs": [
+   "09",
+   "10"
+  ],
+  "why": "09/10: attestation de référence, fait à Tanger le 15 novembre 2026"
+ },
+ {
+  "id": "T-S11",
+  "cat": "semantic",
+  "q": "Quel type d'erreur logicielle a fait échouer l'envoi de la soumission dans l'application de suivi ?",
+  "expect": [
+   "NullReferenceException"
+  ],
+  "docs": [
+   "13"
+  ],
+  "why": "13: détails techniques, System.NullReferenceException dans SubmitBidHandler"
+ },
+ {
+  "id": "T-S12",
+  "cat": "semantic",
+  "q": "Dans l'envoi de documents complémentaires adressé à l'ARIN, combien de pages compte le document qui organise la maîtrise des contrôles et des non-conformités du chantier ?",
+  "expect": [
+   "Plan d'assurance qualité | 24"
+  ],
+  "docs": [
+   "20"
+  ],
+  "why": "20: bordereau d'envoi, Plan d'assurance qualité : 24 pages"
+ },
+ {
+  "id": "T-M01",
+  "cat": "multihop",
+  "q": "Combien de salariés la société représentée par Mme Salma Benjelloun a-t-elle déclarés à la CNSS pour le mois d'octobre 2026 ?",
+  "expect": [
+   "87 salariés"
+  ],
+  "docs": [
+   "08"
+  ],
+  "hops": 2,
+  "why": "08: attestation CNSS de SNTR, 87 salariés déclarés en octobre 2026 ; bridge: Salma Benjelloun = gérante/signataire de Nord Travaux & Réseaux SARL (SNTR) (docs 14, 18)"
+ },
+ {
+  "id": "T-M02",
+  "cat": "multihop",
+  "q": "Quel est le numéro de certification PMP de la personne à qui est assigné le ticket d'anomalie BT-1041 ?",
+  "expect": [
+   "3125478"
+  ],
+  "docs": [
+   "11",
+   "12"
+  ],
+  "hops": 2,
+  "why": "11/12: CV, PMP n° 3125478 ; bridge: K. Ait Lahcen (assigné de BT-1041 dans 13) = Karim AIT LAHCEN"
+ },
+ {
+  "id": "T-M03",
+  "cat": "multihop",
+  "q": "Sous quel numéro de prix le bordereau des prix – détail estimatif fait-il figurer l'ouvrage correspondant à la fourniture du bon de commande BC-2026-0457 ?",
+  "expect": [
+   "4.03"
+  ],
+  "docs": [
+   "02",
+   "03",
+   "04"
+  ],
+  "hops": 2,
+  "why": "02/03/04: prix n° 4.03 tampon en fonte ductile classe D400, cadre carré 850 x 850 ; bridge: BC-2026-0457 (08) = tampons D400 850 x 850"
+ },
+ {
+  "id": "T-M04",
+  "cat": "multihop",
+  "q": "Quel est le code BIC de la banque de l'entreprise inscrite au registre du commerce de Tanger sous le n° 98431 ?",
+  "expect": [
+   "BMCEMAMCXXX"
+  ],
+  "docs": [
+   "23"
+  ],
+  "hops": 2,
+  "why": "23: fiche bancaire de SNTR, BIC BMCEMAMCXXX ; bridge: RC Tanger 98431 (04, 08, 14) = Société Nord Travaux & Réseaux SARL (SNTR)"
+ },
+ {
+  "id": "T-M05",
+  "cat": "multihop",
+  "q": "Dans l'attestation fiscale jointe au complément de dossier envoyé suite à la lettre n° 233/ARIN/SM, quel montant d'impôt sur les sociétés est déclaré pour l'exercice 2025 ?",
+  "expect": [
+   "412 870,00"
+  ],
+  "docs": [
+   "08"
+  ],
+  "hops": 2,
+  "why": "08: attestation de régularité fiscale ARF-2026-118457, IS 2025 = 412 870,00 ; bridge: ARF-2026-118457 listée dans le bordereau d'envoi (20) suite à la lettre 233/ARIN/SM"
+ },
+ {
+  "id": "T-M06",
+  "cat": "multihop",
+  "q": "Quel montant estimatif des reprises a été signalé par courrier au président de la commission qui a dressé le PV de réception provisoire PV-RP-2026-031 ?",
+  "expect": [
+   "12 450,00 DH HT"
+  ],
+  "docs": [
+   "22"
+  ],
+  "hops": 2,
+  "why": "22: lettre à M. Hicham EL OUAZZANI, reprises estimées à 12 450,00 DH HT ; bridge: Hicham EL OUAZZANI, président de la commission du PV-RP-2026-031 (07)"
+ },
+ {
+  "id": "T-M07",
+  "cat": "multihop",
+  "q": "L'ARIN a délivré à SNTR une attestation de référence pour des travaux d'assainissement. Dans le CCAP du marché concerné, quel est le prix unitaire du coffret de chantier IP55 ?",
+  "expect": [
+   "1 850,00"
+  ],
+  "docs": [
+   "15"
+  ],
+  "hops": 2,
+  "why": "15: CCAP du marché n° 42/ARIN/2026, coffret de chantier IP55 P.U. 1 850,00 ; bridge: marché n° 42/2026 cité dans l'attestation de référence (09, 10)"
+ },
+ {
+  "id": "T-M08",
+  "cat": "multihop",
+  "q": "Quel est le prix unitaire HT, au bordereau des prix, de la canalisation du diamètre photographié en cours de pose avenue Moulay Rachid à Tanger ?",
+  "expect": [
+   "1 745,00"
+  ],
+  "docs": [
+   "02",
+   "03",
+   "04"
+  ],
+  "hops": 2,
+  "why": "02/03/04: prix 3.03 canalisation béton armé 135 A Ø 800 mm, P.U. 1 745,00 ; bridge: photo (08) du collecteur Ø 800 mm avenue Moulay Rachid"
+ },
+ {
+  "id": "T-M09",
+  "cat": "multihop",
+  "q": "D'après l'avis d'attribution provisoire, dans quel délai un concurrent peut-il adresser une réclamation en vertu du décret dont la publication est référencée au Bulletin officiel n° 6140 ?",
+  "expect": [
+   "cinq jours"
+  ],
+  "docs": [
+   "26"
+  ],
+  "hops": 2,
+  "why": "26: voies de recours, réclamation sous cinq jours (art. 169 du décret n° 2-12-349) ; bridge: décret n° 2-12-349 du 20 mars 2013, publié au BO n° 6140 (note 2 du CPS, 01)"
+ },
+ {
+  "id": "T-M10",
+  "cat": "multihop",
+  "q": "Certains plans du dossier d'appel d'offres sont dans une version datée du même jour que la version du CCAP du marché n° 42/ARIN/2026. Quels sont ces plans ?",
+  "expect": [
+   "PL-ASS-001"
+  ],
+  "docs": [
+   "01"
+  ],
+  "hops": 2,
+  "why": "01: note 1 du CPS, plans PL-ASS-001 à PL-ASS-014 version B du 03/11/2026 ; bridge: date 03/11/2026 = version du CCAP du marché 42/ARIN/2026 (15)"
+ },
+ {
+  "id": "T-M11",
+  "cat": "multihop",
+  "q": "Quelle note technique a obtenu, lors de l'attribution provisoire, la société dont la gérante a écrit à M. Hicham El Ouazzani au sujet de fissures sur des regards ?",
+  "expect": [
+   "61,5 / 70"
+  ],
+  "docs": [
+   "26"
+  ],
+  "hops": 3,
+  "why": "26: SNTR note technique 61,5 / 70 ; bridge 1: lettre (22) à H. El Ouazzani signée Salma Benjelloun ; bridge 2: Salma Benjelloun = gérante de Nord Travaux & Réseaux SARL / SNTR (14, 18)"
+ },
+ {
+  "id": "T-M12",
+  "cat": "multihop",
+  "q": "Un architecte solutions cloud travaille dans la banque où SNTR a domicilié le compte de paiement de son offre. Dans quel environnement se trouvent les anomalies du projet ARIN-Assainissement qui lui sont assignées ?",
+  "expect": [
+   "Préprod"
+  ],
+  "docs": [
+   "13"
+  ],
+  "hops": 3,
+  "why": "13: tickets BT-1041 et BT-1031 assignés à K. Ait Lahcen, env. Préprod ; bridge 1: compte de SNTR à la Banque Atlantique du Nord (acte d'engagement, 14) ; bridge 2: Karim AIT LAHCEN, architecte solutions cloud à la Banque Atlantique du Nord (11, 12)"
+ },
+ {
+  "id": "T-M13",
+  "cat": "multihop",
+  "q": "À quel numéro de téléphone la gérante de la société dont l'identifiant fiscal est 40215873 demande-t-elle à être rappelée dans son courrier ?",
+  "expect": [
+   "06 61 23 47 90"
+  ],
+  "docs": [
+   "22"
+  ],
+  "hops": 3,
+  "why": "22: lettre signée Salma Benjelloun, rappel au 06 61 23 47 90 ; bridge 1: IF 40215873 = SNTR (04, 08, 23) ; bridge 2: gérante de Nord Travaux & Réseaux SARL = Salma Benjelloun (14, 18)"
+ },
+ {
+  "id": "T-M14",
+  "cat": "multihop",
+  "q": "Le destinataire du courrier de Mme Salma Benjelloun du 3 décembre 2026 a présidé une réception provisoire où un tampon de regard a été jugé non conforme. À quelle norme la classe de tampon exigée doit-elle être conforme selon la matrice des exigences techniques ?",
+  "expect": [
+   "NM EN 124"
+  ],
+  "docs": [
+   "02",
+   "03"
+  ],
+  "hops": 3,
+  "why": "02/03: EX-010 tampons en fonte ductile classe D400 conformes à la norme NM EN 124 ; bridge 1: destinataire = Hicham EL OUAZZANI (22) ; bridge 2: PV-RP-2026-031 présidé par lui (07), réserve R1 tampon C250 au lieu de D400"
+ },
+ {
+  "id": "T-M15",
+  "cat": "multihop",
+  "q": "La société qui a joint la caution provisoire n° CP-77815 à son complément de dossier prévoit combien de compacteurs dans son mémoire technique ?",
+  "expect": [
+   "2 | Compacteur BOMAG"
+  ],
+  "docs": [
+   "19"
+  ],
+  "hops": 3,
+  "why": "19: mémoire technique de Nord Travaux & Réseaux, 2 compacteurs BOMAG BW 120 ; bridge 1: bordereau (20) avec CP-77815 et attestation fiscale ARF-2026-118457 ; bridge 2: ARF-2026-118457 = SNTR (08)"
+ },
+ {
+  "id": "T-D01",
+  "cat": "docset",
+  "q": "Quels documents mentionnent M. Hicham El Ouazzani ?",
+  "docs_all": [
+   "07",
+   "22"
+  ],
+  "why": "07: président de la commission de réception PV-RP-2026-031 ; 22: destinataire de la lettre du 3 décembre 2026"
+ },
+ {
+  "id": "T-D02",
+  "cat": "docset",
+  "q": "Quels documents font référence à la Banque Atlantique du Nord ?",
+  "docs_all": [
+   "11",
+   "12",
+   "14"
+  ],
+  "why": "11/12: CV, employeur de Karim Ait Lahcen ; 14: acte d'engagement, banque du compte de paiement"
+ },
+ {
+  "id": "T-D03",
+  "cat": "docset",
+  "q": "Quels documents citent le numéro ICE 001525836000078 ?",
+  "docs_all": [
+   "04",
+   "08",
+   "14",
+   "23"
+  ],
+  "why": "04: en-tête BPU SNTR ; 08: dossier administratif et attestation fiscale ; 14: déclaration sur l'honneur ; 23: mentions bilingues de la fiche bancaire"
+ },
+ {
+  "id": "T-D04",
+  "cat": "docset",
+  "q": "Quels documents font référence au décret n° 2-12-349 du 20 mars 2013 ?",
+  "docs_all": [
+   "01",
+   "06",
+   "14",
+   "26"
+  ],
+  "why": "01: CPS art. 3 (CCAG-T approuvé par le décret) ; 06: RC art. 45 ; 14: déclaration sur l'honneur art. 26 ; 26: voies de recours art. 169"
+ },
+ {
+  "id": "T-D05",
+  "cat": "docset",
+  "q": "Quels documents mentionnent le marché n° 42/ARIN/2026 ?",
+  "docs_all": [
+   "07",
+   "09",
+   "10",
+   "15",
+   "23"
+  ],
+  "why": "07: PV de réception du marché 42/ARIN/2026 ; 09/10: attestation de référence, marché n° 42/2026 ; 15: CCAP marché 42/ARIN/2026 ; 23: mentions bilingues"
+ }
+]

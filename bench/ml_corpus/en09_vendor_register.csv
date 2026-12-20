@@ -1,0 +1,13 @@
+vendor_id,legal_name,country,category,contact_person,phone,email,bank_name,swift,status,registered_on,notes
+V-1001,Northwind Hydraulics Ltd.,United Kingdom,Pumping equipment,Emily R. Whitcombe,+44 20 7946 0188,e.whitcombe@northwind-hydraulics.co.uk,Northfield Commercial Bank plc,NFCBGB2L,Active,2026-02-27,Main switchboard +44 20 7946 0123
+V-1002,Atlas Grands Travaux S.A.,Morocco,Civil works,Rachid Amezian,+212 5 24 33 81 10,contact@atlas-gt.ma,Chergui Development Bank,CHDBMAMZ,Active,2026-04-22,ICE 001825463000079
+V-1003,Sahelis Membranes LLC,United States,Water treatment equipment,Mark D. Ellison,+1 (555) 014-2300,accounts@sahelis-membranes.com,"Saguaro Valley Bank, N.A.",SGVLUS44,Active,2026-03-20,Technical contact Dr. Leila Haddad +1 (555) 014-2387
+V-1004,Blue Rose Water Technologies Co.,Jordan,SCADA and telemetry,Samer Nabulsi,+962 6 555 0190,info@bluerose-wt.jo,Al Hilal Jordanian Bank,HLBKJOAX,Active,2026-06-04,Amman head office
+V-1005,Meridian Waterworks Consulting LLP,United Kingdom,Engineering consultancy,Thomas Fairley,+44 161 496 0782,t.fairley@meridian-ww.co.uk,Northfield Commercial Bank plc,NFCBGB2L,Active,2026-01-12,Supervising Engineer
+V-1006,Hydro-Maghreb Equipements SARL,Morocco,Valves and fittings,Said Ouhammou,+212 5 22 61 40 87,ventes@hydromaghreb.ma,Banque Populaire du Souss,BPSSMAMC,Active,2025-11-03,Framework agreement FA-2025-12
+V-1007,Sirocco Freight Forwarding SARL,Morocco,Logistics and customs,Imane Toufik,+212 5 22 30 77 15,ops@sirocco-freight.ma,Chergui Development Bank,CHDBMAMZ,Active,2025-09-18,Customs broker licence 2219
+V-1008,Kestrel Pumps GmbH,Germany,Pumping equipment,Jonas Riedel,+49 30 5557 0912,j.riedel@kestrel-pumps.de,Hanse Handelsbank AG,HHBKDEFF,Inactive,2026-01-20,Unsuccessful bidder ITT ZRWA/T/2026/07
+V-1009,Tensift Office Supplies SARL,Morocco,Office supplies,Nour Elhouda Fikri,+212 5 24 43 12 66,commandes@tensift-office.ma,Chergui Development Bank,CHDBMAMZ,Active,2024-02-14,Annual catalogue contract
+V-1010,Zerhana Clean Services,Morocco,Facility cleaning,Abdellah Ait Ouarab,+212 6 50 18 72 44,contact@zerhana-clean.ma,Banque Populaire du Souss,BPSSMAMC,Suspended,2023-05-30,Suspended 2026-05-15 pending insurance certificate
+V-1011,Saguaro Analytical Labs Inc.,United States,Laboratory testing,Rebecca Lindqvist,+1 (555) 014-7710,lab@saguaro-labs.com,"Saguaro Valley Bank, N.A.",SGVLUS44,Active,2026-05-02,Membrane autopsy and water quality testing
+V-1012,Levant Telemetry Services,Jordan,SIM and radio licensing,Rami Haddadin,+962 6 555 0377,rami@levant-telemetry.jo,Al Hilal Jordanian Bank,HLBKJOAX,Active,2026-07-01,Subcontractor of V-1004

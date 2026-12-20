@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag2g"
+dynamic = ["version"]
+description = "Graph RAG for your files that runs in 2 GB of RAM: CPU only, no LLM, no GPU. French, English, Arabic. Web UI, HTTP API and MCP server."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+keywords = ["rag", "graph-rag", "retrieval", "search", "mcp", "arabic", "french", "low-memory", "offline"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Text Processing :: Indexing",
+    "Natural Language :: Arabic",
+    "Natural Language :: French",
+    "Natural Language :: English",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "onnxruntime>=1.17",
+    "tokenizers>=0.15",
+    "sqlite-vec>=0.1.6",
+    "snowballstemmer>=2.2",
+    "pymupdf>=1.24",
+    "python-docx>=1.1",
+    "openpyxl>=3.1",
+    "python-pptx>=0.6.23",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.6",
+    "python-multipart>=0.0.9",
+    "psutil>=5.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/MohamedAmsakine17/rag2g"
+Repository = "https://github.com/MohamedAmsakine17/rag2g"
+"Docker image" = "https://hub.docker.com/r/medev2002/rag2g"
+
+[project.scripts]
+rag2g = "rag2g.__main__:main"
+
+[tool.setuptools]
+packages = ["rag2g"]
+
+[tool.setuptools.package-data]
+rag2g = ["web/*.html", "data/*.tsv"]
+
+[tool.setuptools.dynamic]
+version = { attr = "rag2g.__version__" }

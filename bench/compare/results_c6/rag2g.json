@@ -1,0 +1,1580 @@
+{
+ "system": "rag2g",
+ "setup": "rag2g default: graph mode, granite-embedding-97m-r2 int8 ONNX, SQLite FTS5 + sqlite-vec",
+ "files": 25,
+ "questions": 60,
+ "load_s": 3.2,
+ "index_s": 69.6,
+ "after_index": {
+  "rss_mb": 283,
+  "peak_wset_mb": 331,
+  "peak_commit_mb": 329
+ },
+ "rss_mb": 289,
+ "peak_wset_mb": 331,
+ "peak_commit_mb": 329,
+ "cpus": 16,
+ "python": "3.10.7",
+ "queries": [
+  {
+   "id": "c6-fr-01",
+   "ms": 69.7,
+   "hits": [
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 10 – Litiges\nPour AMA | Pour Air Sahelia\nMme Leila Mansour Directrice commerciale | Mme Fatou Mensah Directrice technique"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 10 – Litiges\nPour AMA | Pour Air Sahelia\nM. Samir Ouazzani Directeur commercial | M. Bertrand Okafor Directeur technique"
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Contrat n° AMA-CM-2025-004\nLe présent contrat annule et remplace le contrat n° AMA-CM-2024-017 à compter de sa date\nd'entrée en vigueur.\nENTRE LES SOUSSIGNÉS :\nAéroMaintenance Almara S.A. (ci-après « AMA » ou « le Prestataire »), société anonyme au\ncapital de 120 000 000 DAL, organisme de maintenance agréé Part-145, dont le siège est situé\nZone aéroportuaire Sud, Aéroport international de Port-Azur, République d'Almara, représentée\npar Mme Leila Mansour, Directrice commerciale, dûment habilité(e) ;\nET\nAir Sahelia S.A. (ci-après « la Compagnie »), transporteur aérien titulaire d'un certificat de\ntransporteur aérien délivré par l'Autorité de l'aviation civile d'Almara, dont le siège est situé 14\nboulevard de l'Aéropostale, Port-Azur, représentée par Mme Fatou Mensah, Directrice technique ;\nIL A ÉTÉ CONVENU CE QUI SUIT :"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 4 – Conditions financières\nEn contrepartie des prestations couvertes, la Compagnie verse à AMA un forfait annuel de"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 4 – Conditions financières > 1 840 000 DAL HT\nAMA - Contrat AMA-CM-2024-017 - page 1/2\npayable mensuellement par douzièmes, à trente jours date de facture.\nLes travaux hors forfait (dommages, modifications non programmées, demandes spécifiques) sont\nfacturés au taux horaire de main-d'œuvre de"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-02",
+   "ms": 53.0,
+   "hits": [
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 1. Synthèse\nIndicateur | Résultat\nTaux de conformité global | 91,4 %\nTaux de conformité de l'audit précédent (AQ-2025-02) | 88,9 %\nNombre total de constats | 46"
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-44 — Système qualité\nSite : Port-Azur, direction qualité. Exigence : 145.A.65. Classement : Observation.\nDescription : Le programme d'audits internes 2025 a été réalisé à 83 % ; les audits non réalisés\nn'ont pas été reprogrammés.\nDélai de correction : à l'appréciation de l'organisme. Responsable désigné : Directeur qualité.\nCertiAero Almara - Rapport AQ-2026-03 - page 9/12"
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > Annexe A — Documents consultés\nCertiAero Almara - Rapport AQ-2026-03 - page 11/12\nD-059\nProcédure QP-2.6\nRév. 7\nQualité"
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Safety & quality\n1 ground damage event during towing (May) - corrective actions closed\n0 lost-time injuries in Q3\nPart-145 audit AQ-2026-03: all level 1 findings closed within deadline"
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 4 – Conditions financières > 2 115 000 DAL HT\npayable mensuellement par douzièmes, à trente jours date de facture.\nLes travaux hors forfait (dommages, modifications non programmées, demandes spécifiques) sont\nfacturés au taux horaire de main-d'œuvre de"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-03",
+   "ms": 60.0,
+   "hits": [
+    {
+     "doc_key": "fr05",
+     "text": "fr05_pv_conseil_administration > 3. Projet de hangar 3 à Belkassem\nLa Directrice générale présente l'étude de faisabilité du hangar 3 sur la plateforme de Belkassem, d'une surface de 6 800 m², permettant d'accueillir simultanément deux turbopropulseurs en visite C ou un biréacteur moyen-courrier.\nAprès délibération, le Conseil approuve un budget d'investissement de 42,5 millions DAL pour la construction du hangar 3, financé à hauteur de 60 % par emprunt bancaire. La mise en service est prévue au quatrième trimestre 2026."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Projects\nHangar 3 Belkassem: construction 65% complete, roof closed in August, handover planned December 2026\nDigital task cards: pilot in Hangar 2, 30% of A-checks paperless\nNew PW127M borescope kit received; engine shop capability extended to hot-section inspections"
+    },
+    {
+     "doc_key": "fr05",
+     "text": "fr05_pv_conseil_administration > 4. Budget 2025\nLe budget 2025 présenté par la Direction financière prévoit un chiffre d'affaires de 176 millions DAL et un résultat d'exploitation de 14,2 millions DAL. Il est approuvé à la majorité, M. Ferrand s'abstenant."
+    },
+    {
+     "doc_key": "fr05",
+     "text": "fr05_pv_conseil_administration > Procès-verbal de la réunion du Conseil d'administration\nAéroMaintenance Almara S.A. — Séance du 20 novembre 2024 — Siège social, Port-Azur\nPrésents : M. Abdelhak Serraj (Président du conseil), Mme Nadia Haddad (Directrice générale, administratrice), M. Lucien Ferrand, Mme Souad Bekkali, M. Driss Alaoui-Mernissi (représentant du Fonds d'investissement aéronautique d'Almara). Excusé : M. Patrick Weller. Secrétaire de séance : Mme Hind El Fassi.\nLe quorum étant atteint, le Président ouvre la séance à 15:00."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Q4 2026 priorities\nRecover on-time redelivery above 92%\nPrepare Corniche Airways station start-up at Belkassem\nComplete Hangar 3 handover\nLaunch 2027 budget"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-04",
+   "ms": 76.3,
+   "hits": [
+    {
+     "doc_key": "fr08",
+     "text": "fr08_lettre_interne_juin2026 > AMA Infos > Un record pour l'équipe du Hangar 1\nLa visite C de l'ATR 72-600 AL-SHE d'Air Sahelia a été bouclée en 11 jours, contre 16 jours en moyenne l'an dernier. Ce résultat a été obtenu grâce à la préparation anticipée des kits de pièces et à l'organisation en deux équipes de 12 heures sur les tâches structurales."
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 2 – Flotte couverte > Les aéronefs couverts par le présent contrat sont les suivants\nN° | Immatriculation | Type | MSN\n1 | AL-SHA | ATR 72-600 | 1102\n2 | AL-SHB | ATR 72-600 | 1118\n3 | AL-SHC | ATR 72-600 | 1131\n4 | AL-SHD | ATR 72-600 | 1147\n5 | AL-SHE | ATR 72-600 | 1160\n6 | AL-SHF | ATR 72-600 | 1189\n7 | AL-SHG | ATR 72-600 | 1305\n8 | AL-SHH | ATR 72-600 | 1322\n9 | AL-SDA | Dash 8-400 | 4512\n10 | AL-SDB | Dash 8-400 | 4530"
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > TR-ATR72-B12 — ATR 72-600 (PW127M) Type Rating - B1/B2 (Theory + Practical)\nDuration: 62 days. Fee: DAL 38,500 per participant (excl. VAT). Max participants: 8.\nPrerequisites: Basic B1 or B2 licence (or equivalent Part-66 modules) and 6 months of experience\non turboprop aircraft\nObjectives: on completion, participants will be able to apply the human performance limitations;\ndescribe the applicable maintenance data; describe typical defects and their causes.\n• Module 1: Maintenance practices\n• Module 2: Final assessment and debrief\n• Module 3: Practical workshop in Hangar 1\n• Module 4: Troubleshooting exercises\n• Module 5: Final assessment and debrief\nAssessment: practical assessment by a qualified instructor. 2026 sessions: February and\nNovember, Port-Azur campus."
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 2 – Flotte couverte > Les aéronefs couverts par le présent contrat sont les suivants\nN° | Immatriculation | Type | MSN\n1 | AL-SHA | ATR 72-600 | 1102\n2 | AL-SHB | ATR 72-600 | 1118\n3 | AL-SHC | ATR 72-600 | 1131\n4 | AL-SHD | ATR 72-600 | 1147\n5 | AL-SHE | ATR 72-600 | 1160\n6 | AL-SHF | ATR 72-600 | 1189"
+    },
+    {
+     "doc_key": "fr07",
+     "text": "fr07_courriel_achats_freins\nDe : Amina Zerrouki <a.zerrouki@ama-aero.alm>\nÀ : magasin-pza@ama-aero.alm; magasin-bkm@ama-aero.alm\nCc : planning@ama-aero.alm; Karim Benali <k.benali@ama-aero.alm>\nDate : lun. 2 févr. 2026 09:14\nObjet : Changement de fournisseur - ensembles de freins ATR 72 (P/N NV-BRK-5521)\nBonjour à tous,\nSuite aux retards répétés de Nordavia Components sur les ensembles de freins ATR 72-600, nous avons fait le point avec la Direction qualité et la Direction financière.\nDélai moyen de livraison constaté sur les six derniers mois : 38 jours, contre 15 jours prévus au contrat.\nSur la même période, trois avions (AL-SHB, AL-SHE et un appareil d'Atlas Bleu Cargo) ont été immobilisés plus de 24 heures faute de freins disponibles."
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-05",
+   "ms": 80.0,
+   "hits": [
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Contrat n° AMA-CM-2025-004\nLe présent contrat annule et remplace le contrat n° AMA-CM-2024-017 à compter de sa date\nd'entrée en vigueur.\nENTRE LES SOUSSIGNÉS :\nAéroMaintenance Almara S.A. (ci-après « AMA » ou « le Prestataire »), société anonyme au\ncapital de 120 000 000 DAL, organisme de maintenance agréé Part-145, dont le siège est situé\nZone aéroportuaire Sud, Aéroport international de Port-Azur, République d'Almara, représentée\npar Mme Leila Mansour, Directrice commerciale, dûment habilité(e) ;\nET\nAir Sahelia S.A. (ci-après « la Compagnie »), transporteur aérien titulaire d'un certificat de\ntransporteur aérien délivré par l'Autorité de l'aviation civile d'Almara, dont le siège est situé 14\nboulevard de l'Aéropostale, Port-Azur, représentée par Mme Fatou Mensah, Directrice technique ;\nIL A ÉTÉ CONVENU CE QUI SUIT :"
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 10 – Litiges\nPour AMA | Pour Air Sahelia\nMme Leila Mansour Directrice commerciale | Mme Fatou Mensah Directrice technique"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 10 – Litiges\nPour AMA | Pour Air Sahelia\nM. Samir Ouazzani Directeur commercial | M. Bertrand Okafor Directeur technique"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Contrat n° AMA-CM-2024-017\nENTRE LES SOUSSIGNÉS :\nAéroMaintenance Almara S.A. (ci-après « AMA » ou « le Prestataire »), société anonyme au\ncapital de 120 000 000 DAL, organisme de maintenance agréé Part-145, dont le siège est situé\nZone aéroportuaire Sud, Aéroport international de Port-Azur, République d'Almara, représentée\npar M. Samir Ouazzani, Directeur commercial, dûment habilité(e) ;\nET\nAir Sahelia S.A. (ci-après « la Compagnie »), transporteur aérien titulaire d'un certificat de\ntransporteur aérien délivré par l'Autorité de l'aviation civile d'Almara, dont le siège est situé 14\nboulevard de l'Aéropostale, Port-Azur, représentée par M. Bertrand Okafor, Directeur technique ;\nIL A ÉTÉ CONVENU CE QUI SUIT :"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 5 – Délais et niveaux de service\nDélai d'intervention AOG (Aircraft On Ground) :\n6 heures à compter de la notification par le centre de contrôle des opérations de la Compagnie.\nDurée maximale d'immobilisation pour une visite A : 48 heures. La durée des visites C est fixée\nd'un commun accord lors de la planification annuelle.\nAMA s'engage à maintenir un taux de disponibilité technique de la flotte au moins égal à 97 % en\nmoyenne mensuelle."
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-06",
+   "ms": 62.5,
+   "hits": [
+    {
+     "doc_key": "fr04",
+     "text": "fr04_politique_rh > 1. Temps de travail\nLa durée hebdomadaire de travail est fixée à 40 heures. Le personnel de production des hangars travaille en trois équipes (matin, après-midi, nuit) selon un roulement publié quatre semaines à l'avance. Le personnel administratif travaille de 08:00 à 17:00 du lundi au vendredi, avec une pause déjeuner d'une heure.\nLes heures supplémentaires sont soumises à l'accord préalable du chef de service. Elles sont majorées de 25 % pour les huit premières heures de la semaine et de 50 % au-delà. Le travail de nuit entre 21:00 et 06:00 ouvre droit à une majoration de 30 % du salaire horaire de base."
+    },
+    {
+     "doc_key": "fr04",
+     "text": "fr04_politique_rh > 3. Déplacements et missions\nLes salariés envoyés en mission (dépannage AOG, formation, audit fournisseur) perçoivent une indemnité journalière destinée à couvrir les repas et les frais divers. L'hébergement est réservé par le service des voyages ou remboursé sur justificatifs dans la limite des plafonds ci-dessous."
+    },
+    {
+     "doc_key": "fr04",
+     "text": "fr04_politique_rh > 2. Congés\nChaque salarié bénéficie de 26 jours ouvrables de congés payés par année complète de travail.\nLes congés sont posés via le portail RH au moins quinze jours à l'avance. Pendant les périodes de forte activité (pointes de visites C de janvier à mars), la direction de la production peut limiter le nombre d'absences simultanées par équipe.\nCongés pour événements familiaux : mariage du salarié, 4 jours ; naissance ou adoption, 3 jours ; décès d'un proche parent, 3 jours ; mariage d'un enfant, 2 jours."
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 4 – Conditions financières > 2 115 000 DAL HT\npayable mensuellement par douzièmes, à trente jours date de facture.\nLes travaux hors forfait (dommages, modifications non programmées, demandes spécifiques) sont\nfacturés au taux horaire de main-d'œuvre de"
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 12: اللباس المهني\nتسلم الشركة لكل مستخدم بالإنتاج بذلتين للعمل سنويا، وتصرف لباقي المستخدمين منحة اللباس بقيمة 300 دينار سنويا."
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-07",
+   "ms": 71.1,
+   "hits": [
+    {
+     "doc_key": "en08",
+     "text": "en08_safety_bulletin_fod > Safety Bulletin SB-2026-07 — Foreign Object Debris (FOD) and Tool Control > 3. Tool control\n- Every toolbox uses a shadow board or foam inlay so that a missing tool is immediately visible.\n- Tools are checked before closing any panel, cowling or access door.\n- Any tool that cannot be accounted for at the end of a task must be reported to the shift supervisor within 15 minutes.\n- The aircraft must not be released to service until the tool is found or a documented search has been completed and signed by the shift supervisor."
+    },
+    {
+     "doc_key": "en09",
+     "text": "en09_tooling_calibration_policy > 2. Calibration intervals\nA tool whose calibration has expired must be tagged UNSERVICEABLE and moved to the quarantine shelf of the tool crib the same day."
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 11: الفحص الطبي\nيخضع جميع مستخدمي الإنتاج لفحص طبي سنوي إلزامي لدى طبيب الشغل."
+    },
+    {
+     "doc_key": "en09",
+     "text": "en09_tooling_calibration_policy > 1. Purpose and scope\nThis policy defines how tools and test equipment used for maintenance on customer aircraft and components are controlled, calibrated and withdrawn from service. It applies to company tooling, loaned tooling and personal tools of certifying staff at all AMA sites."
+    },
+    {
+     "doc_key": "en08",
+     "text": "en08_safety_bulletin_fod > Safety Bulletin SB-2026-07 — Foreign Object Debris (FOD) and Tool Control\n**Issued by:** Safety Department, Almara Aero Maintenance\n**Date:** 8 April 2026\n**Applies to:** all hangars, workshops and line stations (Port-Azur, Belkassem, Tazrit)"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-08",
+   "ms": 53.2,
+   "hits": [
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > المادة السادسة: الشهادات\nتسلم الأكاديمية لكل متدرب ناجح شهادة اعتراف بالتكوين على الطراز. ويشترط للنجاح الحصول على معدل 75% على الأقل في كل\nامتحان."
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > TT-01 — Train-the-Trainer - Instructional techniques\nDuration: 4 days. Fee: DAL 5,520 per participant (excl. VAT). Max participants: 8.\nPrerequisites: At least 1 year of hangar experience\nObjectives: on completion, participants will be able to describe the human performance limitations;\nperform the relevant safety precautions; perform the system architecture.\n• Module 1: Maintenance practices\n• Module 2: Introduction and regulatory background\n• Module 3: Case studies from AMA operations\n• Module 4: System description\n• Module 5: Introduction and regulatory background\n• Module 6: Maintenance practices\nAssessment: practical assessment by a qualified instructor. 2026 sessions: May and March, PortAzur campus, Building C."
+    },
+    {
+     "doc_key": "en09",
+     "text": "en09_tooling_calibration_policy > 4. Personal tools\nCertifying technicians may use personal hand tools that are not subject to calibration, provided they are engraved with the employee number and listed in the personal toolbox inventory.\nEach certifying technician receives an annual personal tool allowance of DAL 650, credited each January to replace worn or lost hand tools."
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > ENG-01 — Engine Run-up - PW127M\nDuration: 2 days. Fee: DAL 2,200 per participant (excl. VAT). Max participants: 10.\nPrerequisites: Completion of the corresponding Level 1 course\nObjectives: on completion, participants will be able to assess the human performance limitations;\nidentify the human performance limitations; perform the test equipment set-up.\n• Module 1: Final assessment and debrief\n• Module 2: Final assessment and debrief\n• Module 3: Inspection techniques\n• Module 4: Maintenance practices\n• Module 5: Documentation and record keeping\nAssessment: continuous assessment. 2026 sessions: November and December, Port-Azur\ncampus, Building C."
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > LG-01 — Landing Gear - Wheel & brake shop practices\nDuration: 1 days. Fee: DAL 1,020 per participant (excl. VAT). Max participants: 16.\nPrerequisites: Valid medical fitness certificate\nObjectives: on completion, participants will be able to understand the applicable maintenance\ndata; apply the relevant safety precautions; apply the system architecture.\n• Module 1: Maintenance practices\n• Module 2: Introduction and regulatory background\n• Module 3: Documentation and record keeping\n• Module 4: Maintenance practices\n• Module 5: Troubleshooting exercises\nAssessment: continuous assessment. 2026 sessions: December and February, Port-Azur\ncampus, Building C.\nAMA Training Academy - Catalogue 2026 - page 11/13"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-09",
+   "ms": 56.0,
+   "hits": [
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 10 – Litiges\nPour AMA | Pour Air Sahelia\nMme Leila Mansour Directrice commerciale | Mme Fatou Mensah Directrice technique"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 10 – Litiges\nPour AMA | Pour Air Sahelia\nM. Samir Ouazzani Directeur commercial | M. Bertrand Okafor Directeur technique"
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Contrat n° AMA-CM-2025-004\nLe présent contrat annule et remplace le contrat n° AMA-CM-2024-017 à compter de sa date\nd'entrée en vigueur.\nENTRE LES SOUSSIGNÉS :\nAéroMaintenance Almara S.A. (ci-après « AMA » ou « le Prestataire »), société anonyme au\ncapital de 120 000 000 DAL, organisme de maintenance agréé Part-145, dont le siège est situé\nZone aéroportuaire Sud, Aéroport international de Port-Azur, République d'Almara, représentée\npar Mme Leila Mansour, Directrice commerciale, dûment habilité(e) ;\nET\nAir Sahelia S.A. (ci-après « la Compagnie »), transporteur aérien titulaire d'un certificat de\ntransporteur aérien délivré par l'Autorité de l'aviation civile d'Almara, dont le siège est situé 14\nboulevard de l'Aéropostale, Port-Azur, représentée par Mme Fatou Mensah, Directrice technique ;\nIL A ÉTÉ CONVENU CE QUI SUIT :"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Contrat n° AMA-CM-2024-017\nENTRE LES SOUSSIGNÉS :\nAéroMaintenance Almara S.A. (ci-après « AMA » ou « le Prestataire »), société anonyme au\ncapital de 120 000 000 DAL, organisme de maintenance agréé Part-145, dont le siège est situé\nZone aéroportuaire Sud, Aéroport international de Port-Azur, République d'Almara, représentée\npar M. Samir Ouazzani, Directeur commercial, dûment habilité(e) ;\nET\nAir Sahelia S.A. (ci-après « la Compagnie »), transporteur aérien titulaire d'un certificat de\ntransporteur aérien délivré par l'Autorité de l'aviation civile d'Almara, dont le siège est situé 14\nboulevard de l'Aéropostale, Port-Azur, représentée par M. Bertrand Okafor, Directeur technique ;\nIL A ÉTÉ CONVENU CE QUI SUIT :"
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Commercial highlights\nNew contract: Corniche Airways - 5-year line maintenance agreement at Belkassem, starting 1 January 2027\nAir Sahelia: two additional ATR 72-600 inducted under the current agreement\nAtlas Bleu Cargo: B1 training programme for 14 technicians starts in September\nPipeline: 3 tenders under evaluation (2 regional carriers, 1 government operator)"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-10",
+   "ms": 92.0,
+   "hits": [
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE > N° BC-2026-0412 — Date : 7 avril 2026\nAcheteur | Fournisseur\nAéroMaintenance Almara S.A. — Service Achats Zone aéroportuaire Sud, Aéroport international de Port- Azur | Hydraulix S.A.R.L. (code fournisseur SUP-104) Rue des Ateliers, ZI Port-Azur Est"
+    },
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE > Visas\nÉtabli par : Amina Zerrouki, Responsable achats. Visa financier : Hind El Fassi, Directrice\nadministrative et financière.\nAMA - BC-2026-0412 - page 1/1"
+    },
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE\nRéférence demande d'achat : DA-2026-1187. Imputation : atelier composants, centre de coût\nCC-460."
+    },
+    {
+     "doc_key": "en05",
+     "text": "en05_approved_supplier_list\nsupplier_code | supplier_name | country | city | category | contact_name | contact_email | phone | approved_since | status | rating\nSUP-229 | Falcon Lubricants | Belgium | Antwerp | Oils & lubricants | Nabil Brahimi | n.brahimi@falcon.example.com | +39 855 605 887 | 2018-03-10 | Approved | 90\nSUP-237 | Kestrel Calibration Lab | Almara | Belkassem | Calibration services | Eva Moreau | e.moreau@kestrel.example.com | +999 25 16 58 48 | 2017-05-08 | Approved | 87\nSUP-239 | Pelican Packaging | Almara | Tazrit | Packaging | Sami Rossi | s.rossi@pelican.example.com | +999 25 77 58 10 | 2013-06-09 | Under review | 65\nSUP-257 | Ibis Training Media | Almara | Port-Azur | Training material | Nabil Dubois | n.dubois@ibis.example.com | +999 25 42 84 86 | 2010-02-28 | Approved | 64\nSUP-259 | Cobalt Fasteners Inc | United States | Wichita | Fasteners | Mona Moreau | m.moreau@cobalt.example.com | +32 656 235 183 | 2022-01-16 | Approved | 96\nSUP-260 | Quantum Test Systems | Canada | Montreal | Test equipment | Clara Larsen | c.larsen@quantum.example.com | +31 390 465 513 | 2010-12-04 | Approved | 74"
+    },
+    {
+     "doc_key": "en05",
+     "text": "en05_approved_supplier_list\nsupplier_code | supplier_name | country | city | category | contact_name | contact_email | phone | approved_since | status | rating\nSUP-173 | Zenith Hose & Fittings | France | Lyon | Hoses & fittings | Marco Moreau | m.moreau@zenith.example.com | +420 195 945 445 | 2019-12-07 | Approved | 78\nSUP-175 | Borealis Tooling | Sweden | Linkoping | Special tooling | Marco Costa | m.costa@borealis.example.com | +32 173 567 597 | 2014-02-18 | Approved | 89\nSUP-176 | Andalus Uniforms | Almara | Port-Azur | Workwear & PPE | Marco Brahimi | m.brahimi@andalus.example.com | +999 24 69 73 65 | 2015-05-12 | Approved | 83\nSUP-179 | Kepler Optics | Switzerland | Basel | Borescopes & optics | Clara Rossi | c.rossi@kepler.example.com | +33 204 567 260 | 2012-06-22 | Approved | 80\nSUP-187 | Oasis Catering | Almara | Port-Azur | Canteen services | Eva Sefrioui | e.sefrioui@oasis.example.com | +999 27 23 22 88 | 2010-05-15 | Approved | 95\nSUP-208 | Tamarin Logistics | Almara | Port-Azur | Freight forwarding | Peter Garcia | p.garcia@tamarin.example.com | +999 26 57 95 61 | 2011-05-13 | Approved | 93"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-11",
+   "ms": 95.7,
+   "hits": [
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 10 – Litiges\nPour AMA | Pour Air Sahelia\nM. Samir Ouazzani Directeur commercial | M. Bertrand Okafor Directeur technique"
+    },
+    {
+     "doc_key": "fr05",
+     "text": "fr05_pv_conseil_administration > 2. Direction commerciale\nLe Conseil prend acte du départ de M. Samir Ouazzani, Directeur commercial, qui a souhaité rejoindre un groupe aéronautique à l'étranger, et le remercie pour sa contribution, notamment la signature des contrats de maintenance avec Air Sahelia et Atlas Bleu Cargo.\nSur proposition de la Directrice générale, le Conseil nomme Mme Leila Mansour, jusqu'ici responsable grands comptes, en qualité de Directrice commerciale. Cette nomination prend effet le 1er janvier 2025."
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Contrat n° AMA-CM-2024-017\nENTRE LES SOUSSIGNÉS :\nAéroMaintenance Almara S.A. (ci-après « AMA » ou « le Prestataire »), société anonyme au\ncapital de 120 000 000 DAL, organisme de maintenance agréé Part-145, dont le siège est situé\nZone aéroportuaire Sud, Aéroport international de Port-Azur, République d'Almara, représentée\npar M. Samir Ouazzani, Directeur commercial, dûment habilité(e) ;\nET\nAir Sahelia S.A. (ci-après « la Compagnie »), transporteur aérien titulaire d'un certificat de\ntransporteur aérien délivré par l'Autorité de l'aviation civile d'Almara, dont le siège est situé 14\nboulevard de l'Aéropostale, Port-Azur, représentée par M. Bertrand Okafor, Directeur technique ;\nIL A ÉTÉ CONVENU CE QUI SUIT :"
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 10 – Litiges\nPour AMA | Pour Air Sahelia\nMme Leila Mansour Directrice commerciale | Mme Fatou Mensah Directrice technique"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1080 | Mehdi Lahlou | مهدي لحلو | Training Academy | Chief Instructor | Port-Azur | m.lahlou@ama-aero.alm | 2330 | +999 662 33 30 12\nE1407 | Walid Lamrani | وليد اللمراني | Human Resources | HR Officer | Port-Azur | w.lamrani@ama-aero.alm | 2975 | +999 662 56 21 29\nE1381 | Bilal Laurent | بلال لوران | Line Maintenance | B1 Technician | Port-Azur | b.laurent@ama-aero.alm | 3584 | +999 665 46 95 86\nE1342 | Marc Laurent | مارك لوران | Quality | Quality Auditor | Port-Azur | m.laurent@ama-aero.alm | 3692 | +999 664 94 12 25\nE1022 | Leila Mansour | ليلى منصور | Commercial | Commercial Director | Port-Azur | l.mansour@ama-aero.alm | 2050 | +999 661 52 90 18\nE1023 | Leila Mansouri | ليلى المنصوري | Commercial | Sales Assistant | Port-Azur | l.mansouri@ama-aero.alm | 2057 | +999 662 14 77 30\nE1196 | Ali Morel | علي مورال | Procurement | Purchasing Assistant | Belkassem | a.morel@ama-aero.alm | 3472 | +999 665 57 66 55"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-12",
+   "ms": 51.0,
+   "hits": [
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > ENG-BSI-127 — Borescope Inspection - PW127M\nDuration: 4 days. Fee: DAL 5,400 per participant (excl. VAT). Max participants: 8.\nPrerequisites: valid B1 licence and at least 2 years of engine shop experience\nObjectives: on completion, participants will be able to perform the certification responsibilities;\nunderstand the system architecture; assess the inspection criteria.\n• Module 1: Troubleshooting exercises\n• Module 2: Case studies from AMA operations\n• Module 3: Troubleshooting exercises\n• Module 4: Troubleshooting exercises\n• Module 5: Practical workshop in Hangar 1\n• Module 6: Inspection techniques\nAssessment: continuous assessment. 2026 sessions: September and June, Port-Azur campus\n(also on request at Belkassem).\nAMA Training Academy - Catalogue 2026 - page 12/13"
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > ENG-01 — Engine Run-up - PW127M\nDuration: 2 days. Fee: DAL 2,200 per participant (excl. VAT). Max participants: 10.\nPrerequisites: Completion of the corresponding Level 1 course\nObjectives: on completion, participants will be able to assess the human performance limitations;\nidentify the human performance limitations; perform the test equipment set-up.\n• Module 1: Final assessment and debrief\n• Module 2: Final assessment and debrief\n• Module 3: Inspection techniques\n• Module 4: Maintenance practices\n• Module 5: Documentation and record keeping\nAssessment: continuous assessment. 2026 sessions: November and December, Port-Azur\ncampus, Building C."
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > ENG-BSI-150 — Borescope Inspection - PW150A\nDuration: 4 days. Fee: DAL 5,900 per participant (excl. VAT). Max participants: 14.\nPrerequisites: valid B1 licence and at least 1 year of engine shop experience\nObjectives: on completion, participants will be able to assess the inspection criteria; document the\nrelevant safety precautions; identify the system architecture.\n• Module 1: Final assessment and debrief\n• Module 2: Documentation and record keeping\n• Module 3: Maintenance practices\n• Module 4: Case studies from AMA operations\n• Module 5: Troubleshooting exercises\n• Module 6: Inspection techniques\n• Module 7: Final assessment and debrief\nAssessment: multiple-choice examination, pass mark 75%. 2026 sessions: January and\nDecember, Port-Azur campus (also on request at Belkassem)."
+    },
+    {
+     "doc_key": "fr08",
+     "text": "fr08_lettre_interne_juin2026 > AMA Infos > Notre agrément renouvelé\nÀ l'issue de l'audit de mars et de la clôture des actions correctives, l'Autorité de l'aviation civile d'Almara a renouvelé notre agrément d'organisme de maintenance.\nAgrément Part-145 n° ALM.145.0032 — valable jusqu'au 30 juin 2028.\nLe périmètre de l'agrément est étendu aux inspections boroscopiques des parties chaudes du moteur PW127M."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Projects\nHangar 3 Belkassem: construction 65% complete, roof closed in August, handover planned December 2026\nDigital task cards: pilot in Hangar 2, 30% of A-checks paperless\nNew PW127M borescope kit received; engine shop capability extended to hot-section inspections"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-13",
+   "ms": 33.5,
+   "hits": [
+    {
+     "doc_key": "en09",
+     "text": "en09_tooling_calibration_policy > 4. Personal tools\nCertifying technicians may use personal hand tools that are not subject to calibration, provided they are engraved with the employee number and listed in the personal toolbox inventory.\nEach certifying technician receives an annual personal tool allowance of DAL 650, credited each January to replace worn or lost hand tools."
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 12: اللباس المهني\nتسلم الشركة لكل مستخدم بالإنتاج بذلتين للعمل سنويا، وتصرف لباقي المستخدمين منحة اللباس بقيمة 300 دينار سنويا."
+    },
+    {
+     "doc_key": "fr04",
+     "text": "fr04_politique_rh > 4. Rémunération et primes\nPrime mensuelle de licence : technicien titulaire d'une licence B1, 1 150 DAL ; licence B2, 1 250 DAL ; licence C, 1 400 DAL. La prime est versée dès l'obtention de l'autorisation de certification délivrée par la direction qualité.\nUne prime d'assiduité trimestrielle de 300 DAL est versée aux salariés n'ayant enregistré aucune absence injustifiée au cours du trimestre."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Revenue by segment (DAL M) > Figures in millions of DAL, unaudited\nSegment | Q3 2025 | Q3 2026 | Change\nBase maintenance | 22.1 | 23.8 | +7.7%\nLine maintenance | 9.4 | 10.6 | +12.8%\nComponent shop | 8.0 | 8.6 | +7.5%\nEngine shop | 1.6 | 1.7 | +6.3%\nTraining | 3.5 | 3.9 | +11.4%\nTotal | 44.6 | 48.6 | +9.0%"
+    },
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > المادة الخامسة: التزامات الزبون\nيلتزم الزبون بضمان حضور المتدربين بنسبة لا تقل عن 90% من الحصص، وبتحمل مصاريف التنقل والإقامة الخاصة بهم."
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-14",
+   "ms": 42.5,
+   "hits": [
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Commercial highlights\nNew contract: Corniche Airways - 5-year line maintenance agreement at Belkassem, starting 1 January 2027\nAir Sahelia: two additional ATR 72-600 inducted under the current agreement\nAtlas Bleu Cargo: B1 training programme for 14 technicians starts in September\nPipeline: 3 tenders under evaluation (2 regional carriers, 1 government operator)"
+    },
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > المادة الخامسة: التزامات الزبون\nيلتزم الزبون بضمان حضور المتدربين بنسبة لا تقل عن 90% من الحصص، وبتحمل مصاريف التنقل والإقامة الخاصة بهم."
+    },
+    {
+     "doc_key": "fr07",
+     "text": "fr07_courriel_achats_freins\nDe : Amina Zerrouki <a.zerrouki@ama-aero.alm>\nÀ : magasin-pza@ama-aero.alm; magasin-bkm@ama-aero.alm\nCc : planning@ama-aero.alm; Karim Benali <k.benali@ama-aero.alm>\nDate : lun. 2 févr. 2026 09:14\nObjet : Changement de fournisseur - ensembles de freins ATR 72 (P/N NV-BRK-5521)\nBonjour à tous,\nSuite aux retards répétés de Nordavia Components sur les ensembles de freins ATR 72-600, nous avons fait le point avec la Direction qualité et la Direction financière.\nDélai moyen de livraison constaté sur les six derniers mois : 38 jours, contre 15 jours prévus au contrat.\nSur la même période, trois avions (AL-SHB, AL-SHE et un appareil d'Atlas Bleu Cargo) ont été immobilisés plus de 24 heures faute de freins disponibles."
+    },
+    {
+     "doc_key": "fr04",
+     "text": "fr04_politique_rh > 6. Formation\nTout salarié bénéficie d'un entretien annuel de développement au cours duquel ses besoins de formation sont identifiés. Les formations réglementaires (facteurs humains, sécurité des réservoirs carburant, EWIS) sont prioritaires et planifiées par l'Académie.\nLes salariés qui suivent une formation de type financée par l'entreprise s'engagent à rester au service d'AMA pendant une durée de 24 mois à l'issue de la formation, faute de quoi ils remboursent une partie des frais au prorata."
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 12: اللباس المهني\nتسلم الشركة لكل مستخدم بالإنتاج بذلتين للعمل سنويا، وتصرف لباقي المستخدمين منحة اللباس بقيمة 300 دينار سنويا."
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-15",
+   "ms": 44.0,
+   "hits": [
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي > حفل تخرج دفعة 2026\nالدفعة | عدد الخريجين | نسبة الإدماج المهني بعد ستة أشهر\n2024 | 24 | 88%\n2025 | 26 | 92%\n2026 | 29 | –"
+    },
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي > حفل تخرج دفعة 2026\nاحتفلت الأكاديمية يوم 2026-07-02 بتخرج دفعة جديدة من تقنيي صيانة الطائرات بحضور المديرة العامة للشركة وممثلي شركات الطيران الشريكة.\nبلغ عدد الخريجين هذه السنة 29 خريجا وخريجة، حصل جميعهم على شهادة إتمام الوحدات النظرية للرخصة B1 أو B2.\nوحلت الطالبة سلمى العمراني في المرتبة الأولى على الدفعة بمعدل 17.85 من 20، متبوعة بالطالب أنس الإدريسي بمعدل 17.40 من 20."
+    },
+    {
+     "doc_key": "fr08",
+     "text": "fr08_lettre_interne_juin2026 > AMA Infos > Un record pour l'équipe du Hangar 1\nLa visite C de l'ATR 72-600 AL-SHE d'Air Sahelia a été bouclée en 11 jours, contre 16 jours en moyenne l'an dernier. Ce résultat a été obtenu grâce à la préparation anticipée des kits de pièces et à l'organisation en deux équipes de 12 heures sur les tâches structurales."
+    },
+    {
+     "doc_key": "fr08",
+     "text": "fr08_lettre_interne_juin2026 > AMA Infos > 34 nouveaux apprentis en septembre\nL'Académie accueillera 34 nouveaux apprentis mécaniciens à la rentrée de septembre, dont 9 sur le site de Belkassem. Le recrutement des tuteurs est ouvert : les techniciens B1 et B2 intéressés peuvent se signaler auprès de l'Académie."
+    },
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي\nالعدد 12 – يوليو 2026"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-16",
+   "ms": 51.0,
+   "hits": [
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-23 — Magasin et pièces\nSite : Belkassem, magasin. Exigence : 145.A.42. Classement : Niveau 2.\nDescription : Un lot de mastic d'étanchéité PR-1422 B2 (référence lot : LOT 77-3051) périmé\ndepuis le 30/11/2025 a été trouvé en stock disponible, sans étiquette de quarantaine, sur l'étagère\nR07 du magasin de Belkassem.\nDélai de correction : 90 jours. Responsable désigné : Chef magasinier."
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-03 — Magasin et pièces\nSite : Port-Azur, magasin central. Exigence : 145.A.42. Classement : Observation.\nDescription : Le lot LOT 77-2608 de graisse MIL-PRF-23827 arrive à date limite d'utilisation dans\nmoins de 30 jours ; il est correctement identifié et doit être consommé en priorité.\nDélai de correction : à l'appréciation de l'organisme. Responsable désigné : Chef magasinier."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Projects\nHangar 3 Belkassem: construction 65% complete, roof closed in August, handover planned December 2026\nDigital task cards: pilot in Hangar 2, 30% of A-checks paperless\nNew PW127M borescope kit received; engine shop capability extended to hot-section inspections"
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 12: اللباس المهني\nتسلم الشركة لكل مستخدم بالإنتاج بذلتين للعمل سنويا، وتصرف لباقي المستخدمين منحة اللباس بقيمة 300 دينار سنويا."
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-43 — Magasin et pièces\nSite : Port-Azur, magasin central. Exigence : 145.A.42. Classement : Niveau 2.\nDescription : Le lot LOT 77-2958 de graisse MIL-PRF-23827 arrive à date limite d'utilisation dans\nmoins de 30 jours ; il est correctement identifié et doit être consommé en priorité.\nDélai de correction : 90 jours. Responsable désigné : Chef magasinier."
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-17",
+   "ms": 87.4,
+   "hits": [
+    {
+     "doc_key": "fr07",
+     "text": "fr07_courriel_achats_freins\nDe : Amina Zerrouki <a.zerrouki@ama-aero.alm>\nÀ : magasin-pza@ama-aero.alm; magasin-bkm@ama-aero.alm\nCc : planning@ama-aero.alm; Karim Benali <k.benali@ama-aero.alm>\nDate : lun. 2 févr. 2026 09:14\nObjet : Changement de fournisseur - ensembles de freins ATR 72 (P/N NV-BRK-5521)\nBonjour à tous,\nSuite aux retards répétés de Nordavia Components sur les ensembles de freins ATR 72-600, nous avons fait le point avec la Direction qualité et la Direction financière.\nDélai moyen de livraison constaté sur les six derniers mois : 38 jours, contre 15 jours prévus au contrat.\nSur la même période, trois avions (AL-SHB, AL-SHE et un appareil d'Atlas Bleu Cargo) ont été immobilisés plus de 24 heures faute de freins disponibles."
+    },
+    {
+     "doc_key": "fr07",
+     "text": "fr07_courriel_achats_freins\nFreins ATR - rupture\nAmina,\nNous sommes encore à zéro ensemble de freins disponible à Belkassem ce soir. La commande BC-2025-1964 passée chez Nordavia le 22 décembre n'est toujours pas livrée. Peux-tu voir pour une solution de remplacement ?\nKarim\nChef magasinier - Belkassem"
+    },
+    {
+     "doc_key": "fr07",
+     "text": "fr07_courriel_achats_freins\nSur la même période, trois avions (AL-SHB, AL-SHE et un appareil d'Atlas Bleu Cargo) ont été immobilisés plus de 24 heures faute de freins disponibles.\nEn conséquence :\n1. Nordavia Components est suspendu de la liste des fournisseurs approuvés à compter du 16 février 2026 ; les commandes en cours seront honorées mais aucune nouvelle commande ne doit être passée.\n2. Les ensembles de freins seront désormais commandés chez Turbofan Parts Ltd (code fournisseur SUP-118), sous la référence alternative TPL-BRK-5521A, approuvée par le bureau technique (interchangeabilité confirmée par le constructeur).\n3. Le stock minimum au magasin de Belkassem passe de 2 à 4 ensembles.\nMerci de mettre à jour les fiches articles dans le système de gestion des stocks avant vendredi.\nCordialement,\nAmina Zerrouki\nResponsable achats - AéroMaintenance Almara\n-----Message d'origine-----\nDe : Karim Ben Ali <kbenali.stores@ama-aero.alm>\nDate : ven. 30 janv. 2026 17:02\nObjet : RE: Freins ATR - rupture"
+    },
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE > Conditions\nPrix négociés fermes et non révisables. Livraison au magasin central de Port-Azur au plus tard le\n30 avril 2026, accompagnée des certificats libératoires (Form 1) pour chaque pièce.\nConditions de paiement : 45 jours fin de mois à réception de facture conforme.\nToute livraison partielle doit être signalée au service Achats avant expédition."
+    },
+    {
+     "doc_key": "en02",
+     "text": "en02_parts_price_list_2025 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2025 (valid 01/01/2025 - 31/12/2025)\nZH-4894-57 | Elbow fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 2860 | 30 | TZR-R04-B1\nNV-5166-20 | Brake wear pin | 32 | Nordavia Components | SUP-087 | SET | 740 | 14 | PZR-R19-A5"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-18",
+   "ms": 70.0,
+   "hits": [
+    {
+     "doc_key": "mx02",
+     "text": "mx02_note_service_piste2\nNOTE DE SERVICE N° NS-2026-088\nمذكرة مصلحة رقم NS-2026-088\nPort-Azur, le 15 octobre 2026 / بور أزور في 2026-10-15\nDestinataires : Production, Atelier moteurs, Planning, Clients résidents / المرسل إليهم: الإنتاج، ورشة المحركات، التخطيط، الزبناء المقيمون\n[FR]\nObjet : Fermeture de la piste 2 de l'aéroport de Port-Azur\nL'autorité aéroportuaire nous informe que la piste 2 sera fermée pour travaux de réfection du revêtement du 2 au 20 novembre 2026 inclus.\nPendant toute la durée des travaux :\n- les essais moteurs au sol ne pourront plus être réalisés sur l'aire habituelle en bout de piste 2 ; ils seront effectués exclusivement sur l'aire de point fixe P4, située au nord du Hangar 1 ;\n- les essais moteurs sont limités à la plage 07:00-21:00 ;\n- chaque essai moteur doit faire l'objet d'une autorisation préalable délivrée par M. Youssef Tahiri, Responsable de l'atelier moteurs, au plus tard la veille à 16:00 ;\n- les remorquages vers le Hangar 2 emprunteront le taxiway Charlie.\nLe planning est prié d'anticiper les essais moteurs prévus dans le cadre des visites C de novembre."
+    },
+    {
+     "doc_key": "mx02",
+     "text": "mx02_note_service_piste2\nLe planning est prié d'anticiper les essais moteurs prévus dans le cadre des visites C de novembre.\n[AR]\nالموضوع: إغلاق المدرج 2 بمطار بور أزور\nأخبرتنا السلطة المطارية بأن المدرج 2 سيغلق لأشغال إصلاح التبليط من 2 إلى 20 نوفمبر 2026.\nطيلة مدة الأشغال:\n- لا يمكن إجراء تجارب المحركات على الأرض في المكان المعتاد عند نهاية المدرج 2، وستجرى حصريا على منصة التجارب P4 الواقعة شمال الحظيرة 1؛\n- تقتصر تجارب المحركات على الفترة ما بين 07:00 و21:00؛\n- تخضع كل تجربة محرك لترخيص مسبق يسلمه السيد يوسف الطاهري، رئيس ورشة المحركات، في أجل أقصاه الساعة 16:00 من اليوم السابق؛\n- تمر عمليات القطر نحو الحظيرة 2 عبر الممر تشارلي.\nLa Direction des opérations techniques / مديرية العمليات التقنية"
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Projects\nHangar 3 Belkassem: construction 65% complete, roof closed in August, handover planned December 2026\nDigital task cards: pilot in Hangar 2, 30% of A-checks paperless\nNew PW127M borescope kit received; engine shop capability extended to hot-section inspections"
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 3. Investigation findings\nRoot cause: a shear pin of the wrong part number (TB-SP-220 instead of TB-SP-250) had been\nfitted to the tow bar.\nThe incorrect pin had been taken from a mixed bin in the ground equipment store, where pins for\ntwo different tow bar models were stored together without labels.\nContributing factors:\n• no wing walker on the right side of the aircraft, contrary to procedure GSP-07 which requires\ntwo wing walkers at night;\n• the GPU had been left outside the marked parking area after the previous shift;\n• reduced lighting on the apron due to two floodlights out of service."
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 4. Corrective actions > AMA Safety - IR-2026-031 - page 1/2\nNo. | Action |  | Owner | Due date\nCA-1 | Quarantine and inspect all tow bars; verify shear pin part numbers |  | Ground equipment supervisor | 29 May 2026\nCA-2 | Segregate and label shear pin stock by tow bar model |  | Stores | 5 June 2026\nCA-3 | Submit purchase of two new tow bars with colour-coded shear pins to the Health and Safety Committee |  | Safety Department | 10 June 2026\nCA-4 | Refresher training on towing and marshalling (RAMP course) for all tow teams |  | Training Academy | 31 July 2026\nCA-5 | Repair the two apron floodlights in front of Hangar 2 |  | Facilities | 3 June 2026"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-19",
+   "ms": 52.0,
+   "hits": [
+    {
+     "doc_key": "en05",
+     "text": "en05_approved_supplier_list\nsupplier_code | supplier_name | country | city | category | contact_name | contact_email | phone | approved_since | status | rating\nSUP-087 | Nordavia Components | Finland | Vantaa | Wheels & brakes | Mikko Lehtinen | m.lehtinen@nordavia.example.com | +358 9 555 0187 | 2014-09-01 | Suspended | 58\nSUP-104 | Hydraulix SARL | Almara | Port-Azur | Hydraulics | Julien Mercadier | j.mercadier@hydraulix.example.com | +999 21 44 70 12 | 2016-02-15 | Approved | 92\nSUP-118 | Turbofan Parts Ltd | United Kingdom | Derby | Wheels & brakes; landing gear | Graham Pellow | g.pellow@turbofan-parts.example.com | +44 1332 555 118 | 2021-11-22 | Approved | 88\nSUP-131 | Al-Rimal Avionics | Almara | Tazrit | Avionics repair | Hicham Berrada | h.berrada@alrimal-avionics.example.org | +999 28 61 31 31 | 2019-06-03 | Approved | 90\nSUP-141 | Sahel Industrial Gases | Almara | Port-Azur | Industrial gases | Peter Novak | p.novak@sahel.example.com | +999 26 63 92 11 | 2024-10-11 | Approved | 82"
+    },
+    {
+     "doc_key": "en05",
+     "text": "en05_approved_supplier_list\nsupplier_code | supplier_name | country | city | category | contact_name | contact_email | phone | approved_since | status | rating\nSUP-147 | Sealtek Fluids | France | Toulouse | Sealants & chemicals | Eva Brahimi | e.brahimi@sealtek.example.com | +351 514 707 648 | 2011-12-27 | Approved | 85\nSUP-150 | Cedar IT Services | Almara | Port-Azur | IT services | Youness Moreau | y.moreau@cedar.example.com | +999 28 83 28 83 | 2013-11-10 | Approved | 86\nSUP-153 | Sirocco Fire Safety | Almara | Belkassem | Fire safety equipment | Hassan Larsen | h.larsen@sirocco.example.com | +999 21 95 26 13 | 2015-02-25 | Approved | 76\nSUP-156 | Mistral Cabin Interiors | France | Marseille | Cabin interiors | Sami Larsen | s.larsen@mistral.example.com | +41 984 438 250 | 2015-11-02 | Approved | 75\nSUP-159 | Corvel Wheels GmbH | Germany | Hamburg | Wheels & tyres | Hassan Brahimi | h.brahimi@corvel.example.com | +31 387 446 818 | 2023-05-18 | Approved | 86"
+    },
+    {
+     "doc_key": "fr07",
+     "text": "fr07_courriel_achats_freins\nSur la même période, trois avions (AL-SHB, AL-SHE et un appareil d'Atlas Bleu Cargo) ont été immobilisés plus de 24 heures faute de freins disponibles.\nEn conséquence :\n1. Nordavia Components est suspendu de la liste des fournisseurs approuvés à compter du 16 février 2026 ; les commandes en cours seront honorées mais aucune nouvelle commande ne doit être passée.\n2. Les ensembles de freins seront désormais commandés chez Turbofan Parts Ltd (code fournisseur SUP-118), sous la référence alternative TPL-BRK-5521A, approuvée par le bureau technique (interchangeabilité confirmée par le constructeur).\n3. Le stock minimum au magasin de Belkassem passe de 2 à 4 ensembles.\nMerci de mettre à jour les fiches articles dans le système de gestion des stocks avant vendredi.\nCordialement,\nAmina Zerrouki\nResponsable achats - AéroMaintenance Almara\n-----Message d'origine-----\nDe : Karim Ben Ali <kbenali.stores@ama-aero.alm>\nDate : ven. 30 janv. 2026 17:02\nObjet : RE: Freins ATR - rupture"
+    },
+    {
+     "doc_key": "en05",
+     "text": "en05_approved_supplier_list\nsupplier_code | supplier_name | country | city | category | contact_name | contact_email | phone | approved_since | status | rating\nSUP-173 | Zenith Hose & Fittings | France | Lyon | Hoses & fittings | Marco Moreau | m.moreau@zenith.example.com | +420 195 945 445 | 2019-12-07 | Approved | 78\nSUP-175 | Borealis Tooling | Sweden | Linkoping | Special tooling | Marco Costa | m.costa@borealis.example.com | +32 173 567 597 | 2014-02-18 | Approved | 89\nSUP-176 | Andalus Uniforms | Almara | Port-Azur | Workwear & PPE | Marco Brahimi | m.brahimi@andalus.example.com | +999 24 69 73 65 | 2015-05-12 | Approved | 83\nSUP-179 | Kepler Optics | Switzerland | Basel | Borescopes & optics | Clara Rossi | c.rossi@kepler.example.com | +33 204 567 260 | 2012-06-22 | Approved | 80\nSUP-187 | Oasis Catering | Almara | Port-Azur | Canteen services | Eva Sefrioui | e.sefrioui@oasis.example.com | +999 27 23 22 88 | 2010-05-15 | Approved | 95\nSUP-208 | Tamarin Logistics | Almara | Port-Azur | Freight forwarding | Peter Garcia | p.garcia@tamarin.example.com | +999 26 57 95 61 | 2011-05-13 | Approved | 93"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nPrices in DAL excluding VAT. Lead times in calendar days from order. Stock location = site-rack-shelf (PZR Port-Azur, BKM Belkassem, TZR Tazrit).\nPart Number | Description | ATA | Manufacturer | Supplier Code | Unit | Unit Price (DAL) | Lead Time (days) | Stock Location | Remarks\nHB-2354-42 | Spherical bearing | 27 | Helix Bearings | SUP-181 | SET | 5790 | 30 | TZR-R19-B1\nNV-1710-08 | Brake housing | 32 | Nordavia Components | SUP-087 | EA | 530 | 3 | PZR-R18-A2\nRIM-7514-59 | Transponder mount | 34 | Al-Rimal Avionics | SUP-131 | EA | 520 | 10 | PZR-R18-B2\nNE-1530-08 | Circuit breaker 5A | 24 | Nimbus Electrical | SUP-190 | EA | 4400 | 21 | TZR-R09-D5\nHB-8318-35 | Spherical bearing | 27 | Helix Bearings | SUP-181 | EA | 33340 | 21 | TZR-R19-A3\nRIM-9703-39 | Audio control panel | 34 | Al-Rimal Avionics | SUP-131 | EA | 3040 | 60 | BKM-R03-B6\nCW-3431-01 | Wheel tie bolt | 32 | Corvel Wheels GmbH | SUP-140 | EA | 36160 | 14 | PZR-R17-D3"
+    }
+   ]
+  },
+  {
+   "id": "c6-fr-20",
+   "ms": 58.8,
+   "hits": [
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Revenue by segment (DAL M) > Figures in millions of DAL, unaudited\nSegment | Q3 2025 | Q3 2026 | Change\nBase maintenance | 22.1 | 23.8 | +7.7%\nLine maintenance | 9.4 | 10.6 | +12.8%\nComponent shop | 8.0 | 8.6 | +7.5%\nEngine shop | 1.6 | 1.7 | +6.3%\nTraining | 3.5 | 3.9 | +11.4%\nTotal | 44.6 | 48.6 | +9.0%"
+    },
+    {
+     "doc_key": "fr05",
+     "text": "fr05_pv_conseil_administration > 4. Budget 2025\nLe budget 2025 présenté par la Direction financière prévoit un chiffre d'affaires de 176 millions DAL et un résultat d'exploitation de 14,2 millions DAL. Il est approuvé à la majorité, M. Ferrand s'abstenant."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Q3 2026 at a glance\nRevenue: DAL 48.6M (+9% vs Q3 2025)\nAircraft redelivered: 37 (base and line checks)\nOn-time redelivery rate: 88% (target 92%)\nHeadcount at 30 September: 412 employees, including 41 apprentices\nCustomer satisfaction survey: 4.3 / 5"
+    },
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي > حفل تخرج دفعة 2026\nالدفعة | عدد الخريجين | نسبة الإدماج المهني بعد ستة أشهر\n2024 | 24 | 88%\n2025 | 26 | 92%\n2026 | 29 | –"
+    },
+    {
+     "doc_key": "fr04",
+     "text": "fr04_politique_rh > 6. Formation\nTout salarié bénéficie d'un entretien annuel de développement au cours duquel ses besoins de formation sont identifiés. Les formations réglementaires (facteurs humains, sécurité des réservoirs carburant, EWIS) sont prioritaires et planifiées par l'Académie.\nLes salariés qui suivent une formation de type financée par l'entreprise s'engagent à rester au service d'AMA pendant une durée de 24 mois à l'issue de la formation, faute de quoi ils remboursent une partie des frais au prorata."
+    }
+   ]
+  },
+  {
+   "id": "c6-en-01",
+   "ms": 79.0,
+   "hits": [
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > TR-ATR72-B12 — ATR 72-600 (PW127M) Type Rating - B1/B2 (Theory + Practical)\nDuration: 62 days. Fee: DAL 38,500 per participant (excl. VAT). Max participants: 8.\nPrerequisites: Basic B1 or B2 licence (or equivalent Part-66 modules) and 6 months of experience\non turboprop aircraft\nObjectives: on completion, participants will be able to apply the human performance limitations;\ndescribe the applicable maintenance data; describe typical defects and their causes.\n• Module 1: Maintenance practices\n• Module 2: Final assessment and debrief\n• Module 3: Practical workshop in Hangar 1\n• Module 4: Troubleshooting exercises\n• Module 5: Final assessment and debrief\nAssessment: practical assessment by a qualified instructor. 2026 sessions: February and\nNovember, Port-Azur campus."
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > TR-DH8-B12 — Dash 8-400 (PW150A) Type Rating - B1/B2 (Theory + Practical)\nDuration: 58 days. Fee: DAL 41,200 per participant (excl. VAT). Max participants: 14.\nPrerequisites: Basic B1 or B2 licence and 6 months of experience on turboprop aircraft\nObjectives: on completion, participants will be able to identify the applicable maintenance data;\ndocument the system architecture; identify the certification responsibilities.\n• Module 1: Introduction and regulatory background\n• Module 2: Inspection techniques\n• Module 3: Case studies from AMA operations\n• Module 4: Introduction and regulatory background\n• Module 5: Inspection techniques\nAMA Training Academy - Catalogue 2026 - page 4/13\nAssessment: written examination and practical task assessment. 2026 sessions: May and\nNovember, Port-Azur campus."
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > AV-02 — Avionics - Autopilot ATR 72-600\nDuration: 5 days. Fee: DAL 4,100 per participant (excl. VAT). Max participants: 10.\nPrerequisites: At least 1 year of hangar experience\nObjectives: on completion, participants will be able to understand the certification responsibilities;\nunderstand the inspection criteria; understand the test equipment set-up.\n• Module 1: Troubleshooting exercises\n• Module 2: System description\n• Module 3: Maintenance practices\n• Module 4: Introduction and regulatory background\n• Module 5: Case studies from AMA operations\n• Module 6: Documentation and record keeping\nAssessment: continuous assessment. 2026 sessions: January and September, Port-Azur\ncampus, Building C."
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 2 – Flotte couverte > Les aéronefs couverts par le présent contrat sont les suivants\nN° | Immatriculation | Type | MSN\n1 | AL-SHA | ATR 72-600 | 1102\n2 | AL-SHB | ATR 72-600 | 1118\n3 | AL-SHC | ATR 72-600 | 1131\n4 | AL-SHD | ATR 72-600 | 1147\n5 | AL-SHE | ATR 72-600 | 1160\n6 | AL-SHF | ATR 72-600 | 1189\n7 | AL-SHG | ATR 72-600 | 1305\n8 | AL-SHH | ATR 72-600 | 1322\n9 | AL-SDA | Dash 8-400 | 4512\n10 | AL-SDB | Dash 8-400 | 4530"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 2 – Flotte couverte > Les aéronefs couverts par le présent contrat sont les suivants\nN° | Immatriculation | Type | MSN\n1 | AL-SHA | ATR 72-600 | 1102\n2 | AL-SHB | ATR 72-600 | 1118\n3 | AL-SHC | ATR 72-600 | 1131\n4 | AL-SHD | ATR 72-600 | 1147\n5 | AL-SHE | ATR 72-600 | 1160\n6 | AL-SHF | ATR 72-600 | 1189"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-02",
+   "ms": 67.0,
+   "hits": [
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Q3 2026 at a glance\nRevenue: DAL 48.6M (+9% vs Q3 2025)\nAircraft redelivered: 37 (base and line checks)\nOn-time redelivery rate: 88% (target 92%)\nHeadcount at 30 September: 412 employees, including 41 apprentices\nCustomer satisfaction survey: 4.3 / 5"
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Q4 2026 priorities\nRecover on-time redelivery above 92%\nPrepare Corniche Airways station start-up at Belkassem\nComplete Hangar 3 handover\nLaunch 2027 budget"
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Revenue by segment (DAL M) > Figures in millions of DAL, unaudited\nSegment | Q3 2025 | Q3 2026 | Change\nBase maintenance | 22.1 | 23.8 | +7.7%\nLine maintenance | 9.4 | 10.6 | +12.8%\nComponent shop | 8.0 | 8.6 | +7.5%\nEngine shop | 1.6 | 1.7 | +6.3%\nTraining | 3.5 | 3.9 | +11.4%\nTotal | 44.6 | 48.6 | +9.0%"
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-05 — Facteurs humains\nSite : Port-Azur, atelier avionique. Exigence : 145.A.30. Classement : Niveau 2.\nDescription : Le planning de l'équipe A montre 3 cas de dépassement de 12 heures de travail\nconsécutives en février 2026.\nDélai de correction : 90 jours. Responsable désigné : Chef de hangar."
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 4 – Conditions financières > 145 DAL par heure\nLes pièces et consommables fournis par AMA sont refacturés au coût d'achat majoré de 12 %."
+    }
+   ]
+  },
+  {
+   "id": "c6-en-03",
+   "ms": 37.1,
+   "hits": [
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 4. Corrective actions > AMA Safety - IR-2026-031 - page 1/2\nNo. | Action |  | Owner | Due date\nCA-1 | Quarantine and inspect all tow bars; verify shear pin part numbers |  | Ground equipment supervisor | 29 May 2026\nCA-2 | Segregate and label shear pin stock by tow bar model |  | Stores | 5 June 2026\nCA-3 | Submit purchase of two new tow bars with colour-coded shear pins to the Health and Safety Committee |  | Safety Department | 10 June 2026\nCA-4 | Refresher training on towing and marshalling (RAMP course) for all tow teams |  | Training Academy | 31 July 2026\nCA-5 | Repair the two apron floodlights in front of Hangar 2 |  | Facilities | 3 June 2026"
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 5. Classification\nSeverity: major (aircraft damage, no injury). Probability of recurrence before corrective actions:\noccasional. The occurrence has been reported to the operator and to the Civil Aviation Authority of\nAlmara within 72 hours.\nAMA Safety - IR-2026-031 - page 2/2"
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > Almara Aero Maintenance (AMA) — Safety Department — Internal occurrence report\nField | Details\nDate of occurrence | 22 May 2026\nTime (local) | 23:40\nLocation | Port-Azur, apron in front of Hangar 2\nAircraft | ATR 72-600, registration AL-SHD (operator: Air Sahelia)\nOccurrence type | Ground damage during towing\nInjuries | None\nReported by | Omar Rachidi, Safety Manager\nReport date | 25 May 2026"
+    },
+    {
+     "doc_key": "ar06",
+     "text": "ar06_mahdar_lajnat_salama > محضر اجتماع لجنة الصحة والسلامة > النقطة الأولى: متابعة الحادث IR-2026-031\nقدم رئيس اللجنة خلاصة التحقيق في الحادث IR-2026-031 الذي وقع خلال عملية قطر أمام الحظيرة 2، والإجراءات التصحيحية المتخذة.\n**قرار:** صادقت اللجنة على اقتناء قضيبي قطر جديدين مزودين بمسامير قص ملونة حسب الطراز، بميزانية قدرها 38.000 دينار، على أن يتم التسليم قبل نهاية شهر يوليو.\nكما قررت اللجنة جعل وجود مراقبي الجناحين إلزاميا في جميع عمليات القطر الليلية."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Safety & quality\n1 ground damage event during towing (May) - corrective actions closed\n0 lost-time injuries in Q3\nPart-145 audit AQ-2026-03: all level 1 findings closed within deadline"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-04",
+   "ms": 147.1,
+   "hits": [
+    {
+     "doc_key": "en08",
+     "text": "en08_safety_bulletin_fod > Safety Bulletin SB-2026-07 — Foreign Object Debris (FOD) and Tool Control > 4. Lithium batteries\nSpare lithium batteries (ELT, emergency lights, portable devices) must be stored at a maximum 30% state of charge in the fireproof cabinet in Store B. Damaged or swollen batteries are placed immediately in the sand container and reported."
+    },
+    {
+     "doc_key": "en08",
+     "text": "en08_safety_bulletin_fod > Safety Bulletin SB-2026-07 — Foreign Object Debris (FOD) and Tool Control > 5. Reporting\nItem | Owner | Frequency\nFOD walk | Shift supervisor | Every shift\nShadow board audit | Quality auditor | Monthly\nBattery cabinet check | Stores | Weekly"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nTPL-3143-13 | Shock strut seal | 32 | Turbofan Parts Ltd | SUP-118 | EA | 3410 | 21 | PZR-R04-D5\nCF-1927-33 | Nut plate pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 1920 | 21 | PZR-R12-C2\nRIM-2977-29 | ELT battery pack | 34 | Al-Rimal Avionics | SUP-131 | KIT | 1820 | 3 | PZR-R05-D5\nRIM-6482-04 | Audio control panel | 34 | Al-Rimal Avionics | SUP-131 | EA | 600 | 5 | TZR-R06-A5\nTPL-9753-17 | Torque link bushing | 32 | Turbofan Parts Ltd | SUP-118 | SET | 36310 | 7 | PZR-R03-A6\nCF-7354-04 | Bolt set | 51 | Cobalt Fasteners Inc | SUP-173 | SET | 25320 | 21 | BKM-R17-D5\nSF-9846-03 | Cleaning solvent | 20 | Sealtek Fluids | SUP-152 | L | 35430 | 45 | PZR-R15-C3\nCF-3699-58 | Rivet pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 6020 | 14 | PZR-R15-A6\nNV-3101-21 | Wheel bearing | 32 | Nordavia Components | SUP-087 | SET | 60 | 45 | BKM-R07-A2\nCF-3020-08 | Hi-lok fastener pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 32750 | 7 | PZR-R17-C1"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nCF-2824-25 | Hi-lok fastener pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 4170 | 30 | PZR-R15-C3\nSF-6016-11 | Cleaning solvent | 20 | Sealtek Fluids | SUP-152 | L | 750 | 30 | TZR-R13-D4\nZH-4147-03 | Hose clamp | 29 | Zenith Hose & Fittings | SUP-167 | SET | 6350 | 5 | PZR-R05-B6\nTPL-8832-47 | Landing gear pin | 32 | Turbofan Parts Ltd | SUP-118 | SET | 1810 | 7 | PZR-R15-B6\nNE-6945-24 | Wire bundle clamp | 24 | Nimbus Electrical | SUP-190 | EA | 940 | 14 | PZR-R09-D4\nCF-2430-51 | Hi-lok fastener pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 1290 | 60 | BKM-R12-C6\nZH-2993-59 | Tee fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 3900 | 7 | BKM-R20-C4\nZH-8639-11 | Tee fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 950 | 60 | PZR-R03-B6\nZH-5050-46 | Hose clamp | 29 | Zenith Hose & Fittings | SUP-167 | SET | 650 | 3 | PZR-R07-D4\nHB-2781-35 | Spherical bearing | 27 | Helix Bearings | SUP-181 | EA | 2110 | 10 | PZR-R17-B6"
+    },
+    {
+     "doc_key": "en08",
+     "text": "en08_safety_bulletin_fod > Safety Bulletin SB-2026-07 — Foreign Object Debris (FOD) and Tool Control > 1. Background\nTwo FOD events were recorded in the first quarter of 2026: a rivet found in an engine intake during a pre-flight inspection at Belkassem, and a rag left in a wheel well after a brake change in Hangar 2. Neither event caused damage, but both could have had serious consequences."
+    }
+   ]
+  },
+  {
+   "id": "c6-en-05",
+   "ms": 49.0,
+   "hits": [
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > General conditions of sale\nRegistration must reach the Academy at least 21 days before the course start date, using the\nregistration form available on the intranet or by e-mail to training@ama-aero.alm.\nGroup discount: Groups of 5 or more participants from the same company receive a 12% discount\non the listed fees.\nCancellations received less than 10 working days before the course start date are charged 30% of\nthe course fee.\nParticipants who do not attend without prior notice are charged the full fee. The Academy reserves\nthe right to cancel a session if fewer than 4 participants are registered; fees already paid are then\nrefunded in full.\nFees include course material, lunches and the certificate of recognition. Accommodation is not\nincluded."
+    },
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > المادة الخامسة: التزامات الزبون\nيلتزم الزبون بضمان حضور المتدربين بنسبة لا تقل عن 90% من الحصص، وبتحمل مصاريف التنقل والإقامة الخاصة بهم."
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 3. Investigation findings\nRoot cause: a shear pin of the wrong part number (TB-SP-220 instead of TB-SP-250) had been\nfitted to the tow bar.\nThe incorrect pin had been taken from a mixed bin in the ground equipment store, where pins for\ntwo different tow bar models were stored together without labels.\nContributing factors:\n• no wing walker on the right side of the aircraft, contrary to procedure GSP-07 which requires\ntwo wing walkers at night;\n• the GPU had been left outside the marked parking area after the previous shift;\n• reduced lighting on the apron due to two floodlights out of service."
+    },
+    {
+     "doc_key": "mx01",
+     "text": "mx01_onboarding_bilingue > Formations obligatoires - semaine 1 / Mandatory training - week 1\nHF-INI-01 Facteurs humains - initial / Human Factors - Initial (catalogue de l'Académie / Academy catalogue)\nInduction sécurité (4 h) / Safety induction (4 h)\nBriefing FOD et contrôle des outils / FOD and tool control briefing\nSensibilisation sûreté aéroportuaire / Airport security awareness"
+    },
+    {
+     "doc_key": "fr04",
+     "text": "fr04_politique_rh > 6. Formation\nTout salarié bénéficie d'un entretien annuel de développement au cours duquel ses besoins de formation sont identifiés. Les formations réglementaires (facteurs humains, sécurité des réservoirs carburant, EWIS) sont prioritaires et planifiées par l'Académie.\nLes salariés qui suivent une formation de type financée par l'entreprise s'engagent à rester au service d'AMA pendant une durée de 24 mois à l'issue de la formation, faute de quoi ils remboursent une partie des frais au prorata."
+    }
+   ]
+  },
+  {
+   "id": "c6-en-06",
+   "ms": 37.0,
+   "hits": [
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 3: أوقات العمل\nتحدد أوقات العمل بقرار من الإدارة العامة وتعلق بلوحات الإعلانات، ويلتزم المستخدم بالحضور في الوقت المحدد لبداية فرقته."
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 6: الغياب\nيجب إشعار المصلحة بالغياب خلال 24 ساعة، وتقديم الشهادة الطبية داخل أجل 48 ساعة."
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 3. Personnes rencontrées (par fonction)\n• Directeur qualité\n• Responsable formation\n• Chef magasinier de Belkassem\n• Responsable outillage\n• Chef de hangar 1\n• Chef de hangar 2\n• Responsable atelier moteurs\n• Responsable atelier avionique\n• Responsable sécurité\n• Deux techniciens B1 et un technicien B2 de l'équipe de nuit"
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > ثالثا: الآجال\nيجب تصحيح المخالفات المذكورة في أجل أقصاه 15 يوما من تاريخ استلام هذا التقرير، وإشعار مصلحة الوقاية المدنية كتابيا بالإجراءات المتخذة.\nفي حالة عدم الامتثال، يمكن للسلطة المختصة اتخاذ قرار بالإغلاق المؤقت للمستودع."
+    },
+    {
+     "doc_key": "mx01",
+     "text": "mx01_onboarding_bilingue > Vie pratique / Practical information\nCantine / Canteen: 11:30-14:00, Bâtiment / Building D\nWi-Fi: réseau / network AMA-STAFF (identifiants fournis par l'informatique / credentials from IT)\nNavette du personnel depuis Port-Azur centre / Staff shuttle from Port-Azur city centre\nTenue de travail remise par le magasin / Workwear issued by Stores"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-07",
+   "ms": 38.0,
+   "hits": [
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 1. Narrative\nThe aircraft was being towed from the apron into Hangar 2 for a scheduled A-check. The tow team\nconsisted of a tug driver, a brake operator in the cockpit and one wing walker on the left side.\nDuring a right turn at low speed, the tow bar shear pin failed. The tug driver stopped, but the aircraft\ncontinued to roll for approximately two metres and the right wingtip struck a ground power unit\n(GPU unit G-07) parked outside the marked safety lines.\nThe brake operator applied the parking brake as soon as the loss of connection was felt. Nobody\nwas injured."
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 3. Investigation findings\nRoot cause: a shear pin of the wrong part number (TB-SP-220 instead of TB-SP-250) had been\nfitted to the tow bar.\nThe incorrect pin had been taken from a mixed bin in the ground equipment store, where pins for\ntwo different tow bar models were stored together without labels.\nContributing factors:\n• no wing walker on the right side of the aircraft, contrary to procedure GSP-07 which requires\ntwo wing walkers at night;\n• the GPU had been left outside the marked parking area after the previous shift;\n• reduced lighting on the apron due to two floodlights out of service."
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 2. Damage\nRight wingtip fairing cracked; right navigation light assembly destroyed; GPU unit G-07 housing\ndented. The aircraft was returned to service on 27 May 2026 after replacement of the wingtip fairing\nand the navigation light.\nEstimated cost of damage: DAL 64,000 (aircraft parts and labour, GPU repair)."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Safety & quality\n1 ground damage event during towing (May) - corrective actions closed\n0 lost-time injuries in Q3\nPart-145 audit AQ-2026-03: all level 1 findings closed within deadline"
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 14: السرية\nيلتزم المستخدم بعدم إفشاء المعلومات التقنية والتجارية الخاصة بالشركة وزبنائها، بما في ذلك بعد انتهاء علاقة الشغل."
+    }
+   ]
+  },
+  {
+   "id": "c6-en-08",
+   "ms": 49.6,
+   "hits": [
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Commercial highlights\nNew contract: Corniche Airways - 5-year line maintenance agreement at Belkassem, starting 1 January 2027\nAir Sahelia: two additional ATR 72-600 inducted under the current agreement\nAtlas Bleu Cargo: B1 training programme for 14 technicians starts in September\nPipeline: 3 tenders under evaluation (2 regional carriers, 1 government operator)"
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Q4 2026 priorities\nRecover on-time redelivery above 92%\nPrepare Corniche Airways station start-up at Belkassem\nComplete Hangar 3 handover\nLaunch 2027 budget"
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Q3 2026 Business Review\nAlmara Aero Maintenance - Executive Committee - 14 October 2026 - presented by Nadia Haddad"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nHB-2520-14 | Spherical bearing | 27 | Helix Bearings | SUP-181 | EA | 5670 | 45 | TZR-R03-C2\nHB-8851-38 | Spherical bearing | 27 | Helix Bearings | SUP-181 | SET | 3220 | 60 | PZR-R02-D4\nNV-1416-14 | Wheel half | 32 | Nordavia Components | SUP-087 | EA | 420 | 3 | PZR-R10-B3\nNV-7172-60 | Brake wear pin | 32 | Nordavia Components | SUP-087 | EA | 240 | 60 | PZR-R02-B1\nZH-2615-50 | Elbow fitting | 29 | Zenith Hose & Fittings | SUP-167 | SET | 39660 | 60 | PZR-R07-C4\nCW-4610-60 | Main wheel assembly | 32 | Corvel Wheels GmbH | SUP-140 | SET | 540 | 3 | PZR-R20-C6\nZH-4462-35 | Union fitting | 29 | Zenith Hose & Fittings | SUP-167 | SET | 14810 | 60 | PZR-R12-D6\nRIM-3068-30 | VHF antenna | 34 | Al-Rimal Avionics | SUP-131 | EA | 22090 | 3 | TZR-R14-D6\nCW-9529-33 | Heat shield | 32 | Corvel Wheels GmbH | SUP-140 | SET | 4720 | 7 | TZR-R05-A2\nTPL-8675-33 | Shock strut seal | 32 | Turbofan Parts Ltd | SUP-118 | EA | 580 | 10 | TZR-R15-B3"
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 4. Corrective actions > AMA Safety - IR-2026-031 - page 1/2\nNo. | Action |  | Owner | Due date\nCA-1 | Quarantine and inspect all tow bars; verify shear pin part numbers |  | Ground equipment supervisor | 29 May 2026\nCA-2 | Segregate and label shear pin stock by tow bar model |  | Stores | 5 June 2026\nCA-3 | Submit purchase of two new tow bars with colour-coded shear pins to the Health and Safety Committee |  | Safety Department | 10 June 2026\nCA-4 | Refresher training on towing and marshalling (RAMP course) for all tow teams |  | Training Academy | 31 July 2026\nCA-5 | Repair the two apron floodlights in front of Hangar 2 |  | Facilities | 3 June 2026"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-09",
+   "ms": 35.0,
+   "hits": [
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 5. Classification\nSeverity: major (aircraft damage, no injury). Probability of recurrence before corrective actions:\noccasional. The occurrence has been reported to the operator and to the Civil Aviation Authority of\nAlmara within 72 hours.\nAMA Safety - IR-2026-031 - page 2/2"
+    },
+    {
+     "doc_key": "ar06",
+     "text": "ar06_mahdar_lajnat_salama > محضر اجتماع لجنة الصحة والسلامة > النقطة الأولى: متابعة الحادث IR-2026-031\nقدم رئيس اللجنة خلاصة التحقيق في الحادث IR-2026-031 الذي وقع خلال عملية قطر أمام الحظيرة 2، والإجراءات التصحيحية المتخذة.\n**قرار:** صادقت اللجنة على اقتناء قضيبي قطر جديدين مزودين بمسامير قص ملونة حسب الطراز، بميزانية قدرها 38.000 دينار، على أن يتم التسليم قبل نهاية شهر يوليو.\nكما قررت اللجنة جعل وجود مراقبي الجناحين إلزاميا في جميع عمليات القطر الليلية."
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 4. Corrective actions > AMA Safety - IR-2026-031 - page 1/2\nNo. | Action |  | Owner | Due date\nCA-1 | Quarantine and inspect all tow bars; verify shear pin part numbers |  | Ground equipment supervisor | 29 May 2026\nCA-2 | Segregate and label shear pin stock by tow bar model |  | Stores | 5 June 2026\nCA-3 | Submit purchase of two new tow bars with colour-coded shear pins to the Health and Safety Committee |  | Safety Department | 10 June 2026\nCA-4 | Refresher training on towing and marshalling (RAMP course) for all tow teams |  | Training Academy | 31 July 2026\nCA-5 | Repair the two apron floodlights in front of Hangar 2 |  | Facilities | 3 June 2026"
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > Almara Aero Maintenance (AMA) — Safety Department — Internal occurrence report\nField | Details\nDate of occurrence | 22 May 2026\nTime (local) | 23:40\nLocation | Port-Azur, apron in front of Hangar 2\nAircraft | ATR 72-600, registration AL-SHD (operator: Air Sahelia)\nOccurrence type | Ground damage during towing\nInjuries | None\nReported by | Omar Rachidi, Safety Manager\nReport date | 25 May 2026"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1280 | Julie Ouali | جولي الوالي | Training Academy | Training Administrator | Port-Azur | j.ouali@ama-aero.alm | 2976 | +999 661 76 99 93\nE1229 | Salma Ouali | سلمى الوالي | Training Academy | Practical Instructor | Port-Azur | s.ouali@ama-aero.alm | 3135 | +999 665 96 90 82\nE1041 | Omar Rachid | عمر رشيد | Engine Shop | B1 Technician | Port-Azur | o.rachid@ama-aero.alm | 2647 | +999 664 81 02 35\nE1040 | Omar Rachidi | عمر الرشيدي | Safety | Safety Manager | Port-Azur | o.rachidi@ama-aero.alm | 2420 | +999 661 24 20 88\nE1220 | Driss Raji | إدريس الراجي | Training Academy | Training Administrator | Tazrit | d.raji@ama-aero.alm | 3847 | +999 665 80 90 14\nE1125 | Walid Raji | وليد الراجي | Line Maintenance | Line Station Manager | Port-Azur | w.raji@ama-aero.alm | 2761 | +999 663 19 16 51\nE1317 | Yasmine Raji | ياسمين الراجي | Training Academy | Training Administrator | Tazrit | y.raji@ama-aero.alm | 3486 | +999 662 18 13 92"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-10",
+   "ms": 104.2,
+   "hits": [
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Commercial highlights\nNew contract: Corniche Airways - 5-year line maintenance agreement at Belkassem, starting 1 January 2027\nAir Sahelia: two additional ATR 72-600 inducted under the current agreement\nAtlas Bleu Cargo: B1 training programme for 14 technicians starts in September\nPipeline: 3 tenders under evaluation (2 regional carriers, 1 government operator)"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1080 | Mehdi Lahlou | مهدي لحلو | Training Academy | Chief Instructor | Port-Azur | m.lahlou@ama-aero.alm | 2330 | +999 662 33 30 12\nE1407 | Walid Lamrani | وليد اللمراني | Human Resources | HR Officer | Port-Azur | w.lamrani@ama-aero.alm | 2975 | +999 662 56 21 29\nE1381 | Bilal Laurent | بلال لوران | Line Maintenance | B1 Technician | Port-Azur | b.laurent@ama-aero.alm | 3584 | +999 665 46 95 86\nE1342 | Marc Laurent | مارك لوران | Quality | Quality Auditor | Port-Azur | m.laurent@ama-aero.alm | 3692 | +999 664 94 12 25\nE1022 | Leila Mansour | ليلى منصور | Commercial | Commercial Director | Port-Azur | l.mansour@ama-aero.alm | 2050 | +999 661 52 90 18\nE1023 | Leila Mansouri | ليلى المنصوري | Commercial | Sales Assistant | Port-Azur | l.mansouri@ama-aero.alm | 2057 | +999 662 14 77 30\nE1196 | Ali Morel | علي مورال | Procurement | Purchasing Assistant | Belkassem | a.morel@ama-aero.alm | 3472 | +999 665 57 66 55"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1289 | Walid Amrani | وليد العمراني | Human Resources | Payroll Officer | Port-Azur | w.amrani@ama-aero.alm | 3122 | +999 666 55 44 64\nE1090 | Tarek Aoun | طارق عون | Avionics Shop | Avionics Shop Lead | Port-Azur | t.aoun@ama-aero.alm | 2550 | +999 661 55 50 03\nE1030 | Karim Benali | كريم بنعلي | Quality | Quality Director | Port-Azur | k.benali@ama-aero.alm | 2140 | +999 661 40 21 40\nE1031 | Karima Benali | كريمة بن علي | Training Academy | Training Manager | Port-Azur | ka.benali@ama-aero.alm | 2315 | +999 662 23 15 09\nE1108 | Farid Bennani | فريد بناني | Quality | Compliance Engineer | Belkassem | f.bennani@ama-aero.alm | 3675 | +999 663 27 68 70\nE1268 | Rachid Bennani | رشيد بناني | Quality | Quality Auditor | Port-Azur | r.bennani@ama-aero.alm | 2722 | +999 664 75 52 89\nE1247 | Imane Cherkaoui | إيمان الشرقاوي | Avionics Shop | B2 Technician | Belkassem | i.cherkaoui@ama-aero.alm | 3474 | +999 663 97 67 18"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1280 | Julie Ouali | جولي الوالي | Training Academy | Training Administrator | Port-Azur | j.ouali@ama-aero.alm | 2976 | +999 661 76 99 93\nE1229 | Salma Ouali | سلمى الوالي | Training Academy | Practical Instructor | Port-Azur | s.ouali@ama-aero.alm | 3135 | +999 665 96 90 82\nE1041 | Omar Rachid | عمر رشيد | Engine Shop | B1 Technician | Port-Azur | o.rachid@ama-aero.alm | 2647 | +999 664 81 02 35\nE1040 | Omar Rachidi | عمر الرشيدي | Safety | Safety Manager | Port-Azur | o.rachidi@ama-aero.alm | 2420 | +999 661 24 20 88\nE1220 | Driss Raji | إدريس الراجي | Training Academy | Training Administrator | Tazrit | d.raji@ama-aero.alm | 3847 | +999 665 80 90 14\nE1125 | Walid Raji | وليد الراجي | Line Maintenance | Line Station Manager | Port-Azur | w.raji@ama-aero.alm | 2761 | +999 663 19 16 51\nE1317 | Yasmine Raji | ياسمين الراجي | Training Academy | Training Administrator | Tazrit | y.raji@ama-aero.alm | 3486 | +999 662 18 13 92"
+    },
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > عقد تكوين\nرقم العقد: TR-2026-ABC-09\nبين الموقعين أدناه:\nأكاديمية ألمارا للتكوين الجوي، التابعة لشركة ألمارا للصيانة الجوية )AMA(، الكائن مقرها بالمنطقة المطارية الجنوبية بمطار بور\nأزور الدولي، ويمثلها السيدة نادية حداد بصفتها المديرة العامة، ويشار إليها فيما يلي بـ »الأكاديمية«؛\nوشركة أطلس الأزرق للشحن، الكائن مقرها بالمنطقة اللوجستية لمطار بلقاسم، ويمثلها السيد حمزة الودغيري بصفته المدير التقني،\nويشار إليها فيما يلي بـ »الزبون«."
+    }
+   ]
+  },
+  {
+   "id": "c6-en-11",
+   "ms": 48.3,
+   "hits": [
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 1. Narrative\nThe aircraft was being towed from the apron into Hangar 2 for a scheduled A-check. The tow team\nconsisted of a tug driver, a brake operator in the cockpit and one wing walker on the left side.\nDuring a right turn at low speed, the tow bar shear pin failed. The tug driver stopped, but the aircraft\ncontinued to roll for approximately two metres and the right wingtip struck a ground power unit\n(GPU unit G-07) parked outside the marked safety lines.\nThe brake operator applied the parking brake as soon as the loss of connection was felt. Nobody\nwas injured."
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > Almara Aero Maintenance (AMA) — Safety Department — Internal occurrence report\nField | Details\nDate of occurrence | 22 May 2026\nTime (local) | 23:40\nLocation | Port-Azur, apron in front of Hangar 2\nAircraft | ATR 72-600, registration AL-SHD (operator: Air Sahelia)\nOccurrence type | Ground damage during towing\nInjuries | None\nReported by | Omar Rachidi, Safety Manager\nReport date | 25 May 2026"
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 4. Corrective actions > AMA Safety - IR-2026-031 - page 1/2\nNo. | Action |  | Owner | Due date\nCA-1 | Quarantine and inspect all tow bars; verify shear pin part numbers |  | Ground equipment supervisor | 29 May 2026\nCA-2 | Segregate and label shear pin stock by tow bar model |  | Stores | 5 June 2026\nCA-3 | Submit purchase of two new tow bars with colour-coded shear pins to the Health and Safety Committee |  | Safety Department | 10 June 2026\nCA-4 | Refresher training on towing and marshalling (RAMP course) for all tow teams |  | Training Academy | 31 July 2026\nCA-5 | Repair the two apron floodlights in front of Hangar 2 |  | Facilities | 3 June 2026"
+    },
+    {
+     "doc_key": "ar06",
+     "text": "ar06_mahdar_lajnat_salama > محضر اجتماع لجنة الصحة والسلامة > النقطة الأولى: متابعة الحادث IR-2026-031\nقدم رئيس اللجنة خلاصة التحقيق في الحادث IR-2026-031 الذي وقع خلال عملية قطر أمام الحظيرة 2، والإجراءات التصحيحية المتخذة.\n**قرار:** صادقت اللجنة على اقتناء قضيبي قطر جديدين مزودين بمسامير قص ملونة حسب الطراز، بميزانية قدرها 38.000 دينار، على أن يتم التسليم قبل نهاية شهر يوليو.\nكما قررت اللجنة جعل وجود مراقبي الجناحين إلزاميا في جميع عمليات القطر الليلية."
+    },
+    {
+     "doc_key": "en04",
+     "text": "en04_incident_report_towing > INCIDENT REPORT IR-2026-031 > 2. Damage\nRight wingtip fairing cracked; right navigation light assembly destroyed; GPU unit G-07 housing\ndented. The aircraft was returned to service on 27 May 2026 after replacement of the wingtip fairing\nand the navigation light.\nEstimated cost of damage: DAL 64,000 (aircraft parts and labour, GPU repair)."
+    }
+   ]
+  },
+  {
+   "id": "c6-en-12",
+   "ms": 67.1,
+   "hits": [
+    {
+     "doc_key": "en05",
+     "text": "en05_approved_supplier_list\nsupplier_code | supplier_name | country | city | category | contact_name | contact_email | phone | approved_since | status | rating\nSUP-087 | Nordavia Components | Finland | Vantaa | Wheels & brakes | Mikko Lehtinen | m.lehtinen@nordavia.example.com | +358 9 555 0187 | 2014-09-01 | Suspended | 58\nSUP-104 | Hydraulix SARL | Almara | Port-Azur | Hydraulics | Julien Mercadier | j.mercadier@hydraulix.example.com | +999 21 44 70 12 | 2016-02-15 | Approved | 92\nSUP-118 | Turbofan Parts Ltd | United Kingdom | Derby | Wheels & brakes; landing gear | Graham Pellow | g.pellow@turbofan-parts.example.com | +44 1332 555 118 | 2021-11-22 | Approved | 88\nSUP-131 | Al-Rimal Avionics | Almara | Tazrit | Avionics repair | Hicham Berrada | h.berrada@alrimal-avionics.example.org | +999 28 61 31 31 | 2019-06-03 | Approved | 90\nSUP-141 | Sahel Industrial Gases | Almara | Port-Azur | Industrial gases | Peter Novak | p.novak@sahel.example.com | +999 26 63 92 11 | 2024-10-11 | Approved | 82"
+    },
+    {
+     "doc_key": "en02",
+     "text": "en02_parts_price_list_2025 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2025 (valid 01/01/2025 - 31/12/2025)\nNV-9469-44 | Brake wear pin | 32 | Nordavia Components | SUP-087 | EA | 140 | 5 | PZR-R16-B5\nTPL-1514-30 | Brake piston | 32 | Turbofan Parts Ltd | SUP-118 | EA | 340 | 10 | BKM-R05-C6\nNV-6807-28 | Wheel half | 32 | Nordavia Components | SUP-087 | EA | 3040 | 30 | TZR-R12-C5\nTPL-9893-55 | Torque link bushing | 32 | Turbofan Parts Ltd | SUP-118 | EA | 36530 | 5 | BKM-R04-C6\nHB-1932-60 | Roller bearing | 27 | Helix Bearings | SUP-181 | EA | 11750 | 10 | BKM-R03-C2\nHB-3027-22 | Rod end bearing | 27 | Helix Bearings | SUP-181 | EA | 700 | 30 | PZR-R14-A6\nHB-4120-20 | Spherical bearing | 27 | Helix Bearings | SUP-181 | EA | 330 | 7 | PZR-R09-A2\nNE-8985-04 | Wire bundle clamp | 24 | Nimbus Electrical | SUP-190 | EA | 1410 | 45 | PZR-R05-B2\nNV-2864-50 | Brake housing | 32 | Nordavia Components | SUP-087 | EA | 5730 | 21 | PZR-R06-D4\nCW-2302-03 | Heat shield | 32 | Corvel Wheels GmbH | SUP-140 | EA | 890 | 7 | PZR-R09-C4\nCW-8097-35 | Nose wheel assembly | 32 | Corvel Wheels GmbH | SUP-140 | EA | 860 | 5 | TZR-R13-A6"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nCW-4410-03 | Main wheel hub, ATR 72 | 32 | Corvel Wheels GmbH | SUP-140 | EA |  |  | PZR-R09-B4 | DISCONTINUED - replaced by CW-4410-05\nCW-4410-05 | Main wheel hub, ATR 72 (improved) | 32 | Corvel Wheels GmbH | SUP-140 | EA | 13380 | 30 | PZR-R09-B4 | New item 2026\nSF-7662-41 | Primer | 20 | Sealtek Fluids | SUP-152 | CAN | 18830 | 45 | TZR-R17-B2\nNV-5781-07 | Wheel bearing | 32 | Nordavia Components | SUP-087 | EA | 190 | 60 | PZR-R06-C1\nNE-4445-36 | Connector plug | 24 | Nimbus Electrical | SUP-190 | EA | 6070 | 21 | TZR-R14-B1\nNV-6383-09 | Brake wear pin | 32 | Nordavia Components | SUP-087 | EA | 26090 | 45 | BKM-R07-A2\nNE-1370-42 | Connector plug | 24 | Nimbus Electrical | SUP-190 | SET | 400 | 5 | BKM-R04-D3\nNV-3611-47 | Anti-skid transducer | 32 | Nordavia Components | SUP-087 | SET | 39140 | 30 | PZR-R13-C5\nCF-9054-46 | Bolt set | 51 | Cobalt Fasteners Inc | SUP-173 | EA | 820 | 3 | PZR-R07-C5"
+    },
+    {
+     "doc_key": "en02",
+     "text": "en02_parts_price_list_2025 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2025 (valid 01/01/2025 - 31/12/2025)\nZH-4894-57 | Elbow fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 2860 | 30 | TZR-R04-B1\nNV-5166-20 | Brake wear pin | 32 | Nordavia Components | SUP-087 | SET | 740 | 14 | PZR-R19-A5"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nHB-2992-55 | Rod end bearing | 27 | Helix Bearings | SUP-181 | EA | 22260 | 7 | PZR-R19-B5\nNV-BRK-5521 | Brake assembly, ATR 72-600 | 32 | Nordavia Components | SUP-087 | EA |  |  | BKM-R11-A1 | DISCONTINUED - replaced by TPL-BRK-5521A (supplier change February 2026)\nTPL-BRK-5521A | Brake assembly, ATR 72-600 (alternate P/N) | 32 | Turbofan Parts Ltd | SUP-118 | EA | 47900 | 12 | BKM-R11-A1 | New item 2026\nNV-3953-02 | Wheel half | 32 | Nordavia Components | SUP-087 | EA | 630 | 10 | PZR-R15-A1\nNE-1427-17 | Relay | 24 | Nimbus Electrical | SUP-190 | EA | 34700 | 5 | PZR-R11-B5\nHB-3203-48 | Spherical bearing | 27 | Helix Bearings | SUP-181 | EA | 3710 | 30 | BKM-R07-B5\nCF-4613-47 | Rivet pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 390 | 7 | PZR-R12-C6\nNE-2579-51 | Circuit breaker 10A | 24 | Nimbus Electrical | SUP-190 | EA | 1180 | 14 | TZR-R03-D6\nZH-3684-53 | Union fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 5590 | 60 | TZR-R02-D6"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-13",
+   "ms": 40.5,
+   "hits": [
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 10 – Litiges\nPour AMA | Pour Air Sahelia\nM. Samir Ouazzani Directeur commercial | M. Bertrand Okafor Directeur technique"
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Contrat n° AMA-CM-2025-004\nLe présent contrat annule et remplace le contrat n° AMA-CM-2024-017 à compter de sa date\nd'entrée en vigueur.\nENTRE LES SOUSSIGNÉS :\nAéroMaintenance Almara S.A. (ci-après « AMA » ou « le Prestataire »), société anonyme au\ncapital de 120 000 000 DAL, organisme de maintenance agréé Part-145, dont le siège est situé\nZone aéroportuaire Sud, Aéroport international de Port-Azur, République d'Almara, représentée\npar Mme Leila Mansour, Directrice commerciale, dûment habilité(e) ;\nET\nAir Sahelia S.A. (ci-après « la Compagnie »), transporteur aérien titulaire d'un certificat de\ntransporteur aérien délivré par l'Autorité de l'aviation civile d'Almara, dont le siège est situé 14\nboulevard de l'Aéropostale, Port-Azur, représentée par Mme Fatou Mensah, Directrice technique ;\nIL A ÉTÉ CONVENU CE QUI SUIT :"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 4 – Conditions financières > 1 840 000 DAL HT\nAMA - Contrat AMA-CM-2024-017 - page 1/2\npayable mensuellement par douzièmes, à trente jours date de facture.\nLes travaux hors forfait (dommages, modifications non programmées, demandes spécifiques) sont\nfacturés au taux horaire de main-d'œuvre de"
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 10 – Litiges\nPour AMA | Pour Air Sahelia\nMme Leila Mansour Directrice commerciale | Mme Fatou Mensah Directrice technique"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Contrat n° AMA-CM-2024-017\nENTRE LES SOUSSIGNÉS :\nAéroMaintenance Almara S.A. (ci-après « AMA » ou « le Prestataire »), société anonyme au\ncapital de 120 000 000 DAL, organisme de maintenance agréé Part-145, dont le siège est situé\nZone aéroportuaire Sud, Aéroport international de Port-Azur, République d'Almara, représentée\npar M. Samir Ouazzani, Directeur commercial, dûment habilité(e) ;\nET\nAir Sahelia S.A. (ci-après « la Compagnie »), transporteur aérien titulaire d'un certificat de\ntransporteur aérien délivré par l'Autorité de l'aviation civile d'Almara, dont le siège est situé 14\nboulevard de l'Aéropostale, Port-Azur, représentée par M. Bertrand Okafor, Directeur technique ;\nIL A ÉTÉ CONVENU CE QUI SUIT :"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-14",
+   "ms": 45.0,
+   "hits": [
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE > Visas\nÉtabli par : Amina Zerrouki, Responsable achats. Visa financier : Hind El Fassi, Directrice\nadministrative et financière.\nAMA - BC-2026-0412 - page 1/1"
+    },
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE\nTotal HT : 80 400 DAL\nTVA 20 % : 16 080 DAL\nTotal TTC : 96 480 DAL"
+    },
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE > N° BC-2026-0412 — Date : 7 avril 2026\nAcheteur | Fournisseur\nAéroMaintenance Almara S.A. — Service Achats Zone aéroportuaire Sud, Aéroport international de Port- Azur | Hydraulix S.A.R.L. (code fournisseur SUP-104) Rue des Ateliers, ZI Port-Azur Est"
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 4 – Conditions financières > 160 DAL par heure\nLes pièces et consommables fournis par AMA sont refacturés au coût d'achat majoré de 10 %."
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nNV-4773-12 | Brake housing | 32 | Nordavia Components | SUP-087 | SET | 3560 | 14 | PZR-R19-C1\nHX-4002-16 | Accumulator | 29 | Hydraulix SARL | SUP-104 | EA | 15660 | 3 | BKM-R09-C4"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-15",
+   "ms": 39.5,
+   "hits": [
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 12: اللباس المهني\nتسلم الشركة لكل مستخدم بالإنتاج بذلتين للعمل سنويا، وتصرف لباقي المستخدمين منحة اللباس بقيمة 300 دينار سنويا."
+    },
+    {
+     "doc_key": "fr04",
+     "text": "fr04_politique_rh > 6. Formation\nTout salarié bénéficie d'un entretien annuel de développement au cours duquel ses besoins de formation sont identifiés. Les formations réglementaires (facteurs humains, sécurité des réservoirs carburant, EWIS) sont prioritaires et planifiées par l'Académie.\nLes salariés qui suivent une formation de type financée par l'entreprise s'engagent à rester au service d'AMA pendant une durée de 24 mois à l'issue de la formation, faute de quoi ils remboursent une partie des frais au prorata."
+    },
+    {
+     "doc_key": "fr02",
+     "text": "fr02_contrat_air_sahelia_2025 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 6 – Pénalités\nTout retard de remise en service imputable à AMA donne lieu à une pénalité de 0,75 % du\nmontant mensuel du forfait par jour calendaire de retard, plafonnée à 12 % du montant mensuel."
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 6 – Pénalités\nTout retard de remise en service imputable à AMA donne lieu à une pénalité de 0,5 % du montant\nmensuel du forfait par jour calendaire de retard, plafonnée à 10 % du montant mensuel."
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 4 – Conditions financières\nEn contrepartie des prestations couvertes, la Compagnie verse à AMA un forfait annuel de"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-16",
+   "ms": 55.0,
+   "hits": [
+    {
+     "doc_key": "ar01",
+     "text": "ar01_taamim_ramadan > أولا: الدوام الإداري\nيبدأ الدوام الإداري خلال شهر رمضان من الساعة 09:00\nوينتهي على الساعة 15:00\nبدون انقطاع، ويشمل ذلك المصالح الإدارية والمالية والتجارية ومصلحة المشتريات."
+    },
+    {
+     "doc_key": "ar01",
+     "text": "ar01_taamim_ramadan > ثانيا: فرق الصيانة\nيمنح لكل فرقة وقت استراحة لمدة ثلاثين دقيقة عند موعد الإفطار بالتنسيق مع رئيس الفرقة."
+    },
+    {
+     "doc_key": "ar01",
+     "text": "ar01_taamim_ramadan > ثالثا: النقل الجماعي للمستخدمين\nتنطلق أول حافلة للمستخدمين على الساعة 07:15\nمن ساحة الاستقلال ببور أزور في اتجاه المنطقة المطارية الجنوبية، ثم حافلة كل 45 دقيقة. وتنطلق آخر رحلة من المطار على\nالساعة 22:30."
+    },
+    {
+     "doc_key": "mx01",
+     "text": "mx01_onboarding_bilingue > Vie pratique / Practical information\nCantine / Canteen: 11:30-14:00, Bâtiment / Building D\nWi-Fi: réseau / network AMA-STAFF (identifiants fournis par l'informatique / credentials from IT)\nNavette du personnel depuis Port-Azur centre / Staff shuttle from Port-Azur city centre\nTenue de travail remise par le magasin / Workwear issued by Stores"
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 3: أوقات العمل\nتحدد أوقات العمل بقرار من الإدارة العامة وتعلق بلوحات الإعلانات، ويلتزم المستخدم بالحضور في الوقت المحدد لبداية فرقته."
+    }
+   ]
+  },
+  {
+   "id": "c6-en-17",
+   "ms": 38.2,
+   "hits": [
+    {
+     "doc_key": "mx01",
+     "text": "mx01_onboarding_bilingue > Votre premier jour / Your first day\nAccueil à 08:00 au Bâtiment administratif A / Welcome at 08:00 in Administration Building A\nRetrait du badge : Bâtiment B, salle 012, de 08:30 à 10:00\nBadge collection: Building B, room 012, 08:30-10:00\nApportez une pièce d'identité et votre contrat signé / Bring an ID document and your signed contract"
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > ENG-01 — Engine Run-up - PW127M\nDuration: 2 days. Fee: DAL 2,200 per participant (excl. VAT). Max participants: 10.\nPrerequisites: Completion of the corresponding Level 1 course\nObjectives: on completion, participants will be able to assess the human performance limitations;\nidentify the human performance limitations; perform the test equipment set-up.\n• Module 1: Final assessment and debrief\n• Module 2: Final assessment and debrief\n• Module 3: Inspection techniques\n• Module 4: Maintenance practices\n• Module 5: Documentation and record keeping\nAssessment: continuous assessment. 2026 sessions: November and December, Port-Azur\ncampus, Building C."
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > ENG-02 — Engine Run-up - PW150A\nDuration: 3 days. Fee: DAL 2,460 per participant (excl. VAT). Max participants: 10.\nPrerequisites: None\nObjectives: on completion, participants will be able to document the applicable maintenance data;\ndescribe the test equipment set-up; understand the inspection criteria.\n• Module 1: Troubleshooting exercises\n• Module 2: Introduction and regulatory background\n• Module 3: Maintenance practices\n• Module 4: Case studies from AMA operations\nAssessment: practical assessment by a qualified instructor. 2026 sessions: December and\nJanuary, Port-Azur campus, Building C."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Q4 2026 priorities\nRecover on-time redelivery above 92%\nPrepare Corniche Airways station start-up at Belkassem\nComplete Hangar 3 handover\nLaunch 2027 budget"
+    },
+    {
+     "doc_key": "mx01",
+     "text": "mx01_onboarding_bilingue > Bienvenue chez AMA / Welcome to AMA\nLivret d'accueil des nouveaux arrivants / New starter onboarding - 2026"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-18",
+   "ms": 31.2,
+   "hits": [
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > ENG-BSI-127 — Borescope Inspection - PW127M\nDuration: 4 days. Fee: DAL 5,400 per participant (excl. VAT). Max participants: 8.\nPrerequisites: valid B1 licence and at least 2 years of engine shop experience\nObjectives: on completion, participants will be able to perform the certification responsibilities;\nunderstand the system architecture; assess the inspection criteria.\n• Module 1: Troubleshooting exercises\n• Module 2: Case studies from AMA operations\n• Module 3: Troubleshooting exercises\n• Module 4: Troubleshooting exercises\n• Module 5: Practical workshop in Hangar 1\n• Module 6: Inspection techniques\nAssessment: continuous assessment. 2026 sessions: September and June, Port-Azur campus\n(also on request at Belkassem).\nAMA Training Academy - Catalogue 2026 - page 12/13"
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > ENG-BSI-150 — Borescope Inspection - PW150A\nDuration: 4 days. Fee: DAL 5,900 per participant (excl. VAT). Max participants: 14.\nPrerequisites: valid B1 licence and at least 1 year of engine shop experience\nObjectives: on completion, participants will be able to assess the inspection criteria; document the\nrelevant safety precautions; identify the system architecture.\n• Module 1: Final assessment and debrief\n• Module 2: Documentation and record keeping\n• Module 3: Maintenance practices\n• Module 4: Case studies from AMA operations\n• Module 5: Troubleshooting exercises\n• Module 6: Inspection techniques\n• Module 7: Final assessment and debrief\nAssessment: multiple-choice examination, pass mark 75%. 2026 sessions: January and\nDecember, Port-Azur campus (also on request at Belkassem)."
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > ENG-01 — Engine Run-up - PW127M\nDuration: 2 days. Fee: DAL 2,200 per participant (excl. VAT). Max participants: 10.\nPrerequisites: Completion of the corresponding Level 1 course\nObjectives: on completion, participants will be able to assess the human performance limitations;\nidentify the human performance limitations; perform the test equipment set-up.\n• Module 1: Final assessment and debrief\n• Module 2: Final assessment and debrief\n• Module 3: Inspection techniques\n• Module 4: Maintenance practices\n• Module 5: Documentation and record keeping\nAssessment: continuous assessment. 2026 sessions: November and December, Port-Azur\ncampus, Building C."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Projects\nHangar 3 Belkassem: construction 65% complete, roof closed in August, handover planned December 2026\nDigital task cards: pilot in Hangar 2, 30% of A-checks paperless\nNew PW127M borescope kit received; engine shop capability extended to hot-section inspections"
+    },
+    {
+     "doc_key": "en05",
+     "text": "en05_approved_supplier_list\nsupplier_code | supplier_name | country | city | category | contact_name | contact_email | phone | approved_since | status | rating\nSUP-173 | Zenith Hose & Fittings | France | Lyon | Hoses & fittings | Marco Moreau | m.moreau@zenith.example.com | +420 195 945 445 | 2019-12-07 | Approved | 78\nSUP-175 | Borealis Tooling | Sweden | Linkoping | Special tooling | Marco Costa | m.costa@borealis.example.com | +32 173 567 597 | 2014-02-18 | Approved | 89\nSUP-176 | Andalus Uniforms | Almara | Port-Azur | Workwear & PPE | Marco Brahimi | m.brahimi@andalus.example.com | +999 24 69 73 65 | 2015-05-12 | Approved | 83\nSUP-179 | Kepler Optics | Switzerland | Basel | Borescopes & optics | Clara Rossi | c.rossi@kepler.example.com | +33 204 567 260 | 2012-06-22 | Approved | 80\nSUP-187 | Oasis Catering | Almara | Port-Azur | Canteen services | Eva Sefrioui | e.sefrioui@oasis.example.com | +999 27 23 22 88 | 2010-05-15 | Approved | 95\nSUP-208 | Tamarin Logistics | Almara | Port-Azur | Freight forwarding | Peter Garcia | p.garcia@tamarin.example.com | +999 26 57 95 61 | 2011-05-13 | Approved | 93"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-19",
+   "ms": 31.5,
+   "hits": [
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1289 | Walid Amrani | وليد العمراني | Human Resources | Payroll Officer | Port-Azur | w.amrani@ama-aero.alm | 3122 | +999 666 55 44 64\nE1090 | Tarek Aoun | طارق عون | Avionics Shop | Avionics Shop Lead | Port-Azur | t.aoun@ama-aero.alm | 2550 | +999 661 55 50 03\nE1030 | Karim Benali | كريم بنعلي | Quality | Quality Director | Port-Azur | k.benali@ama-aero.alm | 2140 | +999 661 40 21 40\nE1031 | Karima Benali | كريمة بن علي | Training Academy | Training Manager | Port-Azur | ka.benali@ama-aero.alm | 2315 | +999 662 23 15 09\nE1108 | Farid Bennani | فريد بناني | Quality | Compliance Engineer | Belkassem | f.bennani@ama-aero.alm | 3675 | +999 663 27 68 70\nE1268 | Rachid Bennani | رشيد بناني | Quality | Quality Auditor | Port-Azur | r.bennani@ama-aero.alm | 2722 | +999 664 75 52 89\nE1247 | Imane Cherkaoui | إيمان الشرقاوي | Avionics Shop | B2 Technician | Belkassem | i.cherkaoui@ama-aero.alm | 3474 | +999 663 97 67 18"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nEmployee ID | Full Name | Name (Arabic) | Department | Position | Site | E-mail | Extension | Mobile\nE1032 | Karim Ben Ali | كريم بن علي | Logistics & Stores | Stores Supervisor | Belkassem | kbenali.stores@ama-aero.alm | 3302 | +999 663 30 02 61\nE1186 | Adil Amrani | عادل العمراني | Line Maintenance | Shift Supervisor | Port-Azur | a.amrani@ama-aero.alm | 3189 | +999 665 90 50 78\nE1142 | Hajar Amrani | هاجر العمراني | Base Maintenance | B1 Technician | Port-Azur | h.amrani@ama-aero.alm | 3532 | +999 662 10 86 17\nE1254 | Imane Amrani | إيمان العمراني | Component Shop | Shop Supervisor | Belkassem | i.amrani@ama-aero.alm | 3214 | +999 661 94 49 31\nE1170 | Marc Amrani | مارك العمراني | Base Maintenance | B1 Technician | Port-Azur | m.amrani@ama-aero.alm | 2657 | +999 665 85 89 18\nE1276 | Rachid Amrani | رشيد العمراني | Base Maintenance | Shift Supervisor | Tazrit | r.amrani@ama-aero.alm | 3881 | +999 663 89 92 15"
+    },
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي\nالعدد 12 – يوليو 2026"
+    },
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya\nنشرة أكاديمية ألمارا - العدد 12"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1280 | Julie Ouali | جولي الوالي | Training Academy | Training Administrator | Port-Azur | j.ouali@ama-aero.alm | 2976 | +999 661 76 99 93\nE1229 | Salma Ouali | سلمى الوالي | Training Academy | Practical Instructor | Port-Azur | s.ouali@ama-aero.alm | 3135 | +999 665 96 90 82\nE1041 | Omar Rachid | عمر رشيد | Engine Shop | B1 Technician | Port-Azur | o.rachid@ama-aero.alm | 2647 | +999 664 81 02 35\nE1040 | Omar Rachidi | عمر الرشيدي | Safety | Safety Manager | Port-Azur | o.rachidi@ama-aero.alm | 2420 | +999 661 24 20 88\nE1220 | Driss Raji | إدريس الراجي | Training Academy | Training Administrator | Tazrit | d.raji@ama-aero.alm | 3847 | +999 665 80 90 14\nE1125 | Walid Raji | وليد الراجي | Line Maintenance | Line Station Manager | Port-Azur | w.raji@ama-aero.alm | 2761 | +999 663 19 16 51\nE1317 | Yasmine Raji | ياسمين الراجي | Training Academy | Training Administrator | Tazrit | y.raji@ama-aero.alm | 3486 | +999 662 18 13 92"
+    }
+   ]
+  },
+  {
+   "id": "c6-en-20",
+   "ms": 35.5,
+   "hits": [
+    {
+     "doc_key": "en09",
+     "text": "en09_tooling_calibration_policy > Tooling & Calibration Policy (TCP-04, revision 2)\nAlmara Aero Maintenance — Quality Department — effective 1 February 2026"
+    },
+    {
+     "doc_key": "en09",
+     "text": "en09_tooling_calibration_policy > 2. Calibration intervals > Unless the manufacturer specifies a shorter interval, the following maximum calibration intervals apply\nTool category | Calibration interval | Calibrated by\nTorque wrenches and torque screwdrivers | 12 months | Kestrel Calibration Lab\nPressure gauges (tyre and hydraulic) | 6 months | AMA tool crib (in-house)\nDigital multimeters | 24 months | Kestrel Calibration Lab\nCrimping tools | 12 months | AMA tool crib (in-house)\nPitot-static test sets | 12 months | Kestrel Calibration Lab\nCable tensiometers | 18 months | Kestrel Calibration Lab\nBorescopes (optical check) | 36 months | Kepler Optics"
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 1. Synthèse\nTaux de conformité global : 91,4 %\nConstats de niveau 1 : 4\nConstats de niveau 2 : 21\nObservations : 21\nLes constats de niveau 1 doivent faire l'objet d'une action corrective dans un délai de 30 jours ; les\nconstats de niveau 2 dans un délai de 90 jours. Le plan d'actions correctives doit être transmis à\nCertiAéro Almara dans les 15 jours suivant la réception du présent rapport."
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-04 — Facteurs humains\nSite : Port-Azur, Hangar 2. Exigence : 145.A.30. Classement : Observation.\nDescription : Les transmissions entre équipes ne sont pas systématiquement consignées dans le\ncahier de relève du Hangar 1.\nDélai de correction : à l'appréciation de l'organisme. Responsable désigné : Chef de hangar."
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-16 — Outillage\nSite : Belkassem, hangar ligne. Exigence : 145.A.40. Classement : Observation.\nDescription : La clé dynamométrique n° de série TQ-48164 présente une étiquette d'étalonnage\npartiellement illisible ; l'étalonnage est toutefois valide jusqu'au 18/06/2026 d'après le registre.\nDélai de correction : à l'appréciation de l'organisme. Responsable désigné : Responsable\noutillage."
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-01",
+   "ms": 56.0,
+   "hits": [
+    {
+     "doc_key": "ar01",
+     "text": "ar01_taamim_ramadan > أولا: الدوام الإداري\nيبدأ الدوام الإداري خلال شهر رمضان من الساعة 09:00\nوينتهي على الساعة 15:00\nبدون انقطاع، ويشمل ذلك المصالح الإدارية والمالية والتجارية ومصلحة المشتريات."
+    },
+    {
+     "doc_key": "ar01",
+     "text": "ar01_taamim_ramadan > تعميم إداري رقم 14/2026\nشركة ألمارا للصيانة الجوية – مديرية الموارد البشرية\nبور أزور في 2026-02-10\nإلى جميع المستخدمين بمواقع بور أزور وبلقاسم وتازريت\nالموضوع: تنظيم أوقات العمل والنقل خلال شهر رمضان\nفي إطار تنظيم العمل خلال شهر رمضان المبارك، تعلم مديرية الموارد البشرية كافة المستخدمين بالترتيبات التالية التي تسري طيلة\nالشهر الفضيل."
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 5: التأخر\nكل تأخر يجب تبريره لدى الرئيس المباشر. والتأخر ثلاث مرات في الشهر الواحد يعرض صاحبه لإنذار كتابي، وفي حالة التكرار لتوبيخ يسجل في الملف الإداري."
+    },
+    {
+     "doc_key": "ar01",
+     "text": "ar01_taamim_ramadan > خامسا: أحكام ختامية\nيتعين على رؤساء المصالح السهر على تطبيق هذا التعميم. ولأي استفسار يرجى التواصل مع مصلحة الموارد البشرية عبر البريد\nAMA - Circular 14/2026 - page 1/2\nrh@ama-aero.alm\nمديرة الموارد البشرية: رانيا خوري\nAMA - Circular 14/2026 - page 2/2"
+    },
+    {
+     "doc_key": "fr01",
+     "text": "fr01_contrat_air_sahelia_2024 > CONTRAT DE MAINTENANCE EN LIGNE ET EN BASE > Article 3 – Durée\nLe contrat est conclu pour une durée de 24 mois à compter du 1er avril 2024. Il pourra être\nreconduit par accord écrit des parties au moins trois mois avant son échéance."
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-02",
+   "ms": 40.6,
+   "hits": [
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Commercial highlights\nNew contract: Corniche Airways - 5-year line maintenance agreement at Belkassem, starting 1 January 2027\nAir Sahelia: two additional ATR 72-600 inducted under the current agreement\nAtlas Bleu Cargo: B1 training programme for 14 technicians starts in September\nPipeline: 3 tenders under evaluation (2 regional carriers, 1 government operator)"
+    },
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > المادة السابعة: التنسيق\nAMA Academy - TR-2026-ABC-09 - page 1/2\nتعين الأكاديمية منسقة التكوين السيدة كريمة بن علي محاورا وحيدا للزبون في كل ما يتعلق بتنفيذ هذا العقد."
+    },
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > المادة الأولى: موضوع العقد\nتلتزم الأكاديمية بتكوين فنيي الزبون في الوحدات النظرية لرخصة الصيانة من الفئة B1 وفي التكوين على طراز الطائرة ATR\n72-600، وفقا للبرنامج الملحق بهذا العقد.\nعدد الفنيين المستفيدين من التكوين: 14\nفنيا، تحدد أسماؤهم في لائحة يسلمها الزبون قبل انطلاق التكوين بخمسة عشر يوما على الأقل."
+    },
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > المادة الثامنة: النزاعات\nكل نزاع ينشأ عن تفسير أو تنفيذ هذا العقد يحل وديا، وإلا يرفع إلى المحكمة التجارية ببور أزور.\nحرر ببور أزور في 2026-06-22 في نظيرين أصليين.\nAMA Academy - TR-2026-ABC-09 - page 2/2"
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Q3 2026 at a glance\nRevenue: DAL 48.6M (+9% vs Q3 2025)\nAircraft redelivered: 37 (base and line checks)\nOn-time redelivery rate: 88% (target 92%)\nHeadcount at 30 September: 412 employees, including 41 apprentices\nCustomer satisfaction survey: 4.3 / 5"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-03",
+   "ms": 34.5,
+   "hits": [
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي > حفل تخرج دفعة 2026\nالدفعة | عدد الخريجين | نسبة الإدماج المهني بعد ستة أشهر\n2024 | 24 | 88%\n2025 | 26 | 92%\n2026 | 29 | –"
+    },
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي > حفل تخرج دفعة 2026\nاحتفلت الأكاديمية يوم 2026-07-02 بتخرج دفعة جديدة من تقنيي صيانة الطائرات بحضور المديرة العامة للشركة وممثلي شركات الطيران الشريكة.\nبلغ عدد الخريجين هذه السنة 29 خريجا وخريجة، حصل جميعهم على شهادة إتمام الوحدات النظرية للرخصة B1 أو B2.\nوحلت الطالبة سلمى العمراني في المرتبة الأولى على الدفعة بمعدل 17.85 من 20، متبوعة بالطالب أنس الإدريسي بمعدل 17.40 من 20."
+    },
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي\nالعدد 12 – يوليو 2026"
+    },
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > عقد تكوين\nرقم العقد: TR-2026-ABC-09\nبين الموقعين أدناه:\nأكاديمية ألمارا للتكوين الجوي، التابعة لشركة ألمارا للصيانة الجوية )AMA(، الكائن مقرها بالمنطقة المطارية الجنوبية بمطار بور\nأزور الدولي، ويمثلها السيدة نادية حداد بصفتها المديرة العامة، ويشار إليها فيما يلي بـ »الأكاديمية«؛\nوشركة أطلس الأزرق للشحن، الكائن مقرها بالمنطقة اللوجستية لمطار بلقاسم، ويمثلها السيد حمزة الودغيري بصفته المدير التقني،\nويشار إليها فيما يلي بـ »الزبون«."
+    },
+    {
+     "doc_key": "mx01",
+     "text": "mx01_onboarding_bilingue > Bienvenue chez AMA / Welcome to AMA\nLivret d'accueil des nouveaux arrivants / New starter onboarding - 2026"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-04",
+   "ms": 26.6,
+   "hits": [
+    {
+     "doc_key": "ar06",
+     "text": "ar06_mahdar_lajnat_salama > محضر اجتماع لجنة الصحة والسلامة > الاجتماع القادم\nحدد موعد الاجتماع القادم للجنة يوم 2026-09-09 على الساعة 10:00."
+    },
+    {
+     "doc_key": "ar06",
+     "text": "ar06_mahdar_lajnat_salama > محضر اجتماع لجنة الصحة والسلامة > الحاضرون\n- عمر الرشيدي، مسؤول السلامة (رئيس اللجنة)\n- كريم بنعلي، مدير الجودة\n- رانيا خوري، مديرة الموارد البشرية\n- ممثلو المستخدمين: خالد الجابري، زينب التازي\n- طبيب الشغل: الدكتورة ليلى بنسودة"
+    },
+    {
+     "doc_key": "ar06",
+     "text": "ar06_mahdar_lajnat_salama > محضر اجتماع لجنة الصحة والسلامة\n**الشركة:** ألمارا للصيانة الجوية\n**تاريخ الاجتماع:** 2026-06-10\n**المكان:** قاعة الاجتماعات – الطابق الأول – بور أزور"
+    },
+    {
+     "doc_key": "fr08",
+     "text": "fr08_lettre_interne_juin2026\nAMA Infos n° 27 - juin 2026"
+    },
+    {
+     "doc_key": "fr08",
+     "text": "fr08_lettre_interne_juin2026 > AMA Infos > Agenda\nDate | Événement | Lieu\n3 juillet 2026 | Réunion d'information sur la mutuelle | Salle du conseil, Port-Azur\n15 octobre 2026 | Journée portes ouvertes de l'Académie | Campus de Port-Azur\n4 décembre 2026 | Cérémonie de fin d'année | Hangar 1"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-05",
+   "ms": 33.0,
+   "hits": [
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 8: التدخين\nيمنع التدخين منعا باتا داخل الحظائر والورشات والمستودعات وعلى مسافة تقل عن 50 مترا منها، ولا يسمح به إلا في الأماكن المخصصة والمشار إليها."
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > ثالثا: الآجال\nيجب تصحيح المخالفات المذكورة في أجل أقصاه 15 يوما من تاريخ استلام هذا التقرير، وإشعار مصلحة الوقاية المدنية كتابيا بالإجراءات المتخذة.\nفي حالة عدم الامتثال، يمكن للسلطة المختصة اتخاذ قرار بالإغلاق المؤقت للمستودع."
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > أولا: سياق الزيارة\nتمت هذه الزيارة في إطار المراقبة الدورية للمؤسسات المصنفة التي تخزن مواد قابلة للاشتعال، بحضور مسؤول المستودع وممثل عن مصلحة السلامة بالشركة."
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > ثانيا: الملاحظات المسجلة\nالبند | الملاحظة | العدد أو التفاصيل | الإجراء المطلوب\nطفايات الحريق | طفايات منتهية الصلاحية | 7 طفايات | استبدال أو إعادة تعبئة فورية\nمخارج الطوارئ | مخارج مسدودة بصناديق قطع الغيار | مخرجان | إخلاء المخارج وتعليم الممرات\nكواشف الدخان | كواشف معطلة في منطقة التخزين | 4 كواشف | إصلاح الكواشف واختبارها\nالمواد القابلة للاشتعال | تخزين الزيوت قرب لوحة كهربائية | رف واحد | نقل المواد إلى الخزانة المقاومة للنار\nالتكوين | غياب تمرين الإخلاء السنوي | آخر تمرين سنة 2024 | تنظيم تمرين إخلاء موثق"
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 6: الغياب\nيجب إشعار المصلحة بالغياب خلال 24 ساعة، وتقديم الشهادة الطبية داخل أجل 48 ساعة."
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-06",
+   "ms": 36.5,
+   "hits": [
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي > اتفاقية شراكة جديدة\nوقعت الأكاديمية اتفاقية تعاون مع جامعة بلقاسم التقنية لإطلاق إجازة مهنية في صيانة الطائرات ابتداء من الموسم الجامعي المقبل، يتولى فيها مدربو الأكاديمية تأطير الأشغال التطبيقية داخل الحظائر."
+    },
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > المادة السادسة: الشهادات\nتسلم الأكاديمية لكل متدرب ناجح شهادة اعتراف بالتكوين على الطراز. ويشترط للنجاح الحصول على معدل 75% على الأقل في كل\nامتحان."
+    },
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي > حفل تخرج دفعة 2026\nالدفعة | عدد الخريجين | نسبة الإدماج المهني بعد ستة أشهر\n2024 | 24 | 88%\n2025 | 26 | 92%\n2026 | 29 | –"
+    },
+    {
+     "doc_key": "ar02",
+     "text": "ar02_aqd_takwin_atlas > المادة السابعة: التنسيق\nAMA Academy - TR-2026-ABC-09 - page 1/2\nتعين الأكاديمية منسقة التكوين السيدة كريمة بن علي محاورا وحيدا للزبون في كل ما يتعلق بتنفيذ هذا العقد."
+    },
+    {
+     "doc_key": "ar05",
+     "text": "ar05_nashra_akadimiya > نشرة أكاديمية ألمارا للتكوين الجوي > كلمة رئيس المدربين\nأكد السيد مهدي لحلو أن نجاح الدفعة يعود إلى التكامل بين التكوين النظري والتداريب الميدانية داخل حظائر الشركة، داعيا الخريجين إلى مواصلة التكوين المستمر طيلة مسارهم المهني.\nللتواصل مع الأكاديمية: training@ama-aero.alm"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-07",
+   "ms": 45.0,
+   "hits": [
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > تقرير تفتيش السلامة من الحرائق\nرقم التقرير: INS-TZ-2026-05\nالجهة المفتشة: مصلحة الوقاية المدنية لولاية تازريت\nالمؤسسة المعنية: شركة ألمارا للصيانة الجوية – المستودع المتقدم بتازريت\nتاريخ الزيارة: 2026-04-21"
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > ثانيا: الملاحظات المسجلة\nالبند | الملاحظة | العدد أو التفاصيل | الإجراء المطلوب\nطفايات الحريق | طفايات منتهية الصلاحية | 7 طفايات | استبدال أو إعادة تعبئة فورية\nمخارج الطوارئ | مخارج مسدودة بصناديق قطع الغيار | مخرجان | إخلاء المخارج وتعليم الممرات\nكواشف الدخان | كواشف معطلة في منطقة التخزين | 4 كواشف | إصلاح الكواشف واختبارها\nالمواد القابلة للاشتعال | تخزين الزيوت قرب لوحة كهربائية | رف واحد | نقل المواد إلى الخزانة المقاومة للنار\nالتكوين | غياب تمرين الإخلاء السنوي | آخر تمرين سنة 2024 | تنظيم تمرين إخلاء موثق"
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > أولا: سياق الزيارة\nتمت هذه الزيارة في إطار المراقبة الدورية للمؤسسات المصنفة التي تخزن مواد قابلة للاشتعال، بحضور مسؤول المستودع وممثل عن مصلحة السلامة بالشركة."
+    },
+    {
+     "doc_key": "en02",
+     "text": "en02_parts_price_list_2025 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2025 (valid 01/01/2025 - 31/12/2025)\nHX-5299-21 | Hydraulic filter element | 29 | Hydraulix SARL | SUP-104 | EA | 500 | 14 | BKM-R13-A4\nSF-6185-44 | Sealant cartridge | 20 | Sealtek Fluids | SUP-152 | TUBE | 750 | 45 | PZR-R07-D1\nSF-9238-08 | Cleaning solvent | 20 | Sealtek Fluids | SUP-152 | TUBE | 37330 | 3 | PZR-R18-B2\nHX-9889-57 | Check valve | 29 | Hydraulix SARL | SUP-104 | EA | 170 | 5 | PZR-R04-D2\nHB-4234-13 | Rod end bearing | 27 | Helix Bearings | SUP-181 | EA | 270 | 60 | TZR-R18-B3\nSF-2664-38 | Sealant cartridge | 20 | Sealtek Fluids | SUP-152 | TUBE | 340 | 5 | PZR-R13-D6\nSF-6718-43 | Corrosion inhibitor | 20 | Sealtek Fluids | SUP-152 | L | 200 | 60 | PZR-R13-D4\nHB-7236-19 | Spherical bearing | 27 | Helix Bearings | SUP-181 | EA | 810 | 30 | BKM-R13-D4\nHB-3631-07 | Spherical bearing | 27 | Helix Bearings | SUP-181 | SET | 2050 | 5 | TZR-R12-A2\nZH-4882-33 | Union fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 660 | 10 | TZR-R16-C5"
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 7: معدات الوقاية\nارتداء أحذية السلامة وسترة الرؤية العالية إلزامي داخل الحظائر وعلى المدرج، وكذلك واقيات السمع بالقرب من المحركات قيد التشغيل."
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-08",
+   "ms": 33.7,
+   "hits": [
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 3: أوقات العمل\nتحدد أوقات العمل بقرار من الإدارة العامة وتعلق بلوحات الإعلانات، ويلتزم المستخدم بالحضور في الوقت المحدد لبداية فرقته."
+    },
+    {
+     "doc_key": "ar01",
+     "text": "ar01_taamim_ramadan > رابعا: مواقف السيارات\nبسبب أشغال توسعة الموقف P1، يتعين على جميع المستخدمين ركن سياراتهم في الموقف P2\nطيلة مدة الأشغال، ويبقى الموقف P3 مخصصا للزوار والموردين."
+    },
+    {
+     "doc_key": "en09",
+     "text": "en09_tooling_calibration_policy > 3. Tool crib\nThe Port-Azur tool crib is open 24 hours a day. The Belkassem and Tazrit cribs are open from 06:00 to 22:00; outside these hours, tools are issued by the shift supervisor.\nEvery tool issue is recorded against the task card number. Tools are returned at the end of the task and in any case before the end of the shift."
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nNV-4773-12 | Brake housing | 32 | Nordavia Components | SUP-087 | SET | 3560 | 14 | PZR-R19-C1\nHX-4002-16 | Accumulator | 29 | Hydraulix SARL | SUP-104 | EA | 15660 | 3 | BKM-R09-C4"
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Q4 2026 priorities\nRecover on-time redelivery above 92%\nPrepare Corniche Airways station start-up at Belkassem\nComplete Hangar 3 handover\nLaunch 2027 budget"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-09",
+   "ms": 53.0,
+   "hits": [
+    {
+     "doc_key": "mx02",
+     "text": "mx02_note_service_piste2\nLe planning est prié d'anticiper les essais moteurs prévus dans le cadre des visites C de novembre.\n[AR]\nالموضوع: إغلاق المدرج 2 بمطار بور أزور\nأخبرتنا السلطة المطارية بأن المدرج 2 سيغلق لأشغال إصلاح التبليط من 2 إلى 20 نوفمبر 2026.\nطيلة مدة الأشغال:\n- لا يمكن إجراء تجارب المحركات على الأرض في المكان المعتاد عند نهاية المدرج 2، وستجرى حصريا على منصة التجارب P4 الواقعة شمال الحظيرة 1؛\n- تقتصر تجارب المحركات على الفترة ما بين 07:00 و21:00؛\n- تخضع كل تجربة محرك لترخيص مسبق يسلمه السيد يوسف الطاهري، رئيس ورشة المحركات، في أجل أقصاه الساعة 16:00 من اليوم السابق؛\n- تمر عمليات القطر نحو الحظيرة 2 عبر الممر تشارلي.\nLa Direction des opérations techniques / مديرية العمليات التقنية"
+    },
+    {
+     "doc_key": "mx02",
+     "text": "mx02_note_service_piste2\nNOTE DE SERVICE N° NS-2026-088\nمذكرة مصلحة رقم NS-2026-088\nPort-Azur, le 15 octobre 2026 / بور أزور في 2026-10-15\nDestinataires : Production, Atelier moteurs, Planning, Clients résidents / المرسل إليهم: الإنتاج، ورشة المحركات، التخطيط، الزبناء المقيمون\n[FR]\nObjet : Fermeture de la piste 2 de l'aéroport de Port-Azur\nL'autorité aéroportuaire nous informe que la piste 2 sera fermée pour travaux de réfection du revêtement du 2 au 20 novembre 2026 inclus.\nPendant toute la durée des travaux :\n- les essais moteurs au sol ne pourront plus être réalisés sur l'aire habituelle en bout de piste 2 ; ils seront effectués exclusivement sur l'aire de point fixe P4, située au nord du Hangar 1 ;\n- les essais moteurs sont limités à la plage 07:00-21:00 ;\n- chaque essai moteur doit faire l'objet d'une autorisation préalable délivrée par M. Youssef Tahiri, Responsable de l'atelier moteurs, au plus tard la veille à 16:00 ;\n- les remorquages vers le Hangar 2 emprunteront le taxiway Charlie.\nLe planning est prié d'anticiper les essais moteurs prévus dans le cadre des visites C de novembre."
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 9: الهاتف المحمول\nيمنع استعمال الهاتف المحمول أثناء تزويد الطائرات بالوقود وداخل خزانات الوقود وأثناء عمليات القطر."
+    },
+    {
+     "doc_key": "en05",
+     "text": "en05_approved_supplier_list\nsupplier_code | supplier_name | country | city | category | contact_name | contact_email | phone | approved_since | status | rating\nSUP-229 | Falcon Lubricants | Belgium | Antwerp | Oils & lubricants | Nabil Brahimi | n.brahimi@falcon.example.com | +39 855 605 887 | 2018-03-10 | Approved | 90\nSUP-237 | Kestrel Calibration Lab | Almara | Belkassem | Calibration services | Eva Moreau | e.moreau@kestrel.example.com | +999 25 16 58 48 | 2017-05-08 | Approved | 87\nSUP-239 | Pelican Packaging | Almara | Tazrit | Packaging | Sami Rossi | s.rossi@pelican.example.com | +999 25 77 58 10 | 2013-06-09 | Under review | 65\nSUP-257 | Ibis Training Media | Almara | Port-Azur | Training material | Nabil Dubois | n.dubois@ibis.example.com | +999 25 42 84 86 | 2010-02-28 | Approved | 64\nSUP-259 | Cobalt Fasteners Inc | United States | Wichita | Fasteners | Mona Moreau | m.moreau@cobalt.example.com | +32 656 235 183 | 2022-01-16 | Approved | 96\nSUP-260 | Quantum Test Systems | Canada | Montreal | Test equipment | Clara Larsen | c.larsen@quantum.example.com | +31 390 465 513 | 2010-12-04 | Approved | 74"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1250 | Anas Saidi | أنس السعيدي | Base Maintenance | B1 Technician | Tazrit | a.saidi@ama-aero.alm | 3495 | +999 666 97 85 69\nE1292 | Camille Saidi | كاميل السعيدي | Quality | Quality Auditor | Port-Azur | c.saidi@ama-aero.alm | 3549 | +999 663 13 17 72\nE1341 | Hamza Saidi | حمزة السعيدي | Base Maintenance | Shift Supervisor | Belkassem | h.saidi@ama-aero.alm | 3999 | +999 664 93 88 12\nE1205 | Marc Saidi | مارك السعيدي | Base Maintenance | B2 Technician | Port-Azur | m.saidi@ama-aero.alm | 2732 | +999 662 68 50 77\nE1274 | Nour Saidi | نور السعيدي | Procurement | Buyer | Belkassem | n.saidi@ama-aero.alm | 3030 | +999 665 58 39 93\nE1301 | Salma Saidi | سلمى السعيدي | Training Academy | Instructor | Port-Azur | s.saidi@ama-aero.alm | 2912 | +999 665 50 83 64\nE1050 | Youssef Tahiri | يوسف الطاهري | Engine Shop | Head of Engine Shop | Port-Azur | y.tahiri@ama-aero.alm | 2610 | +999 661 73 58 24"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-10",
+   "ms": 52.0,
+   "hits": [
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nHB-9113-11 | Spherical bearing | 27 | Helix Bearings | SUP-181 | EA | 3710 | 10 | BKM-R08-B4\nHB-7946-23 | Roller bearing | 27 | Helix Bearings | SUP-181 | EA | 420 | 60 | PZR-R12-D5\nZH-4660-32 | Union fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 740 | 5 | TZR-R18-B4\nNV-2264-27 | Wheel half | 32 | Nordavia Components | SUP-087 | EA | 190 | 14 | TZR-R16-D4\nSF-5751-18 | Sealant cartridge | 20 | Sealtek Fluids | SUP-152 | TUBE | 2390 | 10 | PZR-R16-C6\nRIM-4157-02 | Audio control panel | 34 | Al-Rimal Avionics | SUP-131 | EA | 650 | 10 | PZR-R15-D4\nHX-8266-22 | Accumulator | 29 | Hydraulix SARL | SUP-104 | EA | 4650 | 7 | TZR-R03-B4\nHX-8353-53 | Hydraulic pump | 29 | Hydraulix SARL | SUP-104 | EA | 2320 | 30 | TZR-R04-C5\nCF-7702-43 | Hi-lok fastener pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 480 | 30 | TZR-R09-B5\nTPL-6044-25 | Shock strut seal | 32 | Turbofan Parts Ltd | SUP-118 | EA | 210 | 10 | PZR-R16-B3"
+    },
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE > N° BC-2026-0412 — Date : 7 avril 2026\nAcheteur | Fournisseur\nAéroMaintenance Almara S.A. — Service Achats Zone aéroportuaire Sud, Aéroport international de Port- Azur | Hydraulix S.A.R.L. (code fournisseur SUP-104) Rue des Ateliers, ZI Port-Azur Est"
+    },
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE > Visas\nÉtabli par : Amina Zerrouki, Responsable achats. Visa financier : Hind El Fassi, Directrice\nadministrative et financière.\nAMA - BC-2026-0412 - page 1/1"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nCW-7039-18 | Nose wheel assembly | 32 | Corvel Wheels GmbH | SUP-140 | EA | 170 | 21 | BKM-R13-C1\nHX-4599-43 | Actuator seal kit | 29 | Hydraulix SARL | SUP-104 | KIT | 19610 | 45 | PZR-R19-B4\nNE-2358-56 | Circuit breaker 10A | 24 | Nimbus Electrical | SUP-190 | EA | 5800 | 60 | BKM-R04-A4\nNE-6288-09 | Relay | 24 | Nimbus Electrical | SUP-190 | EA | 23900 | 7 | PZR-R19-B5\nSF-7305-20 | Adhesive kit | 20 | Sealtek Fluids | SUP-152 | KIT | 360 | 14 | BKM-R09-C2\nHB-4253-45 | Spherical bearing | 27 | Helix Bearings | SUP-181 | EA | 170 | 7 | PZR-R03-C4\nCF-2243-57 | Rivet pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 160 | 21 | PZR-R13-B6\nSF-5707-02 | Adhesive kit | 20 | Sealtek Fluids | SUP-152 | KIT | 40 | 7 | TZR-R02-A5\nHB-8294-01 | Rod end bearing | 27 | Helix Bearings | SUP-181 | EA | 37880 | 21 | TZR-R17-C2\nNE-9523-18 | Relay | 24 | Nimbus Electrical | SUP-190 | SET | 450 | 5 | PZR-R16-C4\nSF-6538-50 | Adhesive kit | 20 | Sealtek Fluids | SUP-152 | KIT | 20710 | 5 | TZR-R15-C6"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nCF-2500-30 | Bolt set | 51 | Cobalt Fasteners Inc | SUP-173 | EA | 140 | 14 | BKM-R13-C6\nNV-1160-33 | Tyre valve | 32 | Nordavia Components | SUP-087 | SET | 700 | 45 | PZR-R19-D6\nNE-1341-57 | Circuit breaker 5A | 24 | Nimbus Electrical | SUP-190 | EA | 940 | 30 | PZR-R19-D6\nHB-9104-52 | Roller bearing | 27 | Helix Bearings | SUP-181 | EA | 470 | 10 | BKM-R09-B1\nRIM-7324-55 | Audio control panel | 34 | Al-Rimal Avionics | SUP-131 | SET | 420 | 5 | PZR-R07-C2\nSF-8277-43 | Cleaning solvent | 20 | Sealtek Fluids | SUP-152 | L | 29590 | 10 | PZR-R08-D3\nTPL-2572-55 | Steering actuator seal | 32 | Turbofan Parts Ltd | SUP-118 | EA | 4280 | 45 | TZR-R02-C6\nRIM-6193-56 | Transponder mount | 34 | Al-Rimal Avionics | SUP-131 | SET | 4610 | 30 | PZR-R03-B1\nNE-2339-47 | Wire bundle clamp | 24 | Nimbus Electrical | SUP-190 | EA | 26900 | 30 | BKM-R06-C3\nCF-2224-15 | Hi-lok fastener pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 5720 | 14 | BKM-R05-A3"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-11",
+   "ms": 45.0,
+   "hits": [
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > CDCCL-01 — Critical Design Configuration Control Limitations - Awareness\nDuration: 10 days. Fee: DAL 9,700 per participant (excl. VAT). Max participants: 16.\nPrerequisites: Valid medical fitness certificate\nObjectives: on completion, participants will be able to apply typical defects and their causes;\ndescribe the inspection criteria; perform the applicable maintenance data.\n• Module 1: Troubleshooting exercises\n• Module 2: Final assessment and debrief\n• Module 3: Final assessment and debrief\n• Module 4: Documentation and record keeping\nAssessment: multiple-choice examination, pass mark 75%. 2026 sessions: February and March,\nPort-Azur campus."
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > WB-01 — Weight & Balance - Fundamentals\nDuration: 10 days. Fee: DAL 16,000 per participant (excl. VAT). Max participants: 16.\nPrerequisites: At least 1 year of hangar experience\nObjectives: on completion, participants will be able to describe the certification responsibilities;\nunderstand the system architecture; document the certification responsibilities.\nAMA Training Academy - Catalogue 2026 - page 8/13\n• Module 1: Maintenance practices\n• Module 2: Final assessment and debrief\n• Module 3: Final assessment and debrief\n• Module 4: Troubleshooting exercises\nAssessment: written examination and practical task assessment. 2026 sessions: May and\nFebruary, Port-Azur campus, Building C."
+    },
+    {
+     "doc_key": "mx01",
+     "text": "mx01_onboarding_bilingue > Formations obligatoires - semaine 1 / Mandatory training - week 1\nHF-INI-01 Facteurs humains - initial / Human Factors - Initial (catalogue de l'Académie / Academy catalogue)\nInduction sécurité (4 h) / Safety induction (4 h)\nBriefing FOD et contrôle des outils / FOD and tool control briefing\nSensibilisation sûreté aéroportuaire / Airport security awareness"
+    },
+    {
+     "doc_key": "en01",
+     "text": "en01_training_catalogue_2026 > AMA Training Academy — Course Catalogue 2026 > Course index and detailed descriptions > HF-REC-02 — Human Factors - Recurrent\nDuration: 1 days. Fee: DAL 780 per participant (excl. VAT). Max participants: 10.\nPrerequisites: Human Factors initial training completed\nObjectives: on completion, participants will be able to perform the inspection criteria; describe the\nsystem architecture; perform typical defects and their causes.\n• Module 1: Inspection techniques\n• Module 2: Case studies from AMA operations\n• Module 3: Inspection techniques\nAssessment: multiple-choice examination, pass mark 75%. 2026 sessions: November and\nFebruary, Port-Azur campus."
+    },
+    {
+     "doc_key": "ar01",
+     "text": "ar01_taamim_ramadan > تعميم إداري رقم 14/2026\nشركة ألمارا للصيانة الجوية – مديرية الموارد البشرية\nبور أزور في 2026-02-10\nإلى جميع المستخدمين بمواقع بور أزور وبلقاسم وتازريت\nالموضوع: تنظيم أوقات العمل والنقل خلال شهر رمضان\nفي إطار تنظيم العمل خلال شهر رمضان المبارك، تعلم مديرية الموارد البشرية كافة المستخدمين بالترتيبات التالية التي تسري طيلة\nالشهر الفضيل."
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-12",
+   "ms": 33.6,
+   "hits": [
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > Annexe A — Documents consultés\nCertiAero Almara - Rapport AQ-2026-03 - page 11/12\nD-059\nProcédure QP-2.6\nRév. 7\nQualité"
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-44 — Système qualité\nSite : Port-Azur, direction qualité. Exigence : 145.A.65. Classement : Observation.\nDescription : Le programme d'audits internes 2025 a été réalisé à 83 % ; les audits non réalisés\nn'ont pas été reprogrammés.\nDélai de correction : à l'appréciation de l'organisme. Responsable désigné : Directeur qualité.\nCertiAero Almara - Rapport AQ-2026-03 - page 9/12"
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-32 — Documentation technique\nSite : Port-Azur, bureau technique. Exigence : 145.A.45. Classement : Niveau 2.\nDescription : 4 cartes de travail examinées ne comportent pas la référence de révision des\ndonnées d'entretien utilisées.\nCertiAero Almara - Rapport AQ-2026-03 - page 7/12\nDélai de correction : 90 jours. Responsable désigné : Responsable documentation."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Safety & quality\n1 ground damage event during towing (May) - corrective actions closed\n0 lost-time injuries in Q3\nPart-145 audit AQ-2026-03: all level 1 findings closed within deadline"
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > ثانيا: الملاحظات المسجلة\nالبند | الملاحظة | العدد أو التفاصيل | الإجراء المطلوب\nطفايات الحريق | طفايات منتهية الصلاحية | 7 طفايات | استبدال أو إعادة تعبئة فورية\nمخارج الطوارئ | مخارج مسدودة بصناديق قطع الغيار | مخرجان | إخلاء المخارج وتعليم الممرات\nكواشف الدخان | كواشف معطلة في منطقة التخزين | 4 كواشف | إصلاح الكواشف واختبارها\nالمواد القابلة للاشتعال | تخزين الزيوت قرب لوحة كهربائية | رف واحد | نقل المواد إلى الخزانة المقاومة للنار\nالتكوين | غياب تمرين الإخلاء السنوي | آخر تمرين سنة 2024 | تنظيم تمرين إخلاء موثق"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-13",
+   "ms": 38.1,
+   "hits": [
+    {
+     "doc_key": "en08",
+     "text": "en08_safety_bulletin_fod > Safety Bulletin SB-2026-07 — Foreign Object Debris (FOD) and Tool Control > 5. Reporting\nItem | Owner | Frequency\nFOD walk | Shift supervisor | Every shift\nShadow board audit | Quality auditor | Monthly\nBattery cabinet check | Stores | Weekly"
+    },
+    {
+     "doc_key": "en08",
+     "text": "en08_safety_bulletin_fod > Safety Bulletin SB-2026-07 — Foreign Object Debris (FOD) and Tool Control\n**Issued by:** Safety Department, Almara Aero Maintenance\n**Date:** 8 April 2026\n**Applies to:** all hangars, workshops and line stations (Port-Azur, Belkassem, Tazrit)"
+    },
+    {
+     "doc_key": "en08",
+     "text": "en08_safety_bulletin_fod > Safety Bulletin SB-2026-07 — Foreign Object Debris (FOD) and Tool Control > 5. Reporting\nReport any FOD, lost tool or unsafe condition through the safety reporting form or by calling the safety hotline (24/7): ext. 4444. Reports may be anonymous."
+    },
+    {
+     "doc_key": "ar06",
+     "text": "ar06_mahdar_lajnat_salama > محضر اجتماع لجنة الصحة والسلامة > النقطة الثانية: الأجسام الغريبة (FOD)\nتمت مراجعة نتائج الجولات اليومية بعد صدور النشرة SB-2026-07، وسجلت اللجنة انخفاضا في عدد الأجسام الغريبة التي يتم العثور عليها في المدرج."
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > تقرير تفتيش السلامة من الحرائق\nرقم التقرير: INS-TZ-2026-05\nالجهة المفتشة: مصلحة الوقاية المدنية لولاية تازريت\nالمؤسسة المعنية: شركة ألمارا للصيانة الجوية – المستودع المتقدم بتازريت\nتاريخ الزيارة: 2026-04-21"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-14",
+   "ms": 24.0,
+   "hits": [
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 5: التأخر\nكل تأخر يجب تبريره لدى الرئيس المباشر. والتأخر ثلاث مرات في الشهر الواحد يعرض صاحبه لإنذار كتابي، وفي حالة التكرار لتوبيخ يسجل في الملف الإداري."
+    },
+    {
+     "doc_key": "fr04",
+     "text": "fr04_politique_rh > 2. Congés\nChaque salarié bénéficie de 26 jours ouvrables de congés payés par année complète de travail.\nLes congés sont posés via le portail RH au moins quinze jours à l'avance. Pendant les périodes de forte activité (pointes de visites C de janvier à mars), la direction de la production peut limiter le nombre d'absences simultanées par équipe.\nCongés pour événements familiaux : mariage du salarié, 4 jours ; naissance ou adoption, 3 jours ; décès d'un proche parent, 3 jours ; mariage d'un enfant, 2 jours."
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-05 — Facteurs humains\nSite : Port-Azur, atelier avionique. Exigence : 145.A.30. Classement : Niveau 2.\nDescription : Le planning de l'équipe A montre 3 cas de dépassement de 12 heures de travail\nconsécutives en février 2026.\nDélai de correction : 90 jours. Responsable désigné : Chef de hangar."
+    },
+    {
+     "doc_key": "en08",
+     "text": "en08_safety_bulletin_fod > Safety Bulletin SB-2026-07 — Foreign Object Debris (FOD) and Tool Control > 5. Reporting\nItem | Owner | Frequency\nFOD walk | Shift supervisor | Every shift\nShadow board audit | Quality auditor | Monthly\nBattery cabinet check | Stores | Weekly"
+    },
+    {
+     "doc_key": "ar04",
+     "text": "ar04_nizam_dakhili > النظام الداخلي لشركة ألمارا للصيانة الجوية > المادة 15: العقوبات\nتتدرج العقوبات التأديبية من الإنذار الكتابي إلى التوبيخ ثم التوقيف المؤقت عن العمل لمدة لا تتجاوز ثمانية أيام، وأخيرا الفصل في حالة الخطأ الجسيم.\nالمديرة العامة: نادية حداد"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-15",
+   "ms": 29.0,
+   "hits": [
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1191 | Camille Idrissi | كاميل الإدريسي | Component Shop | Component Technician | Tazrit | c.idrissi@ama-aero.alm | 3403 | +999 663 84 73 13\nE1312 | Hajar Idrissi | هاجر الإدريسي | Logistics & Stores | Storekeeper | Belkassem | h.idrissi@ama-aero.alm | 3645 | +999 663 23 54 52\nE1225 | Salma Idrissi | سلمى الإدريسي | Component Shop | Wheel & Brake Technician | Belkassem | s.idrissi@ama-aero.alm | 3558 | +999 661 91 78 52\nE1160 | Lina Jabri | لينا الجابري | Planning | Maintenance Planner | Tazrit | l.jabri@ama-aero.alm | 3618 | +999 662 62 77 63\nE1319 | Thomas Jabri | توماس الجابري | Quality | Quality Auditor | Port-Azur | t.jabri@ama-aero.alm | 3208 | +999 662 66 80 87\nE1070 | Rania Khoury | رانيا خوري | Human Resources | HR Director | Port-Azur | r.khoury@ama-aero.alm | 2101 | +999 661 21 01 66\nE1081 | Mehdi Lahlali | مهدي لحلالي | Avionics Shop | B2 Technician | Port-Azur | m.lahlali@ama-aero.alm | 2561 | +999 665 10 44 92"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1209 | Hajar Wahbi | هاجر الوهبي | Engine Shop | NDT Inspector | Port-Azur | h.wahbi@ama-aero.alm | 3007 | +999 661 86 73 84\nE1260 | Marc Wahbi | مارك الوهبي | Base Maintenance | B2 Technician | Port-Azur | m.wahbi@ama-aero.alm | 2681 | +999 665 99 73 46\nE1224 | Rachid Wahbi | رشيد الوهبي | Training Academy | Practical Instructor | Belkassem | r.wahbi@ama-aero.alm | 3443 | +999 665 99 73 68\nE1060 | Amina Zerrouki | أمينة الزروقي | Procurement | Procurement Manager | Port-Azur | a.zerrouki@ama-aero.alm | 2205 | +999 661 22 05 73\nE1117 | Adil Ziani | عادل الزياني | Line Maintenance | Shift Supervisor | Port-Azur | a.ziani@ama-aero.alm | 3634 | +999 661 81 37 28\nE1372 | Hamza Ziani | حمزة الزياني | Training Academy | Instructor | Belkassem | h.ziani@ama-aero.alm | 3024 | +999 663 65 81 90\nE1351 | Imane Ziani | إيمان الزياني | Avionics Shop | B2 Technician | Tazrit | i.ziani@ama-aero.alm | 3770 | +999 665 80 32 51"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1289 | Walid Amrani | وليد العمراني | Human Resources | Payroll Officer | Port-Azur | w.amrani@ama-aero.alm | 3122 | +999 666 55 44 64\nE1090 | Tarek Aoun | طارق عون | Avionics Shop | Avionics Shop Lead | Port-Azur | t.aoun@ama-aero.alm | 2550 | +999 661 55 50 03\nE1030 | Karim Benali | كريم بنعلي | Quality | Quality Director | Port-Azur | k.benali@ama-aero.alm | 2140 | +999 661 40 21 40\nE1031 | Karima Benali | كريمة بن علي | Training Academy | Training Manager | Port-Azur | ka.benali@ama-aero.alm | 2315 | +999 662 23 15 09\nE1108 | Farid Bennani | فريد بناني | Quality | Compliance Engineer | Belkassem | f.bennani@ama-aero.alm | 3675 | +999 663 27 68 70\nE1268 | Rachid Bennani | رشيد بناني | Quality | Quality Auditor | Port-Azur | r.bennani@ama-aero.alm | 2722 | +999 664 75 52 89\nE1247 | Imane Cherkaoui | إيمان الشرقاوي | Avionics Shop | B2 Technician | Belkassem | i.cherkaoui@ama-aero.alm | 3474 | +999 663 97 67 18"
+    },
+    {
+     "doc_key": "mx01",
+     "text": "mx01_onboarding_bilingue > Contacts utiles / Useful contacts\nService / Department | Contact\nSupport informatique / IT helpdesk | poste / ext. 5000\nRessources humaines / Human Resources | rh@ama-aero.alm\nLigne sécurité 24/7 / Safety hotline 24/7 | poste / ext. 4444\nBureau AOG / AOG desk | aog@ama-aero.alm"
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > تقرير تفتيش السلامة من الحرائق\nرقم التقرير: INS-TZ-2026-05\nالجهة المفتشة: مصلحة الوقاية المدنية لولاية تازريت\nالمؤسسة المعنية: شركة ألمارا للصيانة الجوية – المستودع المتقدم بتازريت\nتاريخ الزيارة: 2026-04-21"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-16",
+   "ms": 32.0,
+   "hits": [
+    {
+     "doc_key": "fr04",
+     "text": "fr04_politique_rh > 3. Déplacements et missions\nType de mission | Indemnité journalière | Plafond d'hébergement par nuit\nMission sur le territoire national | 85 DAL | 320 DAL\nMission à l'étranger | 210 DAL | selon barème pays (annexe 2)\nDépannage AOG de nuit (national) | 85 DAL + prime AOG de 150 DAL | 320 DAL"
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Q3 2026 Business Review\nAlmara Aero Maintenance - Executive Committee - 14 October 2026 - presented by Nadia Haddad"
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > 4. Constats détaillés > Constat NC-2026-33 — Outillage\nSite : Port-Azur, magasin outillage. Exigence : 145.A.40. Classement : Observation.\nDescription : Le tableau d'ombres du poste 1 ne comporte pas d'emplacement identifié pour le\nmiroir d’inspection.\nDélai de correction : à l'appréciation de l'organisme. Responsable désigné : Responsable\noutillage."
+    },
+    {
+     "doc_key": "fr05",
+     "text": "fr05_pv_conseil_administration > 3. Projet de hangar 3 à Belkassem\nLa Directrice générale présente l'étude de faisabilité du hangar 3 sur la plateforme de Belkassem, d'une surface de 6 800 m², permettant d'accueillir simultanément deux turbopropulseurs en visite C ou un biréacteur moyen-courrier.\nAprès délibération, le Conseil approuve un budget d'investissement de 42,5 millions DAL pour la construction du hangar 3, financé à hauteur de 60 % par emprunt bancaire. La mise en service est prévue au quatrième trimestre 2026."
+    },
+    {
+     "doc_key": "fr03",
+     "text": "fr03_rapport_audit_qualite_2026 > RAPPORT D'AUDIT QUALITÉ PART-145 > Annexe A — Documents consultés\nRéf. | Document | Révision | Service\nD-001 | Instruction de travail WI-5.12 | Rév. 8 | Magasin\nD-002 | Instruction de travail WI-6.13 | Rév. 10 | Outillage\nD-003 | Procédure WI-5.20 | Rév. 9 | Formation\nD-004 | Instruction de travail FRM-1.16 | Rév. 3 | Production\nD-005 | Instruction de travail MOE-6.16 | Rév. 2 | Planification\nD-006 | Registre QP-5.3 | Rév. 12 | Qualité\nD-007 | Instruction de travail MOE-4.12 | Rév. 4 | Outillage\nD-008 | Registre MOE-3.20 | Rév. 8 | Production\nD-009 | Manuel MOE-5.6 | Rév. 10 | Formation\nD-010 | Formulaire QP-1.11 | Rév. 7 | Qualité\nD-011 | Registre WI-5.5 | Rév. 5 | Magasin\nD-012 | Procédure MOE-9.14 | Rév. 11 | Qualité\nD-013 | Formulaire FRM-8.1 | Rév. 1 | Production\nD-014 | Procédure MOE-1.16 | Rév. 5 | Outillage\nD-015 | Procédure MOE-1.7 | Rév. 7 | Production\nD-016 | Registre QP-7.17 | Rév. 9 | Production\nD-017 | Manuel QP-5.8 | Rév. 6 | Magasin\nD-018 | Formulaire FRM-9.20 | Rév. 4 | Planification"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-17",
+   "ms": 30.0,
+   "hits": [
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nEmployee ID | Full Name | Name (Arabic) | Department | Position | Site | E-mail | Extension | Mobile\nE1032 | Karim Ben Ali | كريم بن علي | Logistics & Stores | Stores Supervisor | Belkassem | kbenali.stores@ama-aero.alm | 3302 | +999 663 30 02 61\nE1186 | Adil Amrani | عادل العمراني | Line Maintenance | Shift Supervisor | Port-Azur | a.amrani@ama-aero.alm | 3189 | +999 665 90 50 78\nE1142 | Hajar Amrani | هاجر العمراني | Base Maintenance | B1 Technician | Port-Azur | h.amrani@ama-aero.alm | 3532 | +999 662 10 86 17\nE1254 | Imane Amrani | إيمان العمراني | Component Shop | Shop Supervisor | Belkassem | i.amrani@ama-aero.alm | 3214 | +999 661 94 49 31\nE1170 | Marc Amrani | مارك العمراني | Base Maintenance | B1 Technician | Port-Azur | m.amrani@ama-aero.alm | 2657 | +999 665 85 89 18\nE1276 | Rachid Amrani | رشيد العمراني | Base Maintenance | Shift Supervisor | Tazrit | r.amrani@ama-aero.alm | 3881 | +999 663 89 92 15"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1289 | Walid Amrani | وليد العمراني | Human Resources | Payroll Officer | Port-Azur | w.amrani@ama-aero.alm | 3122 | +999 666 55 44 64\nE1090 | Tarek Aoun | طارق عون | Avionics Shop | Avionics Shop Lead | Port-Azur | t.aoun@ama-aero.alm | 2550 | +999 661 55 50 03\nE1030 | Karim Benali | كريم بنعلي | Quality | Quality Director | Port-Azur | k.benali@ama-aero.alm | 2140 | +999 661 40 21 40\nE1031 | Karima Benali | كريمة بن علي | Training Academy | Training Manager | Port-Azur | ka.benali@ama-aero.alm | 2315 | +999 662 23 15 09\nE1108 | Farid Bennani | فريد بناني | Quality | Compliance Engineer | Belkassem | f.bennani@ama-aero.alm | 3675 | +999 663 27 68 70\nE1268 | Rachid Bennani | رشيد بناني | Quality | Quality Auditor | Port-Azur | r.bennani@ama-aero.alm | 2722 | +999 664 75 52 89\nE1247 | Imane Cherkaoui | إيمان الشرقاوي | Avionics Shop | B2 Technician | Belkassem | i.cherkaoui@ama-aero.alm | 3474 | +999 663 97 67 18"
+    },
+    {
+     "doc_key": "en06",
+     "text": "en06_staff_directory > Feuille : Directory\nAMA Staff Directory - internal use only - updated 1 September 2026\nE1209 | Hajar Wahbi | هاجر الوهبي | Engine Shop | NDT Inspector | Port-Azur | h.wahbi@ama-aero.alm | 3007 | +999 661 86 73 84\nE1260 | Marc Wahbi | مارك الوهبي | Base Maintenance | B2 Technician | Port-Azur | m.wahbi@ama-aero.alm | 2681 | +999 665 99 73 46\nE1224 | Rachid Wahbi | رشيد الوهبي | Training Academy | Practical Instructor | Belkassem | r.wahbi@ama-aero.alm | 3443 | +999 665 99 73 68\nE1060 | Amina Zerrouki | أمينة الزروقي | Procurement | Procurement Manager | Port-Azur | a.zerrouki@ama-aero.alm | 2205 | +999 661 22 05 73\nE1117 | Adil Ziani | عادل الزياني | Line Maintenance | Shift Supervisor | Port-Azur | a.ziani@ama-aero.alm | 3634 | +999 661 81 37 28\nE1372 | Hamza Ziani | حمزة الزياني | Training Academy | Instructor | Belkassem | h.ziani@ama-aero.alm | 3024 | +999 663 65 81 90\nE1351 | Imane Ziani | إيمان الزياني | Avionics Shop | B2 Technician | Tazrit | i.ziani@ama-aero.alm | 3770 | +999 665 80 32 51"
+    },
+    {
+     "doc_key": "ar06",
+     "text": "ar06_mahdar_lajnat_salama > محضر اجتماع لجنة الصحة والسلامة > الحاضرون\n- عمر الرشيدي، مسؤول السلامة (رئيس اللجنة)\n- كريم بنعلي، مدير الجودة\n- رانيا خوري، مديرة الموارد البشرية\n- ممثلو المستخدمين: خالد الجابري، زينب التازي\n- طبيب الشغل: الدكتورة ليلى بنسودة"
+    },
+    {
+     "doc_key": "fr08",
+     "text": "fr08_lettre_interne_juin2026 > AMA Infos > Agenda\nRédaction : service communication — communication@ama-aero.alm"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-18",
+   "ms": 115.5,
+   "hits": [
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nCW-7505-23 | Nose wheel assembly | 32 | Corvel Wheels GmbH | SUP-140 | EA | 280 | 5 | BKM-R13-A3\nCF-1476-43 | Hi-lok fastener pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 490 | 5 | TZR-R13-A4\nNV-8017-02 | Tyre valve | 32 | Nordavia Components | SUP-087 | EA | 350 | 21 | BKM-R04-C2\nHX-7730-12 | Servo valve, elevator/aileron control | 27 | Hydraulix SARL | SUP-104 | EA | 20120 | 21 | PZR-R03-C2\nRIM-8430-60 | ELT battery pack | 34 | Al-Rimal Avionics | SUP-131 | KIT | 25230 | 10 | TZR-R12-A1\nHX-4220-34 | Hydraulic filter element | 29 | Hydraulix SARL | SUP-104 | EA | 2100 | 10 | PZR-R18-C2\nCF-8774-20 | Bolt set | 51 | Cobalt Fasteners Inc | SUP-173 | EA | 41770 | 14 | PZR-R06-B3\nCW-6961-28 | Heat shield | 32 | Corvel Wheels GmbH | SUP-140 | EA | 80 | 3 | PZR-R19-B2\nHB-3765-39 | Rod end bearing | 27 | Helix Bearings | SUP-181 | EA | 28610 | 14 | TZR-R18-B6\nZH-3173-17 | Union fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 610 | 60 | PZR-R05-A3"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nHX-9505-55 | Selector valve | 29 | Hydraulix SARL | SUP-104 | EA | 860 | 30 | PZR-R11-C4\nNE-9157-46 | Circuit breaker 5A | 24 | Nimbus Electrical | SUP-190 | EA | 100 | 14 | PZR-R16-D6\nRIM-ADC-3300 | Air data computer | 34 | Al-Rimal Avionics | SUP-131 | EA | 64300 | 30 | BKM-R14-B3 | Exchange unit available\nSF-7780-34 | Cleaning solvent | 20 | Sealtek Fluids | SUP-152 | TUBE | 3310 | 3 | PZR-R03-C5\nNV-8522-30 | Brake wear pin | 32 | Nordavia Components | SUP-087 | EA | 39090 | 3 | TZR-R05-A5\nRIM-1840-57 | ELT battery pack | 34 | Al-Rimal Avionics | SUP-131 | KIT | 31290 | 5 | PZR-R11-B2\nZH-1257-06 | Tee fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 7660 | 5 | PZR-R04-C1\nHB-5589-51 | Rod end bearing | 27 | Helix Bearings | SUP-181 | EA | 460 | 60 | PZR-R20-B6\nSF-8401-49 | Sealant cartridge | 20 | Sealtek Fluids | SUP-152 | L | 590 | 10 | TZR-R19-A5\nNV-7677-20 | Anti-skid transducer | 32 | Nordavia Components | SUP-087 | EA | 4290 | 7 | BKM-R15-B2"
+    },
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE\nLigne | Référence (P/ N) | Désignation | Qté | Prix unitaire HT (DAL) | Montant HT (DAL)\n1 | HX-7730-12 | Servo-valve de commande de gouverne | 2 | 19 800 | 39 600\n2 | HX-2210-04 | Kit de joints d'actionneur de train | 10 | 1 640 | 16 400\n3 | HX-5102-30 | Flexible haute pression 3000 psi | 10 | 2 440 | 24 400"
+    },
+    {
+     "doc_key": "en02",
+     "text": "en02_parts_price_list_2025 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2025 (valid 01/01/2025 - 31/12/2025)\nHX-9505-55 | Selector valve | 29 | Hydraulix SARL | SUP-104 | EA | 840 | 30 | PZR-R11-C4\nNE-9157-46 | Circuit breaker 5A | 24 | Nimbus Electrical | SUP-190 | EA | 100 | 14 | PZR-R16-D6\nRIM-ADC-3300 | Air data computer | 34 | Al-Rimal Avionics | SUP-131 | EA | 61800 | 30 | PZR-R02-A1 | Exchange unit available\nSF-7780-34 | Cleaning solvent | 20 | Sealtek Fluids | SUP-152 | TUBE | 3110 | 3 | PZR-R03-C5\nNV-8522-30 | Brake wear pin | 32 | Nordavia Components | SUP-087 | EA | 36970 | 3 | TZR-R05-A5\nRIM-1840-57 | ELT battery pack | 34 | Al-Rimal Avionics | SUP-131 | KIT | 30140 | 5 | PZR-R11-B2\nZH-1257-06 | Tee fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 7470 | 5 | PZR-R04-C1\nHB-5589-51 | Rod end bearing | 27 | Helix Bearings | SUP-181 | EA | 430 | 60 | PZR-R20-B6\nSF-8401-49 | Sealant cartridge | 20 | Sealtek Fluids | SUP-152 | L | 560 | 21 | TZR-R19-A5\nNV-7677-20 | Anti-skid transducer | 32 | Nordavia Components | SUP-087 | EA | 4040 | 7 | BKM-R15-B2"
+    },
+    {
+     "doc_key": "en02",
+     "text": "en02_parts_price_list_2025 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2025 (valid 01/01/2025 - 31/12/2025)\nCF-7702-43 | Hi-lok fastener pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 460 | 30 | TZR-R09-B5\nTPL-6044-25 | Shock strut seal | 32 | Turbofan Parts Ltd | SUP-118 | EA | 200 | 10 | PZR-R16-B3\nHX-4465-09 | Selector valve | 29 | Hydraulix SARL | SUP-104 | EA | 4970 | 14 | PZR-R14-C3\nCW-7505-23 | Nose wheel assembly | 32 | Corvel Wheels GmbH | SUP-140 | EA | 270 | 5 | BKM-R13-A3\nCF-1476-43 | Hi-lok fastener pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 460 | 5 | TZR-R13-A4\nNV-8017-02 | Tyre valve | 32 | Nordavia Components | SUP-087 | EA | 340 | 21 | BKM-R04-C2\nHX-7730-12 | Servo valve, elevator/aileron control | 27 | Hydraulix SARL | SUP-104 | EA | 18950 | 21 | PZR-R03-C2\nRIM-8430-60 | ELT battery pack | 34 | Al-Rimal Avionics | SUP-131 | KIT | 24400 | 10 | TZR-R12-A1\nHX-4220-34 | Hydraulic filter element | 29 | Hydraulix SARL | SUP-104 | EA | 2030 | 10 | PZR-R18-C2\nCF-8774-20 | Bolt set | 51 | Cobalt Fasteners Inc | SUP-173 | EA | 39670 | 14 | PZR-R06-B3"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-19",
+   "ms": 43.0,
+   "hits": [
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > ثانيا: الملاحظات المسجلة\nالبند | الملاحظة | العدد أو التفاصيل | الإجراء المطلوب\nطفايات الحريق | طفايات منتهية الصلاحية | 7 طفايات | استبدال أو إعادة تعبئة فورية\nمخارج الطوارئ | مخارج مسدودة بصناديق قطع الغيار | مخرجان | إخلاء المخارج وتعليم الممرات\nكواشف الدخان | كواشف معطلة في منطقة التخزين | 4 كواشف | إصلاح الكواشف واختبارها\nالمواد القابلة للاشتعال | تخزين الزيوت قرب لوحة كهربائية | رف واحد | نقل المواد إلى الخزانة المقاومة للنار\nالتكوين | غياب تمرين الإخلاء السنوي | آخر تمرين سنة 2024 | تنظيم تمرين إخلاء موثق"
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > تقرير تفتيش السلامة من الحرائق\nرقم التقرير: INS-TZ-2026-05\nالجهة المفتشة: مصلحة الوقاية المدنية لولاية تازريت\nالمؤسسة المعنية: شركة ألمارا للصيانة الجوية – المستودع المتقدم بتازريت\nتاريخ الزيارة: 2026-04-21"
+    },
+    {
+     "doc_key": "ar03",
+     "text": "ar03_taqrir_taftish_tazrit > ثالثا: الآجال\nيجب تصحيح المخالفات المذكورة في أجل أقصاه 15 يوما من تاريخ استلام هذا التقرير، وإشعار مصلحة الوقاية المدنية كتابيا بالإجراءات المتخذة.\nفي حالة عدم الامتثال، يمكن للسلطة المختصة اتخاذ قرار بالإغلاق المؤقت للمستودع."
+    },
+    {
+     "doc_key": "en07",
+     "text": "en07_q3_2026_business_review > Safety & quality\n1 ground damage event during towing (May) - corrective actions closed\n0 lost-time injuries in Q3\nPart-145 audit AQ-2026-03: all level 1 findings closed within deadline"
+    },
+    {
+     "doc_key": "fr06",
+     "text": "fr06_bon_commande_hydraulix > BON DE COMMANDE\nTotal HT : 80 400 DAL\nTVA 20 % : 16 080 DAL\nTotal TTC : 96 480 DAL"
+    }
+   ]
+  },
+  {
+   "id": "c6-ar-20",
+   "ms": 147.7,
+   "hits": [
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nHX-9505-55 | Selector valve | 29 | Hydraulix SARL | SUP-104 | EA | 860 | 30 | PZR-R11-C4\nNE-9157-46 | Circuit breaker 5A | 24 | Nimbus Electrical | SUP-190 | EA | 100 | 14 | PZR-R16-D6\nRIM-ADC-3300 | Air data computer | 34 | Al-Rimal Avionics | SUP-131 | EA | 64300 | 30 | BKM-R14-B3 | Exchange unit available\nSF-7780-34 | Cleaning solvent | 20 | Sealtek Fluids | SUP-152 | TUBE | 3310 | 3 | PZR-R03-C5\nNV-8522-30 | Brake wear pin | 32 | Nordavia Components | SUP-087 | EA | 39090 | 3 | TZR-R05-A5\nRIM-1840-57 | ELT battery pack | 34 | Al-Rimal Avionics | SUP-131 | KIT | 31290 | 5 | PZR-R11-B2\nZH-1257-06 | Tee fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 7660 | 5 | PZR-R04-C1\nHB-5589-51 | Rod end bearing | 27 | Helix Bearings | SUP-181 | EA | 460 | 60 | PZR-R20-B6\nSF-8401-49 | Sealant cartridge | 20 | Sealtek Fluids | SUP-152 | L | 590 | 10 | TZR-R19-A5\nNV-7677-20 | Anti-skid transducer | 32 | Nordavia Components | SUP-087 | EA | 4290 | 7 | BKM-R15-B2"
+    },
+    {
+     "doc_key": "en02",
+     "text": "en02_parts_price_list_2025 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2025 (valid 01/01/2025 - 31/12/2025)\nHX-9505-55 | Selector valve | 29 | Hydraulix SARL | SUP-104 | EA | 840 | 30 | PZR-R11-C4\nNE-9157-46 | Circuit breaker 5A | 24 | Nimbus Electrical | SUP-190 | EA | 100 | 14 | PZR-R16-D6\nRIM-ADC-3300 | Air data computer | 34 | Al-Rimal Avionics | SUP-131 | EA | 61800 | 30 | PZR-R02-A1 | Exchange unit available\nSF-7780-34 | Cleaning solvent | 20 | Sealtek Fluids | SUP-152 | TUBE | 3110 | 3 | PZR-R03-C5\nNV-8522-30 | Brake wear pin | 32 | Nordavia Components | SUP-087 | EA | 36970 | 3 | TZR-R05-A5\nRIM-1840-57 | ELT battery pack | 34 | Al-Rimal Avionics | SUP-131 | KIT | 30140 | 5 | PZR-R11-B2\nZH-1257-06 | Tee fitting | 29 | Zenith Hose & Fittings | SUP-167 | EA | 7470 | 5 | PZR-R04-C1\nHB-5589-51 | Rod end bearing | 27 | Helix Bearings | SUP-181 | EA | 430 | 60 | PZR-R20-B6\nSF-8401-49 | Sealant cartridge | 20 | Sealtek Fluids | SUP-152 | L | 560 | 21 | TZR-R19-A5\nNV-7677-20 | Anti-skid transducer | 32 | Nordavia Components | SUP-087 | EA | 4040 | 7 | BKM-R15-B2"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nCW-6916-26 | Nose wheel assembly | 32 | Corvel Wheels GmbH | SUP-140 | EA | 380 | 21 | BKM-R01-D5\nSF-4254-21 | Primer | 20 | Sealtek Fluids | SUP-152 | CAN | 2660 | 3 | BKM-R08-A3\nNV-5327-42 | Anti-skid transducer | 32 | Nordavia Components | SUP-087 | EA | 540 | 60 | TZR-R10-A5\nNE-8823-40 | Circuit breaker 10A | 24 | Nimbus Electrical | SUP-190 | SET | 840 | 45 | BKM-R17-C4\nHB-4805-44 | Rod end bearing | 27 | Helix Bearings | SUP-181 | EA | 1500 | 5 | TZR-R09-A4\nRIM-5579-18 | Display unit bezel | 34 | Al-Rimal Avionics | SUP-131 | EA | 450 | 7 | BKM-R11-D6\nNE-7967-37 | Connector plug | 24 | Nimbus Electrical | SUP-190 | SET | 4230 | 30 | PZR-R20-C5\nNE-2969-45 | Circuit breaker 10A | 24 | Nimbus Electrical | SUP-190 | EA | 3200 | 14 | PZR-R14-D1\nSF-4396-46 | Corrosion inhibitor | 20 | Sealtek Fluids | SUP-152 | CAN | 1080 | 45 | BKM-R03-B3\nNV-4911-34 | Tyre valve | 32 | Nordavia Components | SUP-087 | SET | 720 | 21 | BKM-R18-A4"
+    },
+    {
+     "doc_key": "en03",
+     "text": "en03_parts_price_list_2026 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2026 (valid 01/01/2026 - 31/12/2026) - supersedes 2025 schedule\nHB-2520-14 | Spherical bearing | 27 | Helix Bearings | SUP-181 | EA | 5670 | 45 | TZR-R03-C2\nHB-8851-38 | Spherical bearing | 27 | Helix Bearings | SUP-181 | SET | 3220 | 60 | PZR-R02-D4\nNV-1416-14 | Wheel half | 32 | Nordavia Components | SUP-087 | EA | 420 | 3 | PZR-R10-B3\nNV-7172-60 | Brake wear pin | 32 | Nordavia Components | SUP-087 | EA | 240 | 60 | PZR-R02-B1\nZH-2615-50 | Elbow fitting | 29 | Zenith Hose & Fittings | SUP-167 | SET | 39660 | 60 | PZR-R07-C4\nCW-4610-60 | Main wheel assembly | 32 | Corvel Wheels GmbH | SUP-140 | SET | 540 | 3 | PZR-R20-C6\nZH-4462-35 | Union fitting | 29 | Zenith Hose & Fittings | SUP-167 | SET | 14810 | 60 | PZR-R12-D6\nRIM-3068-30 | VHF antenna | 34 | Al-Rimal Avionics | SUP-131 | EA | 22090 | 3 | TZR-R14-D6\nCW-9529-33 | Heat shield | 32 | Corvel Wheels GmbH | SUP-140 | SET | 4720 | 7 | TZR-R05-A2\nTPL-8675-33 | Shock strut seal | 32 | Turbofan Parts Ltd | SUP-118 | EA | 580 | 10 | TZR-R15-B3"
+    },
+    {
+     "doc_key": "en02",
+     "text": "en02_parts_price_list_2025 > Feuille : Price list\nAMA Stores - Spare Parts Price Schedule 2025 (valid 01/01/2025 - 31/12/2025)\nZH-6331-40 | Hose clamp | 29 | Zenith Hose & Fittings | SUP-167 | EA | 25430 | 10 | TZR-R16-B1\nHB-1133-04 | Spherical bearing | 27 | Helix Bearings | SUP-181 | SET | 880 | 45 | PZR-R03-C3\nHX-6748-60 | Selector valve | 29 | Hydraulix SARL | SUP-104 | SET | 900 | 60 | PZR-R13-C2\nCF-2492-26 | Rivet pack | 51 | Cobalt Fasteners Inc | SUP-173 | KIT | 5150 | 14 | PZR-R18-B4\nZH-4249-28 | Hose clamp | 29 | Zenith Hose & Fittings | SUP-167 | SET | 17150 | 30 | PZR-R02-D2\nHX-3991-53 | Hydraulic pump | 29 | Hydraulix SARL | SUP-104 | EA | 730 | 60 | BKM-R11-A2\nRIM-9815-20 | Audio control panel | 34 | Al-Rimal Avionics | SUP-131 | EA | 3020 | 14 | PZR-R18-C4\nTPL-8074-12 | Landing gear pin | 32 | Turbofan Parts Ltd | SUP-118 | EA | 20930 | 45 | BKM-R15-A3\nSF-3739-49 | Corrosion inhibitor | 20 | Sealtek Fluids | SUP-152 | CAN | 490 | 7 | TZR-R20-B5\nHB-2969-04 | Roller bearing | 27 | Helix Bearings | SUP-181 | EA | 800 | 30 | PZR-R18-B1"
+    }
+   ]
+  }
+ ]
+}

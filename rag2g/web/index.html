@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rag2g · Document search</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232456da' d='M1 9 16 1 31 9 16 17ZM1 16l5-3 10 6 10-6 5 3-15 8ZM1 23l5-3 10 6 10-6 5 3-15 8Z'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --bg2:#f7f9fc; --panel:white; --panel2:#edf2fa; --line:#e2e7ef; --line2:#cbd3df;
+  --text:#172237; --muted:#536278; --faint:#637288;
+  --accent:#2456da; --accent2:#1f50ca; --teal:#097962; --amber:#925407; --rose:#bb324a; --green:#09835b;
+  --mark:#fff0ae; --radius:10px;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --mono:Consolas,ui-monospace,monospace;
+  --side:clamp(290px,24vw,350px);
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,.drop,.doc{cursor:pointer}
+button{border:0;background:none;padding:0}
+a{color:var(--accent2);text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg{flex:none;vertical-align:middle}
+:focus-visible,.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+header,.brand,.pills,.pill,.colpick,.btn,.hd,.opts,.seg,.seg button,.linkbtn,.search,.opts label,.stats,.stats span{display:flex;align-items:center}
+header{position:sticky;top:0;z-index:20;padding:0 30px;height:68px;background:white;border-bottom:1px solid var(--line);gap:24px}
+.brand{gap:9px;font-size:23px;font-weight:700;letter-spacing:-1px}
+.brand svg{width:31px;height:32px}
+.colpick{border-left:1px solid var(--line);padding-left:24px;gap:9px;color:var(--muted)}
+select{border:0;background:transparent;color:var(--text);font-weight:500;max-width:25vw}
+#col{padding:4px;font-size:15px}
+.btn{padding:6px 10px;border:1px solid var(--line2);border-radius:6px;background:white;justify-content:center}
+#newcol{padding:4px;margin-left:4px}
+.btn:hover,.linkbtn:hover,.seg button:hover{background:var(--panel2);color:var(--accent)}
+.pills{margin-left:auto;gap:18px}
+.pill,.stats{gap:7px;color:var(--muted);font-size:13px}
+.pill+.pill{padding-left:18px;border-left:1px solid var(--line)}
+.dot{width:7px;height:7px;border-radius:50%;background:#13a572;box-shadow:0 0 0 3px #e2f7ef}
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
+.library{position:sticky;top:68px;height:calc(100dvh - 68px);display:flex;flex-direction:column;background:var(--bg2);border-right:1px solid var(--line);padding:26px 20px 0}
+.hd{justify-content:space-between;gap:8px}
+h2,h3{margin:0;font-weight:600;letter-spacing:-.35px}
+h3{font-size:16px}
+#ndocs{font-size:12px;background:#e7ecf4;color:var(--muted);padding:2px 6px;border-radius:5px;margin-left:5px;vertical-align:2px}
+.linkbtn{gap:7px;padding:6px;color:var(--muted);border-radius:6px;font-size:13px;font-weight:500}
+.drop{display:flex;align-items:center;justify-content:center;flex-direction:column;margin:17px 0 14px;padding:19px 4px;border:1px dashed #b6c5df;background:white;border-radius:9px}
+.drop:hover,.drop.over{border-color:var(--accent);background:#eff5ff}
+.drop svg{color:var(--accent);margin-bottom:6px}
+.drop .t{font-weight:600;color:var(--accent)}
+.drop .s{font-size:12px;color:var(--faint);margin-top:2px}
+.queue{display:grid;gap:6px;max-height:24vh;overflow:auto;flex:none}
+.qi{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font-size:13px}
+.qi .row{display:flex;gap:8px;align-items:center}
+.qi .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qi .st{color:var(--muted);font-size:12px;white-space:nowrap}
+.qi .st.ok{color:var(--green)} .qi .st.err{color:var(--rose)} .qi .st.warn{color:var(--amber)}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--teal));transition:width .2s}
+.bar.indet i{width:35%;animation:indet 1.1s infinite ease-in-out}
+@keyframes indet{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+.qi .det{color:var(--faint);font-size:12px;margin-top:5px}
+
+/* ---------- documents */
+.docs{overflow:auto;scrollbar-width:thin;scrollbar-color:#d5dce8 transparent;margin:0 -12px;padding:0 6px 15px}
+.doc{display:flex;align-items:center;gap:12px;padding:13px 8px;border-bottom:1px solid var(--line)}
+.doc:hover{background:var(--panel2)}
+.doc .meta{flex:1;min-width:0}
+.doc .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:500;display:block;max-width:100%}
+.doc .d{color:var(--faint);font-size:12px;margin-top:2px}
+.doc .x{opacity:0;color:var(--faint);padding:3px}
+.doc:hover .x,.doc .x:focus-visible{opacity:1}
+.doc .x:hover{color:var(--rose)}
+.empty-docs{color:var(--faint);padding:15px}
+.ic{width:30px;height:36px;flex:none;position:relative;color:#637389}
+.ic svg{width:100%;height:100%}
+.ic b{position:absolute;bottom:6px;left:0;border-radius:3px;font:700 8px/13px Arial;letter-spacing:.25px;color:white;padding:0 3px;background:var(--file,#637389)}
+.ic.pdf{--file:#df4641}.ic.doc_{--file:#3974dc}.ic.xls{--file:#159368}.ic.ppt{--file:#df6527}
+.ic.img{--file:#8655c4}.ic.zip{--file:#aa7733}.ic.json,.ic.htm{--file:#7458c7}
+
+main{width:88%;max-width:960px;margin:0 auto;padding:clamp(42px,7vh,84px) 0 60px;min-width:0}
+.hero{position:relative;isolation:isolate}
+#wave{position:absolute;right:0;top:-32px;width:49%;height:130px;z-index:-1;pointer-events:none}
+h1{margin:0;font-size:clamp(30px,2.6vw,40px);letter-spacing:-1.35px;line-height:1.25;font-weight:600}
+.stats{margin:13px 0 28px;gap:20px;font-size:14px;min-height:21px}
+.stats span{gap:6px}
+.search{gap:12px;padding:8px 8px 8px 19px;border:1px solid #bdcbe0;border-radius:12px;box-shadow:0 3px 10px #233e7410,0 1px 3px #233e7409;background:white}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #2456da14}
+.search svg{width:22px;height:22px;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;font-size:16px;outline:none}
+#clear{color:var(--muted)}
+#clear svg{width:18px}
+#q:placeholder-shown + #clear,.search.active kbd,#q:not(:placeholder-shown) ~ kbd{display:none}
+.search.active #clear{display:block}
+.search input::placeholder{color:#748197}
+.go{border-radius:7px;padding:11px 26px;font-weight:600;color:white;background:var(--accent)}
+.go:hover{background:#1946bf}
+kbd{font:13px var(--mono);color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:3px 7px}
+.opts{gap:14px;margin-top:16px;flex-wrap:wrap}
+.seg{gap:3px}
+.seg button{gap:6px;padding:7px 10px;border-radius:6px;color:var(--muted);font-size:13px;font-weight:500}
+.seg button[aria-pressed=true],#altbtn[aria-expanded=true]{background:#eaf1ff;color:var(--accent2)}
+.opts label{margin-left:auto;color:var(--muted);font-size:13px;gap:6px}
+.opts select{padding:5px;border:1px solid var(--line);border-radius:6px}
+#altbtn{border:1px solid var(--line);padding:6px 10px}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.alts{display:none;margin-top:10px}
+.alts.on{display:block}
+.alts textarea{width:100%;min-height:62px;resize:vertical;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:8px 10px}
+.alts small{color:var(--faint)}
+
+/* ---------- results */
+.status{display:flex;align-items:center;gap:10px;margin:22px 2px 12px;color:var(--muted);font-size:13px;min-height:20px}
+.status b{color:var(--text)}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--accent);animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.insight{padding:14px 16px 8px;margin-bottom:16px}
+.insight .hd{padding:0 0 6px}
+.insight svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:12px;padding:2px 0 6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.edge{fill:none;stroke-width:1.6;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.gnode{cursor:pointer;opacity:0;animation:fade .5s ease forwards}
+@keyframes fade{to{opacity:1}}
+.gnode:hover rect{stroke:#fff}
+
+.res{display:flex;flex-direction:column;gap:14px}
+.r{padding:16px 18px;opacity:0;transform:translateY(8px);animation:rise .35s ease forwards;cursor:default;transition:border-color .2s}
+.r:hover{border-color:var(--line2)}
+@keyframes rise{to{opacity:1;transform:none}}
+.r .top{display:flex;align-items:center;gap:12px}
+.r .rk{font:600 12px var(--mono);color:var(--faint);width:22px}
+.r .fn{font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r .fn:hover{color:var(--accent2);text-decoration:underline}
+.r .where{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r .info{flex:1;min-width:0}
+.score{width:92px;flex:none;text-align:right}
+.score .v{font:600 12px var(--mono);color:var(--muted)}
+.score .bar{margin-top:4px}
+.r .body{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);
+  white-space:pre-wrap;word-wrap:break-word;max-height:260px;overflow:auto;font-size:14px;line-height:1.6}
+.r .body.clamp{max-height:150px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent)}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+table.t{border-collapse:collapse;width:100%;font-size:13px;white-space:normal}
+table.t th,table.t td{border:1px solid var(--line2);padding:4px 7px;text-align:start;vertical-align:top}
+table.t th{background:var(--panel2);color:var(--accent2);font-weight:600}
+.r .foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.sig{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.chip{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--muted);cursor:pointer;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.hit{border-color:var(--teal);color:var(--teal);background:rgba(53,208,186,.08)}
+.chip.via{border-color:var(--rose);color:var(--rose);background:rgba(255,107,139,.08)}
+.r .acts{display:flex;gap:6px;margin-inline-start:auto}
+.r .acts button{font-size:12.5px;padding:4px 10px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--muted)}
+.r .acts button:hover{color:var(--text);border-color:var(--accent)}
+
+.status:empty{display:none}
+.welcome{margin-top:50px}
+h2{font-size:20px;letter-spacing:-.55px}
+.welcome p{color:var(--muted);margin:5px 0 22px}
+.topics{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.topic{display:grid;grid-template-columns:minmax(0,1fr) 23% 18px;gap:24px;width:100%;align-items:center;text-align:left;padding:19px 22px;border-top:1px solid var(--line)}
+.topic.head{background:var(--bg2);color:var(--muted);font-size:12px;font-weight:500;padding-block:11px;border:0}
+button.topic:hover{background:#f7faff;color:var(--accent)}
+.topic .details{min-width:0;display:flex;align-items:center;gap:16px}
+.details>span{min-width:0}
+.topic .k,.topic .s{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.topic .k{font-weight:600;font-size:15px}
+.topic .s{font-size:13px;color:var(--faint);margin-top:3px}
+.topic .s b{font-weight:400;color:var(--muted)}
+.topic>svg{color:var(--faint)}
+.share{display:flex;align-items:center;gap:13px;font-size:13px;font-variant-numeric:tabular-nums}
+.share .bar{margin:0;flex:1;height:6px;background:#eaf0f6}
+.share i{background:var(--color);border-radius:4px}
+@media(max-width:1120px){
+  main{width:92%}
+  .opts,.seg{gap:4px}
+  .seg button{padding:7px}
+  .topic{gap:12px;padding:16px}
+  #wave{width:39%}
+}
+.jump{display:none}
+@media(max-width:950px){
+  .jump{display:block;margin-left:auto;font-size:13px;font-weight:500}
+  .pills{margin-left:0}
+  .app{display:flex;flex-direction:column}
+  .library{position:static;height:auto;border:0;border-top:1px solid var(--line)}
+  main{order:-1;padding:36px 0}
+  header{position:relative;height:60px;gap:12px;padding:0 4%}
+  .colpick{padding-left:12px}
+  .pill+.pill{display:none}
+  .doc .x{opacity:1}
+  .docs{max-height:65vh}
+}
+@media(max-width:680px){
+  .brand{font-size:19px;gap:5px}
+  .brand svg{width:25px}
+  .colpick{gap:4px}
+  .pill{font-size:11px}
+  .wide,.pill .online,.colpick svg.folder,#wave,kbd,.share .bar{display:none}
+  .stats{gap:12px;font-size:12px;margin:10px 0 21px}
+  .stats span{gap:3px}
+  .search{gap:6px;padding:6px 6px 6px 10px}
+  .search input{font-size:14px}
+  .go{padding:9px 14px}
+  .seg{width:100%;justify-content:space-between;margin-bottom:8px}
+  .seg button{gap:4px;padding:7px 5px;font-size:12px}
+  .opts label{margin:0 auto 0 0}
+  .welcome{margin-top:32px}
+  .topic{grid-template-columns:minmax(0,1fr) 42px 16px;padding:15px 11px;gap:6px}
+  .topic .details{gap:8px}
+  .details svg{width:29px}
+  .topic .k{font-size:13px}
+  .topic .s{font-size:12px}
+  .status,.pbar{flex-wrap:wrap}
+  .insight{overflow:auto}
+  .insight svg{min-width:590px}
+  .r .score{width:55px}
+  .r .rk{display:none}
+  .drawer .dh{flex-wrap:wrap}
+  .drawer .dh .info{min-width:100px}
+}
+@media(max-width:400px){#col{max-width:19vw}.pills{display:none}}
+@media(max-width:370px){.seg svg,.stats svg{display:none}}
+/* ---------- viewer drawer */
+.scrim{position:fixed;inset:0;background:rgba(19,34,61,.23);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(920px,96vw);z-index:50;background:var(--bg2);border-left:1px solid var(--line2);
+  transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(19,34,61,.23)}
+.drawer:not(.on){visibility:hidden;box-shadow:none}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.drawer .dh .info{flex:1;min-width:0}
+.drawer .dh .fn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer .dh .where{color:var(--muted);font-size:12.5px}
+.drawer .db{flex:1;display:flex;flex-direction:column;min-height:0}
+.drawer .viewer{flex:1;min-height:0;background:#edf1f7}
+.drawer iframe{width:100%;height:100%;border:0;background:#fff}
+.drawer .imgv{width:100%;height:100%;overflow:auto;display:grid;place-items:center}
+.drawer .imgv img{max-width:100%}
+.pdfv{display:flex;flex-direction:column;height:100%}
+.pdfv .imgv{flex:1;display:block;text-align:center;padding:14px;overflow:auto}
+.pdfv .imgv img{box-shadow:0 6px 30px rgba(19,34,61,.23);border-radius:3px;background:#fff}
+.pbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.pbar b{color:var(--text)}.pbar .btn{padding:3px 10px;font-size:12.5px}.pbar .btn:disabled{opacity:.4;cursor:default}
+.pbar .hli{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.drawer .passage{max-height:36%;overflow:auto;padding:14px 18px;border-top:1px solid var(--line);white-space:pre-wrap;font-size:14px;line-height:1.6}
+.drawer .passage h4{margin:0 0 6px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.drawer .nofile{padding:22px;color:var(--muted)}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;transition:.25s;z-index:60;
+  background:var(--panel2);border:1px solid var(--line2);padding:10px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+[dir=rtl]{text-align:right}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#2456da" d="M1 9 16 1 31 9 16 17ZM1 16l5-3 10 6 10-6 5 3-15 8ZM1 23l5-3 10 6 10-6 5 3-15 8Z"/></svg>
+    rag2g
+  </div>
+  <div class="colpick">
+    <svg class="folder" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5q0-2 2-2h6l3 3h7q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7h20"/></svg>
+    <select id="col" aria-label="Collection" title="Collection"></select>
+    <button class="btn" id="newcol" aria-label="New collection" title="New collection"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <a class="jump" href="#library">Documents</a>
+  <div class="pills" id="pills"></div>
+</header>
+
+<div class="app">
+  <aside class="library" id="library">
+    <div class="hd"><h3>Documents <span id="ndocs"></span></h3>
+      <button class="linkbtn" id="refresh" title="Refresh documents" aria-label="Refresh documents"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
+    </div>
+    <label class="drop" id="drop" title="PDF, Word, Excel, PowerPoint, images, TXT, Markdown, CSV, HTML, JSON or ZIP">
+      <svg class="" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18H6a5 5 0 0 1-1-10 7 7 0 0 1 13.5 1A4.5 4.5 0 0 1 18 18h-1M12 21V11m-4 4 4-4 4 4"/></svg>
+      <span class="t">Upload files</span>
+      <span class="s">Drag and drop or click to browse</span>
+      <input class="sr" type="file" id="file" multiple>
+    </label>
+    <div class="queue" id="queue"></div>
+    <div class="docs" id="docs"></div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <canvas id="wave" width="1080" height="300" aria-hidden="true"></canvas>
+      <h1>Document search</h1>
+      <div class="stats" id="stats"></div>
+      <form class="search" id="form" autocomplete="off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr" for="q">Question</label>
+        <input id="q" dir="auto" placeholder="Ask a question or search by keyword" title="Search in English, French or Arabic">
+        <button id="clear" type="button" aria-label="Clear search" title="Clear search"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <kbd>/</kbd>
+        <button class="go" type="submit">Search</button>
+      </form>
+      <div class="opts">
+        <div class="seg" id="mode" role="group" aria-label="Search mode">
+          <button type="button" data-m="graph" aria-pressed="true" title="Keywords + meaning + entity graph + multi-hop (best)"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M9 10l6-4M9 14l6 4"/></svg>Graph</button>
+          <button type="button" data-m="hybrid" aria-pressed="false" title="Keywords + meaning"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5a7 7 0 1 0 .01 0M15 5a7 7 0 1 0 .01 0"/></svg>Hybrid</button>
+          <button type="button" data-m="bm25" aria-pressed="false" title="Keywords only"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M12 6v13M8 19h8"/></svg>Keyword</button>
+          <button type="button" data-m="dense" aria-pressed="false" title="Meaning only"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4M7 6v12M12 2v20M17 6v12M22 10v4"/></svg>Semantic</button>
+        </div>
+        <label>Results <select id="topk"><option>3</option><option selected>5</option><option>8</option><option>10</option><option>20</option></select></label>
+        <button type="button" class="linkbtn" id="altbtn" aria-expanded="false" aria-controls="alts"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M9 5a2 2 0 1 0 .01 0M15 15a2 2 0 1 0 .01 0"/></svg>Advanced</button>
+      </div>
+      <div class="alts" id="alts">
+        <textarea id="alttext" dir="auto" placeholder="One per line (up to 4). e.g. the same question in French or Arabic — all are searched together."></textarea>
+        <small>Helps when the answer is in another language than the question.</small>
+      </div>
+    </div>
+
+    <div class="status" id="status" role="status"></div>
+    <div id="out"></div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" inert aria-hidden="true">
+  <div class="dh">
+    <span id="dIcon"></span>
+    <div class="info"><div class="fn" id="dName"></div><div class="where" id="dWhere"></div></div>
+    <a class="btn ghost" id="dOpen" target="_blank" rel="noopener">Open in new tab</a>
+    <button class="btn ghost" id="dClose" aria-label="Close">✕</button>
+  </div>
+  <div class="db">
+    <div class="viewer" id="dView"></div>
+    <div class="passage" id="dPass"></div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const TENANT = params.get("tenant") || "default";
+const state = { col: null, mode: "graph", last: null, docs: [] };
+
+/* ---------------------------------------------------------------- api */
+async function api(path, opt = {}, retry = true) {
+  const h = Object.assign({ "X-Tenant-Id": TENANT }, opt.headers || {});
+  const tok = localStorage.getItem("rag2g.token");
+  if (tok) h.Authorization = "Bearer " + tok;
+  const r = await fetch(path, Object.assign({}, opt, { headers: h }));
+  if (r.status === 401 && retry) {
+    const t = prompt("This server needs its service token (RAG_SERVICE_TOKEN):");
+    if (t) { localStorage.setItem("rag2g.token", t); return api(path, opt, false); }
+  }
+  if (!r.ok) {
+    let msg = r.status + " " + r.statusText;
+    try { const j = await r.json(); msg = typeof j.detail === "string" ? j.detail : (j.detail && j.detail.error) || JSON.stringify(j.detail || j); } catch (e) {}
+    throw new Error(msg);
+  }
+  return r.json();
+}
+const colPath = (c = state.col) => "/v1/collections/" + encodeURIComponent(c);
+
+/* ---------------------------------------------------------------- helpers */
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2600); }
+function ext(name) { const m = /\.([a-z0-9]+)$/i.exec(name || ""); return m ? m[1].toLowerCase() : ""; }
+function fileIcon(name) {
+  const e = ext(name);
+  const map = { pdf: ["pdf", "PDF"], docx: ["doc_", "DOC"], xlsx: ["xls", "XLS"], xlsm: ["xls", "XLS"], csv: ["xls", "CSV"], tsv: ["xls", "TSV"],
+    pptx: ["ppt", "PPT"], png: ["img", "IMG"], jpg: ["img", "IMG"], jpeg: ["img", "IMG"], tif: ["img", "TIF"], tiff: ["img", "TIF"], bmp: ["img", "IMG"],
+    txt: ["txt", "TXT"], md: ["txt", "MD"], markdown: ["txt", "MD"], zip: ["zip", "ZIP"], json: ["json", "JSON"], jsonl: ["json", "JSON"], html: ["htm", "HTML"], htm: ["htm", "HTML"] };
+  const [cls, lab] = map[e] || ["txt", (e || "?").slice(0, 4).toUpperCase()];
+  return `<span class="ic ${cls}"><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M4 4Q4 1 7 1H19L29 11V32Q29 35 26 35H7Q4 35 4 32Z" fill="white" stroke="#b9c5d5"/><path d="M19 1V9Q19 11 21 11H29" fill="#eef2f8" stroke="#b9c5d5"/></svg><b>${esc(lab)}</b></span>`;
+}
+function rtl(s) { return /[\u0590-\u08FF]/.test((s || "").slice(0, 400)) && ((s.match(/[\u0600-\u06FF]/g) || []).length > (s.match(/[A-Za-z]/g) || []).length) ? "rtl" : "auto"; }
+function fmtBytes(n) { return n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(0) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
+function firstPage(pages) { const m = /(\d+)/.exec(pages || ""); return m ? +m[1] : null; }
+
+/* ---------------------------------------------------------------- highlight (accent / Arabic insensitive, crude stems) */
+const STOP = new Set(("the a an of to in on for and or is are was were be by with what who whom which when where how why does did do this that these those from at as it its " +
+  "le la les un une des du de d l et ou est sont été qui que quoi quel quelle quels quelles où quand comment pourquoi dans sur pour par avec au aux ce cette ces se sa son ses leur " +
+  "في من على إلى الى عن ما ماذا من هو هي هل كم متى أين اين كيف لماذا التي الذي هذا هذه ذلك و أو او").split(" "));
+function norm(s) {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0652\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+}
+function arCore(w) { return w.length > 4 ? w.replace(/^(وال|بال|كال|فال|لل|ال)/, "") : w; }
+function qKeys(qs) {
+  const keys = new Set();
+  for (const q of qs) for (const raw of (q || "").split(/[^\p{L}\p{N}]+/u)) {
+    let w = norm(raw); if (!w) continue;
+    if (STOP.has(w) || STOP.has(raw.toLowerCase())) continue;
+    if (/^\p{N}+$/u.test(w)) { if (w.length >= 1) keys.add("#" + w); continue; }
+    w = arCore(w); if (w.length < 3) continue;
+    keys.add(w.length > 4 ? w.slice(0, Math.max(4, Math.min(w.length - 2, 6))) : w);
+  }
+  return [...keys];
+}
+function hl(text, keys) {
+  if (!keys.length) return esc(text);
+  return text.split(/([\p{L}\p{N}\p{M}]+)/u).map((tok, i) => {
+    if (i % 2 === 0) return esc(tok);
+    const w = arCore(norm(tok));
+    const hit = /^\p{N}+$/u.test(w) ? keys.includes("#" + w) : keys.some(k => k[0] !== "#" && w.startsWith(k));
+    return hit ? `<mark>${esc(tok)}</mark>` : esc(tok);
+  }).join("");
+}
+function renderText(text, kind, keys) {
+  const lines = (text || "").split("\n");
+  if (kind === "table" && lines.filter(l => l.includes(" | ")).length >= 2) {
+    let html = '<table class="t">', head = true;
+    for (const l of lines) {
+      if (!l.includes(" | ")) { html += `<tr><td colspan="99">${hl(l, keys)}</td></tr>`; continue; }
+      const cells = l.split(" | ");
+      html += "<tr>" + cells.map(c => head ? `<th>${hl(c, keys)}</th>` : `<td>${hl(c, keys)}</td>`).join("") + "</tr>";
+      head = false;
+    }
+    return html + "</table>";
+  }
+  return hl(text, keys);
+}
+
+/* ---------------------------------------------------------------- stats pills */
+async function refreshPills() {
+  const collection = state.col;
+  let h = {}, s = {};
+  try { h = await api("/health"); } catch (e) { $("#pills").innerHTML = `<span class="pill" style="color:var(--rose)">server offline</span>`; return; }
+  if (state.col) { try { s = await api(colPath()); } catch (e) {} }
+  if (collection !== state.col) return;
+  $("#pills").innerHTML = `<span class="pill" title="Engine ${esc(h.embedder)} · v${esc(h.version)}"><span class="dot"></span><span class="online">System online</span></span>
+    <span class="pill" title="Peak memory ${h.peak_mb} MB"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4ZM9 9h6v6H9ZM9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2"/></svg> RAM ${Math.round(h.rss_mb)} MB</span>`;
+  $("#stats").innerHTML = s.documents == null ? "" : `
+    <span><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h6"/></svg> ${s.documents} document${s.documents === 1 ? "" : "s"}</span>
+    <span><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 10h12M3 15h18M3 20h10"/></svg> ${s.chunks} passage${s.chunks === 1 ? "" : "s"}</span>
+    <span><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M9 10l6-4M9 14l6 4"/></svg> ${s.entities} ${s.entities === 1 ? "entity" : "entities"}</span>`;
+}
+
+/* ---------------------------------------------------------------- collections */
+async function loadCollections(select) {
+  let cols = [];
+  try { cols = await api("/v1/collections"); } catch (e) { toast(e.message); }
+  const names = cols.map(c => c.name);
+  const saved = select || localStorage.getItem("rag2g.col." + TENANT);
+  let cur = names.includes(saved) ? saved : (names[0] || saved || "my-files");
+  if (!names.includes(cur)) names.unshift(cur);
+  $("#col").innerHTML = names.map(n => `<option ${n === cur ? "selected" : ""}>${esc(n)}</option>`).join("");
+  setCollection(cur);
+}
+function setCollection(c) {
+  if (state.col && state.col !== c) {
+    const url = new URL(location);
+    url.searchParams.set("col",c);
+    for (const key of ["open","q"]) url.searchParams.delete(key);
+    history.replaceState(null,"",url);
+    $("#q").value = $("#alttext").value = "";
+  }
+  state.col = c; localStorage.setItem("rag2g.col." + TENANT, c);
+  loadDocs(); refreshPills(); showWelcome();
+}
+$("#col").onchange = e => setCollection(e.target.value);
+$("#newcol").onclick = () => {
+  const n = (prompt("Name of the new collection (letters, digits, - _ .):") || "").trim();
+  if (!n) return;
+  if (!/^(?!\.+$)[A-Za-z0-9_.\-]{1,64}$/.test(n)) return toast("Use letters, digits, - _ . only");
+  const o = document.createElement("option"); o.textContent = n; $("#col").prepend(o); $("#col").value = n; setCollection(n);
+  toast(`Collection “${n}” is created when you add its first file`);
+};
+
+/* ---------------------------------------------------------------- documents */
+async function loadDocs() {
+  const collection = state.col;
+  let docs = [];
+  try { docs = await api(colPath() + "/documents"); } catch (e) { docs = []; }
+  if (collection !== state.col) return;
+  state.docs = docs;
+  $("#ndocs").textContent = docs.length;
+  $("#docs").innerHTML = docs.length ? docs.slice().reverse().map(d => `
+    <div class="doc" data-k="${esc(d.doc_key)}">
+      ${fileIcon(d.name)}
+      <div class="meta"><button class="n" title="${esc(d.name)}">${esc(d.name)}</button>
+        <div class="d">${d.pages ? d.pages + " p · " : ""}${d.n_chunks} passage${d.n_chunks === 1 ? "" : "s"}${d.meta && d.meta.ocr ? " · OCR" : ""}${d.pages_without_text ? ` · <span style="color:var(--amber)">${d.pages_without_text} scanned p. unread</span>` : ""}</div></div>
+      <button class="x" title="Remove from the index" data-del="${esc(d.doc_key)}">✕</button>
+    </div>`).join("") : `<div class="empty-docs">No documents yet.</div>`;
+}
+$("#refresh").onclick = () => { loadDocs(); refreshPills(); };
+$("#docs").onclick = async e => {
+  const del = e.target.closest("[data-del]");
+  if (del) {
+    const k = del.dataset.del, d = state.docs.find(x => x.doc_key === k);
+    if (!confirm(`Remove “${d ? d.name : k}” from the index?`)) return;
+    try { await api(colPath() + "/documents/" + encodeURIComponent(k), { method: "DELETE" }); toast("Removed"); } catch (err) { toast(err.message); }
+    loadDocs(); refreshPills(); showWelcome(); return;
+  }
+  const row = e.target.closest(".doc");
+  if (row) { const d = state.docs.find(x => x.doc_key === row.dataset.k); if (d) openViewer({ doc_key: d.doc_key, doc_name: d.name, pages: "", text: "", section: "" }); }
+};
+
+/* ---------------------------------------------------------------- upload */
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => enqueue([...e.dataTransfer.files]));
+$("#file").onchange = e => { enqueue([...e.target.files]); e.target.value = ""; };
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => { if (!drop.contains(e.target)) { e.preventDefault(); enqueue([...e.dataTransfer.files]); } });
+
+const queue = []; let busy = false;
+function enqueue(files) {
+  for (const f of files) {
+    const el = document.createElement("div"); el.className = "qi";
+    el.innerHTML = `<div class="row">${fileIcon(f.name)}<span class="nm" title="${esc(f.name)}">${esc(f.name)}</span><span class="st">waiting</span></div><div class="bar"><i></i></div><div class="det">${fmtBytes(f.size)}</div>`;
+    $("#queue").prepend(el); queue.push({ f, el, col: state.col });
+  }
+  pump();
+}
+async function pump() {
+  if (busy) return; busy = true;
+  while (queue.length) await upload(queue.shift());
+  busy = false; await loadCollections(state.col); refreshPills();
+}
+function upload({ f, el, col }) {
+  return new Promise(resolve => {
+    const st = el.querySelector(".st"), bar = el.querySelector(".bar"), fill = bar.querySelector("i"), det = el.querySelector(".det");
+    const fd = new FormData(); fd.append("file", f, f.name);
+    const x = new XMLHttpRequest();
+    x.open("POST", colPath(col) + "/documents");
+    x.setRequestHeader("X-Tenant-Id", TENANT);
+    const tok = localStorage.getItem("rag2g.token"); if (tok) x.setRequestHeader("Authorization", "Bearer " + tok);
+    const t0 = performance.now();
+    x.upload.onprogress = e => { if (e.lengthComputable) { fill.style.width = (100 * e.loaded / e.total).toFixed(0) + "%"; st.textContent = "uploading"; } };
+    x.upload.onload = () => { bar.classList.add("indet"); fill.style.width = ""; st.textContent = "reading & indexing…"; };
+    x.onload = () => {
+      bar.classList.remove("indet"); fill.style.width = "100%";
+      let j = {}; try { j = JSON.parse(x.responseText); } catch (e) {}
+      if (x.status === 401) { st.className = "st err"; st.textContent = "token needed"; det.textContent = "Search once to enter the server token, then drop the file again."; return resolve(); }
+      if (x.status >= 400) { st.className = "st err"; st.textContent = "failed"; const d = j.detail; det.textContent = typeof d === "string" ? d : (d && (d.error || d.status)) || x.statusText; fill.style.background = "var(--rose)"; return resolve(); }
+      const secs = j.seconds != null ? j.seconds.toFixed(1) : ((performance.now() - t0) / 1000).toFixed(1);
+      const bits = [];
+      if (j.pages) bits.push(j.pages + " pages");
+      bits.push(j.chunks + " passages");
+      if (j.entities) bits.push(j.entities + " entities");
+      if (j.pages_ocr) bits.push(j.pages_ocr + " pages OCR'd");
+      bits.push(secs + " s");
+      if (j.status === "indexed") { st.className = "st ok"; st.textContent = "✓ indexed"; }
+      else if (j.status === "unchanged") { st.className = "st ok"; st.textContent = "already indexed"; }
+      else if (j.status === "unsupported") { st.className = "st err"; st.textContent = "unsupported type"; bits.length = 0; }
+      else if (j.status === "empty") { st.className = "st warn"; st.textContent = "no text found"; bits.length = 0; bits.push(j.pages_without_text ? `${j.pages_without_text} scanned pages need OCR (send the olmOCR output as .json)` : "nothing to index"); }
+      if (j.pages_without_text && j.status === "indexed") bits.push(`<span style="color:var(--amber)">${j.pages_without_text} scanned p. unread</span>`);
+      det.innerHTML = bits.join(" · ");
+      resolve();
+    };
+    x.onerror = () => { st.className = "st err"; st.textContent = "network error"; resolve(); };
+    x.send(fd);
+  });
+}
+
+/* ---------------------------------------------------------------- search */
+$("#mode").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.mode = b.dataset.m;
+  $("#mode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  if ($("#q").value.trim()) search();
+};
+$("#altbtn").onclick = () => { $("#altbtn").setAttribute("aria-expanded", $("#alts").classList.toggle("on")); if ($("#alts").classList.contains("on")) $("#alttext").focus(); };
+$("#topk").onchange = () => { if ($("#q").value.trim()) search(); };
+$("#clear").onclick = () => {
+  $("#q").value = $("#alttext").value = "";
+  const url = new URL(location);
+  url.searchParams.delete("q");
+  url.searchParams.delete("open");
+  history.replaceState(null, "", url);
+  showWelcome();
+  $("#q").focus();
+};
+$("#form").onsubmit = e => { e.preventDefault(); search(); };
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("#q").focus(); $("#q").select(); }
+  if (e.key === "Escape") closeViewer();
+});
+
+let seq = 0;
+async function search(text) {
+  if (text != null) $("#q").value = text;
+  const q = $("#q").value.trim(); if (!q) return;
+  const alts = $("#alttext").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 4);
+  const my = ++seq;
+  $("#form").classList.add("active");
+  const u = new URL(location); u.searchParams.set("col", state.col); u.searchParams.set("q", q); history.replaceState(null, "", u);
+  $("#status").innerHTML = `<span class="spin"></span> Searching ${esc(state.col)}…`;
+  let r;
+  try {
+    r = await api("/v1/query", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ collection: state.col, query: q, topK: +$("#topk").value, mode: state.mode, altQueries: alts }) });
+  } catch (e) {
+    if (my !== seq) return;
+    $("#status").innerHTML = `<span style="color:var(--rose)">${esc(/not found/.test(e.message) ? "This collection is empty — add files first." : e.message)}</span>`;
+    $("#out").innerHTML = ""; return;
+  }
+  if (my !== seq) return;
+  state.last = r;
+  const keys = qKeys([q, ...alts]);
+  const n = r.chunks.length;
+  const files = new Set(r.chunks.map(c => c.doc_key)).size;
+  $("#status").innerHTML = n ? `<b>${n}</b> passages from <b>${files}</b> file${files > 1 ? "s" : ""} · <b>${r.took_ms} ms</b> · ${esc(r.mode)} mode`
+    : `No passage found.`;
+  $("#out").innerHTML = (n ? insightHTML(r) : "") + `<div class="res">${r.chunks.map((c, i) => cardHTML(c, i, keys, r)).join("")}</div>`;
+  refreshPills();
+}
+
+const SIGLAB = { bm25: "Keyword", dense: "Meaning", graph: "Graph", bridge: "Multi-hop", entity: "Entity", xlang: "Other language" };
+function dedupe(arr) { const s = new Set(); return arr.filter(x => { const k = norm(x); if (s.has(k)) return false; s.add(k); return true; }); }
+function cardHTML(c, i, keys, r) {
+  const max = Math.max(...r.chunks.map(x => x.score), 1e-9);
+  const hitSet = new Set((r.entities || []).map(e => norm(e.label)));
+  const viaSet = new Set((r.bridges || []).map(e => norm(e.label)));
+  const sigs = Object.entries(c.signals || {}).filter(([, v]) => v != null).sort((a, b) => a[1] - b[1])
+    .map(([k, v]) => `<span class="sig ${k}" title="${SIGLAB[k] || k} search ranked it #${v}">${SIGLAB[k] || k} #${v}</span>`).join("");
+  const ents = dedupe(c.entities || []).slice(0, 8).map(e => {
+    const k = norm(e), cls = hitSet.has(k) ? "hit" : viaSet.has(k) ? "via" : "";
+    return `<button class="chip ${cls}" data-q="${esc(e)}" title="Search “${esc(e)}”">${esc(e)}</button>`;
+  }).join("");
+  const long = (c.text || "").length > 600;
+  return `<article class="card r" style="animation-delay:${i * 60}ms" data-i="${i}">
+    <div class="top">
+      <span class="rk">#${c.rank}</span>${fileIcon(c.doc_name)}
+      <div class="info"><div class="fn" data-open="${i}" title="Open the file${c.pages ? " at " + esc(c.pages) : ""}">${esc(c.doc_name)}</div>
+        <div class="where">${c.pages ? esc(c.pages) + " · " : ""}${esc(c.section || "")}</div></div>
+      <div class="score"><div class="v">${c.score.toFixed(3)}</div><div class="bar"><i style="width:${(100 * c.score / max).toFixed(0)}%"></i></div></div>
+    </div>
+    <div class="body ${long ? "clamp" : ""}" dir="${rtl(c.text)}">${renderText(c.text, c.kind, keys)}</div>
+    <div class="foot">${sigs}${ents}
+      <div class="acts">${long ? `<button data-more="${i}">Show all</button>` : ""}<button data-copy="${i}">Copy</button><button data-open="${i}">Open source ↗</button></div>
+    </div></article>`;
+}
+$("#out").onclick = e => {
+  const t = e.target;
+  const chip = t.closest("[data-q]"); if (chip) return search(chip.dataset.q);
+  const op = t.closest("[data-open]"); if (op) return openViewer(state.last.chunks[+op.dataset.open]);
+  const cp = t.closest("[data-copy]");
+  if (cp) { const c = state.last.chunks[+cp.dataset.copy]; navigator.clipboard.writeText(`${c.text}\n\n— ${c.doc_name}${c.pages ? ", " + c.pages : ""}`).then(() => toast("Passage copied with its source")); return; }
+  const mo = t.closest("[data-more]"); if (mo) { const b = t.closest(".r").querySelector(".body"); b.classList.toggle("clamp"); mo.textContent = b.classList.contains("clamp") ? "Show all" : "Show less"; return; }
+  const topic = t.closest("[data-topic]"); if (topic) return search(topic.dataset.topic);
+  const node = t.closest("[data-node]"); if (node) { const v = node.dataset.node; if (v.startsWith("doc:")) { const c = state.last.chunks.find(x => x.doc_key === v.slice(4)); if (c) openViewer(c); } else search(v.slice(4)); }
+};
+
+/* ---------------------------------------------------------------- graph insight (question → entities → files) */
+function trunc(s, n) { s = String(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+function insightHTML(r) {
+  const docs = []; const seen = new Map();
+  for (const c of r.chunks) if (!seen.has(c.doc_key)) { seen.set(c.doc_key, docs.length); docs.push({ key: c.doc_key, name: c.doc_name, best: c.rank, ents: new Set() }); }
+  for (const c of r.chunks) for (const e of c.entities || []) docs[seen.get(c.doc_key)].ents.add(norm(e));
+  const nodes = [];
+  for (const e of r.entities || []) nodes.push({ label: e.label, kind: "hit", type: e.type });
+  for (const b of r.bridges || []) if (!nodes.some(n => norm(n.label) === norm(b.label))) nodes.push({ label: b.label, kind: "via", type: b.type });
+  const mids = nodes.filter(n => docs.some(d => d.ents.has(norm(n.label)))).slice(0, 7);
+  const D = docs.slice(0, 7);
+  const W = 860, rowH = 40, H = Math.max(140, Math.max(mids.length, D.length) * rowH + 30);
+  const qx = 110, qy = H / 2, mx = 410, dx = 660;
+  const ym = i => mids.length ? (H - mids.length * rowH) / 2 + rowH * i + rowH / 2 : 0;
+  const yd = i => (H - D.length * rowH) / 2 + rowH * i + rowH / 2;
+  const curve = (x1, y1, x2, y2) => `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}`;
+  let edges = "", gn = "", delay = 0;
+  const col = { hit: "#097962", via: "#bb324a" };
+  mids.forEach((n, i) => {
+    edges += `<path class="edge" d="${curve(qx + 88, qy, mx - 92, ym(i))}" stroke="${col[n.kind]}" stroke-opacity=".55" style="animation-delay:${delay += 40}ms"/>`;
+    D.forEach((d, j) => { if (d.ents.has(norm(n.label))) edges += `<path class="edge" d="${curve(mx + 92, ym(i), dx - 8, yd(j))}" stroke="${col[n.kind]}" stroke-opacity=".35" style="animation-delay:${300 + (delay += 30)}ms"/>`; });
+  });
+  D.forEach((d, j) => {
+    const linked = mids.some(n => d.ents.has(norm(n.label)));
+    if (!linked) edges += `<path class="edge" d="${curve(qx + 88, qy, dx - 8, yd(j))}" stroke="#2456da" stroke-opacity=".28" stroke-dasharray="4 5" style="animation:none;stroke-dashoffset:0"/>`;
+  });
+  mids.forEach((n, i) => {
+    gn += `<g class="gnode" data-node="ent:${esc(n.label)}" style="animation-delay:${200 + i * 50}ms"><title>${n.kind === "hit" ? "Named in your question" : "Found by multi-hop: linked to your question in the best passages"} — ${esc(n.type || "")}: ${esc(n.label)} (click to search)</title>
+      <rect x="${mx - 92}" y="${ym(i) - 14}" width="184" height="28" rx="14" fill="${n.kind === "hit" ? "rgba(53,208,186,.12)" : "rgba(255,107,139,.12)"}" stroke="${col[n.kind]}" stroke-opacity=".7"/>
+      <text x="${mx}" y="${ym(i) + 4.5}" text-anchor="middle" fill="${n.kind === "hit" ? "var(--teal)" : "#a12242"}" font-size="12.5">${esc(trunc(n.label, 26))}</text></g>`;
+  });
+  D.forEach((d, j) => {
+    gn += `<g class="gnode" data-node="doc:${esc(d.key)}" style="animation-delay:${400 + j * 50}ms"><title>${esc(d.name)} — best passage #${d.best} (click to open)</title>
+      <rect x="${dx}" y="${yd(j) - 14}" width="190" height="28" rx="8" fill="#f7f9fc" stroke="#aab7cb"/>
+      <text x="${dx + 12}" y="${yd(j) + 4.5}" fill="#172237" font-size="12.5">${esc(trunc(d.name, 25))}</text>
+      <text x="${dx + 182}" y="${yd(j) + 4.5}" fill="#536278" font-size="11" text-anchor="end">#${d.best}</text></g>`;
+  });
+  const q = $("#q").value.trim();
+  gn += `<g class="gnode"><rect x="${qx - 88}" y="${qy - 22}" width="176" height="44" rx="22" fill="url(#qg)"/>
+    <text x="${qx}" y="${qy + 4.5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="600" direction="${rtl(q) === "rtl" ? "rtl" : "ltr"}">${esc(trunc(q, 24))}</text><title>${esc(q)}</title></g>`;
+  const hasVia = mids.some(n => n.kind === "via"), hasHit = mids.some(n => n.kind === "hit");
+  return `<section class="card insight">
+    <div class="hd"><h3>How the answer was found</h3></div>
+    <div class="legend"><span><i style="background:#2456da"></i>your question</span>
+      ${hasHit ? `<span><i style="background:#097962"></i>named in the question</span>` : ""}
+      ${hasVia ? `<span><i style="background:#bb324a"></i>found by multi-hop (linked through other passages)</span>` : ""}
+      <span><i style="background:#aab7cb"></i>files (click to open)</span></div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Question, linked entities and source files">
+      <defs><linearGradient id="qg" x1="0" x2="1"><stop offset="0" stop-color="#2456da"/><stop offset="1" stop-color="#2456da"/></linearGradient></defs>
+      ${edges}${gn}</svg></section>`;
+}
+
+/* ---------------------------------------------------------------- welcome / topics */
+// Draw a field of dots along intersecting curves at the top of the search area.
+function drawWave() {
+  const ctx = $("#wave").getContext("2d");
+  ctx.fillStyle = "#326af1";
+  for (let row = 0; row < 23; row++) {
+    const t = row / 22;
+    for (let col = 0; col <= 94; col++) {
+      const x = col / 94;
+      const y = 150 + 75 * Math.sin(8*x - 3*t) + (t-.5)*92*Math.cos(5*x);
+      ctx.globalAlpha = Math.sin(Math.PI*x)**1.2 * (.23 + .62*t);
+      ctx.beginPath();
+      ctx.arc(x*1080,y,1.8 + t,0,2*Math.PI);
+      ctx.fill();
+    }
+  }
+}
+drawWave();
+
+function topicIcon(index) {
+  const points = [[8,14],[21,7],[34,16],[29,32],[12,31],[20,20]];
+  return `<svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true" style="color:var(--color)">
+    <g transform="rotate(${index*44} 21 21)">
+      <path d="M8 14L21 7L34 16L29 32L12 31ZM8 14L20 20L21 7M34 16L20 20L29 32M12 31L20 20" stroke="currentColor" stroke-opacity=".55" stroke-width="1.4" fill="none"/>
+      ${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===5?4.7:2.6+(index+i)%3*.6}" fill="currentColor" stroke="white"/>`).join("")}
+    </g></svg>`;
+}
+
+async function showWelcome() {
+  const id = ++seq;
+  $("#form").classList.remove("active");
+  $("#status").innerHTML = ""; state.last = null;
+  $("#out").innerHTML = "";
+  let ov;
+  try { ov = await api(colPath() + "/overview"); } catch (e) { /* New collections have no index yet. */ }
+  if (id !== seq) return;
+  if (!ov?.topics?.length) {
+    $("#out").innerHTML = `<section class="welcome"><h2>${state.docs.length ? "Search this collection" : "Add documents to start searching"}</h2>
+      <p>Search in English, French or Arabic. Open any result to check the passage in its original file.</p></section>`;
+    return;
+  }
+  const colors = ["#356de6","#159986","#8756d8","#db8129"];
+  $("#out").innerHTML = `<section class="welcome"><h2>Collection topics</h2>
+    <p>Select a topic to search for its keywords.</p>
+    <div class="topics">
+      <div class="topic head"><span>Topic keywords</span><span title="Share of passages">Share<span class="wide"> of passages</span></span></div>
+      ${ov.topics.map((t,i) => {
+        const kw = t.keywords.slice(0,4);
+        const share = Math.round(t.share*100);
+        const names = t.documents;
+        return `<button class="topic" style="--color:${colors[i%colors.length]}" data-topic="${esc(kw.join(" "))}">
+          <span class="details">${topicIcon(i)}<span>
+            <span class="k">${kw.map(w=>`<bdi>${esc(w)}</bdi>`).join(" · ")}</span>
+            <span class="s" title="${esc(names.join(", "))}">${esc(names[0] || "")}${names.length>1?` <b>+ ${names.length-1} more</b>`:""}</span>
+          </span></span>
+          <span class="share"><span class="bar"><i style="width:${share}%"></i></span>${share}%</span>
+          <svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </button>`;
+      }).join("")}
+    </div></section>`;
+}
+
+/* ---------------------------------------------------------------- viewer */
+function openViewer(c) {
+  const e = ext(c.doc_name), page = firstPage(c.pages);
+  const url = colPath() + "/documents/" + encodeURIComponent(c.doc_key) + "/file";
+  $("#dIcon").innerHTML = fileIcon(c.doc_name);
+  $("#dName").textContent = c.doc_name;
+  $("#dWhere").textContent = [c.pages, c.section].filter(Boolean).join(" · ");
+  const keys = state.last ? qKeys([$("#q").value]) : [];
+  $("#dPass").innerHTML = c.text ? `<h4>Cited passage</h4><div dir="${rtl(c.text)}">${renderText(c.text, c.kind, keys)}</div>` : "";
+  $("#dPass").style.display = c.text ? "" : "none";
+  const v = $("#dView"); v.innerHTML = `<div class="nofile"><span class="spin"></span></div>`;
+  $("#dOpen").style.display = "none";
+  $("#drawer").inert = false; $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false");
+  // the file endpoint needs our headers, so fetch it and show a blob URL
+  const h = { "X-Tenant-Id": TENANT }; const tok = localStorage.getItem("rag2g.token"); if (tok) h.Authorization = "Bearer " + tok;
+  fetch(url, { headers: h }).then(async r => {
+    if (!r.ok) throw new Error(r.status === 404 ? "nokept" : r.statusText);
+    const blob = await r.blob(); const bu = URL.createObjectURL(blob);
+    if (v._url) URL.revokeObjectURL(v._url); v._url = bu;
+    $("#dOpen").href = bu + (e === "pdf" && page ? "#page=" + page : ""); $("#dOpen").style.display = "";
+    $("#dOpen").textContent = /^(pdf|png|jpe?g|bmp|txt|md|markdown|csv|tsv|jsonl?)$/.test(e) ? "Open in new tab" : "Download";
+    if (e === "pdf") { $("#dOpen").textContent = "Full PDF ↗"; pdfPages(c, page); }
+    else if (/^(txt|md|markdown|csv|tsv|jsonl?)$/.test(e)) v.innerHTML = `<iframe title="Source file" sandbox src="${bu}"></iframe>`;
+    else if (/^(png|jpe?g|bmp)$/.test(e)) v.innerHTML = `<div class="imgv"><img alt="${esc(c.doc_name)}" src="${bu}"></div>`;
+    else { $("#dOpen").download = c.doc_name; v.innerHTML = `<div class="nofile">The browser can't show ${esc(e.toUpperCase())} files inline. Use <b>Download</b> to open it in its app${c.text ? "; the cited passage is below" : ""}.</div>`; }
+  }).catch(err => {
+    v.innerHTML = `<div class="nofile">${err.message === "nokept" ? "The original file was not kept for this document (it was indexed from the command line or before files were kept)." : esc(err.message)}${c.text ? " The cited passage is below." : ""}</div>`;
+  });
+}
+// PDF: the server renders the page as an image with the cited lines highlighted (works in every browser)
+function pdfPages(c, page) {
+  const v = $("#dView");
+  const d = state.docs.find(x => x.doc_key === c.doc_key) || {};
+  const cited = ((c.pages || "").match(/\d+/g) || []).map(Number);
+  const lo = cited.length ? Math.min(...cited) : 1, hi = cited.length ? Math.max(...cited) : lo;
+  let total = d.pages || hi, pg = page || 1;
+  const h = { "X-Tenant-Id": TENANT }; const tok = localStorage.getItem("rag2g.token"); if (tok) h.Authorization = "Bearer " + tok;
+  async function show() {
+    const onCited = c.text && pg >= lo && pg <= hi;
+    v.innerHTML = `<div class="pdfv"><div class="pbar"><button class="btn ghost" data-p="-1" ${pg <= 1 ? "disabled" : ""}>‹ Prev</button>
+      <span>Page <b>${pg}</b> / ${total}</span><button class="btn ghost" data-p="1" ${pg >= total ? "disabled" : ""}>Next ›</button>
+      <span class="hli" id="hli">${onCited ? '<span class="spin"></span>' : ""}</span></div><div class="imgv" id="pimg"><span class="spin"></span></div></div>`;
+    v.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { pg = Math.max(1, Math.min(total, pg + +b.dataset.p)); show(); });
+    const url = colPath() + "/documents/" + encodeURIComponent(c.doc_key) + "/page/" + pg + ".png" + (onCited ? "?hl=" + encodeURIComponent(c.text.slice(0, 1500)) : "");
+    try {
+      const r = await fetch(url, { headers: h });
+      if (!r.ok) throw new Error(r.statusText);
+      total = +r.headers.get("X-Page-Count") || total;
+      const n = +r.headers.get("X-Highlights") || 0;
+      const bu = URL.createObjectURL(await r.blob());
+      $("#pimg").innerHTML = `<img alt="Page ${pg} of ${esc(c.doc_name)}" src="${bu}">`;
+      const hli = $("#hli");
+      if (hli) hli.innerHTML = onCited ? (n ? `<span style="color:var(--amber)">■</span> cited passage highlighted` : "passage not matched on this page (scan or reflowed text)") : "";
+      const nx = v.querySelector('[data-p="1"]'); if (nx) nx.disabled = pg >= total;
+      const img = $("#pimg img"), top = parseFloat(r.headers.get("X-Highlight-Top"));
+      img.onload = () => {
+        URL.revokeObjectURL(bu);
+        if (n && top > 0.25) $("#pimg").scrollTo({ top: Math.max(0, img.offsetTop + img.clientHeight * top - 120), behavior: "smooth" });
+      };
+    } catch (err) { $("#pimg").innerHTML = `<div class="nofile">Could not render page ${pg}: ${esc(err.message)}</div>`; const hli = $("#hli"); if (hli) hli.innerHTML = ""; }
+  }
+  show();
+}
+function closeViewer() { $("#drawer").inert = true; $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); }
+$("#dClose").onclick = closeViewer; $("#scrim").onclick = closeViewer;
+
+/* ---------------------------------------------------------------- go */
+// links like /?col=demo&q=who+signed&mode=graph run that search on load (&open=N: show its source)
+if (params.get("mode")) { const b = document.querySelector(`#mode [data-m="${CSS.escape(params.get("mode"))}"]`); if (b) b.click(); }
+loadCollections(params.get("col")).then(async () => {
+  if (!params.get("q")) return;
+  await search(params.get("q"));
+  const n = +params.get("open");                      // &open=2 opens the source of result #2
+  if (n && state.last && state.last.chunks[n - 1]) openViewer(state.last.chunks[n - 1]);
+});
+setInterval(refreshPills, 15000);
+</script>
+</body>
+</html>

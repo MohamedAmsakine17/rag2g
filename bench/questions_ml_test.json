@@ -1,0 +1,1007 @@
+[
+ {
+  "id": "mlt-en-01",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "What is the company registration number of Northwind Hydraulics Ltd.?",
+  "expect": [
+   "08814527"
+  ],
+  "docs": [
+   "en02"
+  ],
+  "why": "Parties section of the contract agreement."
+ },
+ {
+  "id": "mlt-en-02",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "What is the value of Variation Order No. 2 under contract ZRWA/C/2026/014?",
+  "expect": [
+   "£312,480.00"
+  ],
+  "docs": [
+   "en10"
+  ],
+  "why": "Variation Order No. 2 letter."
+ },
+ {
+  "id": "mlt-en-03",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "What is the net amount payable on invoice INV-SHM-2026-0117?",
+  "expect": [
+   "USD 625,212.00"
+  ],
+  "docs": [
+   "en03"
+  ],
+  "why": "Invoice totals block."
+ },
+ {
+  "id": "mlt-en-04",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "What is the SWIFT code of the bank used by Sahelis Membranes LLC?",
+  "expect": [
+   "SGVLUS44"
+  ],
+  "docs": [
+   "en03",
+   "en09"
+  ],
+  "why": "Remittance details of the invoice and vendor register row V-1003."
+ },
+ {
+  "id": "mlt-en-05",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "What minimum average annual construction turnover is required from bidders under ITT No. ZRWA/T/2026/07?",
+  "expect": [
+   "USD 6,000,000"
+  ],
+  "docs": [
+   "en01"
+  ],
+  "why": "Eligibility and qualification, item 2."
+ },
+ {
+  "id": "mlt-en-06",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "What revised arrival date did the shipping line give for the container of RO membrane elements?",
+  "expect": [
+   "8 September 2026"
+  ],
+  "docs": [
+   "en06"
+  ],
+  "why": "First email of the delay thread."
+ },
+ {
+  "id": "mlt-en-07",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "What degree of protection (IP rating) is specified for the pump motors at PS-3 and PS-4?",
+  "expect": [
+   "IP55"
+  ],
+  "docs": [
+   "en07"
+  ],
+  "why": "Section 2.5 Motors and drives."
+ },
+ {
+  "id": "mlt-en-08",
+  "cat": "lookup",
+  "lang": "en",
+  "q": "On what date was the next meeting after the kick-off meeting of contract ZRWA/C/2026/021 scheduled?",
+  "expect": [
+   "5 May 2026"
+  ],
+  "docs": [
+   "en08"
+  ],
+  "why": "Last lines of the kick-off minutes."
+ },
+ {
+  "id": "mlt-en-09",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "What share of the job is Northwind allowed to hand over to other firms?",
+  "expect": [
+   "30% of the value"
+  ],
+  "docs": [
+   "en02"
+  ],
+  "why": "Clause 12 Subcontracting (hand over to other firms = subcontract)."
+ },
+ {
+  "id": "mlt-en-10",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "How far down did the excavators run into solid rock at pumping station PS-3?",
+  "expect": [
+   "4.2 m below ground level"
+  ],
+  "docs": [
+   "en04"
+  ],
+  "why": "Section 3.1: hard limestone met during PS-3 wet-well excavation."
+ },
+ {
+  "id": "mlt-en-11",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "How much shaking, expressed as a velocity, may the pumps produce?",
+  "expect": [
+   "2.8 mm/s"
+  ],
+  "docs": [
+   "en07"
+  ],
+  "why": "Section 2.7 vibration limit (shaking = vibration)."
+ },
+ {
+  "id": "mlt-en-12",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "How many of the authority's own staff must the pump contractor teach to run each station?",
+  "expect": [
+   "eight (8) Employer operators"
+  ],
+  "docs": [
+   "en07"
+  ],
+  "why": "Section 2.10 training requirement."
+ },
+ {
+  "id": "mlt-en-13",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "How many membrane items will be flown in, and who bears the cost?",
+  "expect": [
+   "48 elements will be airfreighted"
+  ],
+  "docs": [
+   "en06"
+  ],
+  "why": "Last email: airfreight of 48 elements at the contractor's cost."
+ },
+ {
+  "id": "mlt-en-14",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "How fluent is the Northwind project director in French?",
+  "expect": [
+   "professional working proficiency"
+  ],
+  "docs": [
+   "en05"
+  ],
+  "why": "Languages section of the CV."
+ },
+ {
+  "id": "mlt-en-15",
+  "cat": "semantic",
+  "lang": "en",
+  "q": "How soon after putting pen to paper must Northwind hand over its bank bond guaranteeing proper performance?",
+  "expect": [
+   "within 21 days of signature"
+  ],
+  "docs": [
+   "en02"
+  ],
+  "why": "Clause 6 Performance Security."
+ },
+ {
+  "id": "mlt-en-16",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "What is the mobile number of the person who signed, for the contractor, the contract secured by performance guarantee CDB-PG-2026-0381?",
+  "expect": [
+   "+44 7700 900417"
+  ],
+  "docs": [
+   "en05"
+  ],
+  "hops": 3,
+  "why": "mx02: guarantee covers contract ZRWA/C/2026/014 -> en02: signed for the contractor by John A. Carter -> en05: his CV gives the mobile."
+ },
+ {
+  "id": "mlt-en-17",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "What is the share capital of the company to which purchase order PO-ZR-2026-0533 was issued?",
+  "expect": [
+   "60.000.000 درهم"
+  ],
+  "docs": [
+   "ar01"
+  ],
+  "hops": 2,
+  "why": "fr03: PO issued to Atlas Grands Travaux -> ar01 preamble gives its capital."
+ },
+ {
+  "id": "mlt-en-18",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "At which branch of its bank does Karim El Mansouri's employer hold the account used for ZRWA payments?",
+  "expect": [
+   "وكالة زرهانة المركز"
+  ],
+  "docs": [
+   "ar08"
+  ],
+  "hops": 2,
+  "why": "fr02: Karim El Mansouri works for Atlas Grands Travaux -> ar08 bank form gives the branch."
+ },
+ {
+  "id": "mlt-en-19",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "What is the mobile number of the finance manager of the supplier named on purchase order PO-ZR-2026-0533?",
+  "expect": [
+   "+212 6 68 31 05 42"
+  ],
+  "docs": [
+   "ar08"
+  ],
+  "hops": 2,
+  "why": "fr03: supplier is Atlas Grands Travaux -> ar08 lists its finance director and mobile."
+ },
+ {
+  "id": "mlt-en-20",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "What bid security amount was required in the tender for the pumping stations that John A. Carter is now directing?",
+  "expect": [
+   "MAD 900,000.00"
+  ],
+  "docs": [
+   "en01"
+  ],
+  "hops": 2,
+  "why": "en05: Carter leads the Ain Ferdous booster pumping stations -> en01 tender for PS-3/PS-4 gives the bid security."
+ },
+ {
+  "id": "mlt-en-21",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "What actual physical progress had been reached by 30 June 2026 on the contract of the company where Dr. Leila Haddad is Technical Director?",
+  "expect": [
+   "22.4%"
+  ],
+  "docs": [
+   "en04"
+  ],
+  "hops": 2,
+  "why": "en06/en08: Leila Haddad is Technical Director of Sahelis (contract 021) -> en04 status table gives 22.4%."
+ },
+ {
+  "id": "mlt-en-22",
+  "cat": "multihop",
+  "lang": "en",
+  "q": "What is the IBAN of the company that is training 12 SCADA operators in October 2026?",
+  "expect": [
+   "JO94 HLBK 0010 0000 0000 0131 0003 02"
+  ],
+  "docs": [
+   "ar06"
+  ],
+  "hops": 2,
+  "why": "ar10: Blue Rose will train 12 operators in October -> ar06 invoice gives its IBAN."
+ },
+ {
+  "id": "mlt-en-23",
+  "cat": "docset",
+  "lang": "en",
+  "q": "Which documents mention Karim El Mansouri?",
+  "docs_all": [
+   "ar01",
+   "fr02"
+  ],
+  "why": "Appears in Arabic and French documents."
+ },
+ {
+  "id": "mlt-en-24",
+  "cat": "docset",
+  "lang": "en",
+  "q": "Which documents refer to contract ZRWA/C/2026/021?",
+  "docs_all": [
+   "en03",
+   "en04",
+   "en06",
+   "en08",
+   "mx03"
+  ],
+  "why": "Contract reference recurs in invoices, minutes, emails, reports and schedules."
+ },
+ {
+  "id": "mlt-en-25",
+  "cat": "docset",
+  "lang": "en",
+  "q": "Which documents mention Chergui Development Bank?",
+  "docs_all": [
+   "ar01",
+   "ar05",
+   "ar07",
+   "ar08",
+   "en01",
+   "en09",
+   "fr04",
+   "mx01",
+   "mx02",
+   "mx04"
+  ],
+  "why": "Bank appears under English, French and Arabic names."
+ },
+ {
+  "id": "mlt-ar-01",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "ما هو رقم السجل التجاري لشركة الأطلس للأشغال الكبرى؟",
+  "expect": [
+   "48213"
+  ],
+  "docs": [
+   "ar01",
+   "ar08"
+  ],
+  "why": "ديباجة الصفقة واستمارة المعطيات البنكية."
+ },
+ {
+  "id": "mlt-ar-02",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "ما هي نسبة الاقتطاع الضامن في صفقة خزان تامزيرت؟",
+  "expect": [
+   "7% من قيمتها"
+  ],
+  "docs": [
+   "ar01"
+  ],
+  "why": "المادة 6 من الصفقة."
+ },
+ {
+  "id": "mlt-ar-03",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "ما هو مبلغ القرض الذي وافق عليه صندوق الواحة للتنمية؟",
+  "expect": [
+   "45,000,000 ريال"
+  ],
+  "docs": [
+   "ar07"
+  ],
+  "why": "رسالة الصندوق (PDF)."
+ },
+ {
+  "id": "mlt-ar-04",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "في أي تاريخ وُقّعت اتفاقية القرض رقم OF/LN/2026/118؟",
+  "expect": [
+   "24 يونيو 2026"
+  ],
+  "docs": [
+   "ar05"
+  ],
+  "why": "محضر لجنة القيادة، البند الخامس."
+ },
+ {
+  "id": "mlt-ar-05",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "ما هو رقم الفاتورة التي أصدرتها شركة الورد الأزرق للتقنيات المائية؟",
+  "expect": [
+   "BRWT-INV-0442"
+  ],
+  "docs": [
+   "ar06",
+   "mx03"
+  ],
+  "why": "الفاتورة نفسها وجدول الأداءات."
+ },
+ {
+  "id": "mlt-ar-06",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "ما هو المبلغ الصافي المستحق في فاتورة شركة الورد الأزرق؟",
+  "expect": [
+   "٢٧٨٬١٣٧ دولار"
+  ],
+  "docs": [
+   "ar06"
+  ],
+  "why": "أسفل جدول الفاتورة (أرقام هندية)."
+ },
+ {
+  "id": "mlt-ar-07",
+  "cat": "lookup",
+  "lang": "ar",
+  "q": "ما هي كلفة تقدير الأعمال في طلب العروض الخاص بنظام سكادا؟",
+  "expect": [
+   "11.900.000,00"
+  ],
+  "docs": [
+   "ar02"
+  ],
+  "why": "إعلان طلب العروض ZRWA/T/2026/11 (PDF)."
+ },
+ {
+  "id": "mlt-ar-08",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "ما الحد الأدنى من الحصص التدريبية السنوية المضمونة لكل عامل بالوكالة؟",
+  "expect": [
+   "36 ساعة"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "why": "البند 9 التكوين المستمر (الحصص التدريبية بدل ساعات التكوين)."
+ },
+ {
+  "id": "mlt-ar-09",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "كم تدوم فترة التزام مقاول الخزان بمعالجة الخلل في الأشغال بعد قبولها الأولي؟",
+  "expect": [
+   "اثني عشر (12) شهرا"
+  ],
+  "docs": [
+   "ar01"
+  ],
+  "why": "المادة 8 أجل الضمان."
+ },
+ {
+  "id": "mlt-ar-10",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "ما هو توقيت الدوام اليومي خلال شهر الصيام؟",
+  "expect": [
+   "9:00 إلى الساعة 15:00"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "why": "البند 2 مواقيت العمل في رمضان."
+ },
+ {
+  "id": "mlt-ar-11",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "لماذا لم توافق رئيسة المشروع على فحص كل الوحدات الطرفية التي تم تركيبها؟",
+  "expect": [
+   "التغذية الكهربائية الدائمة"
+  ],
+  "docs": [
+   "ar10"
+  ],
+  "why": "الرسالة الثانية: ست وحدات غير مربوطة بالتغذية الدائمة."
+ },
+ {
+  "id": "mlt-ar-12",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "كم يتقاضى العامل عن كل كيلومتر يقطعه بمركبته الخاصة في مهمة رسمية؟",
+  "expect": [
+   "3,20 درهم"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "why": "البند 7 التنقل والمهمات."
+ },
+ {
+  "id": "mlt-ar-13",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "ما الظرف الطبيعي الذي عطّل العمل في ورش تامزيرت في أواخر شتنبر ٢٠٢٦؟",
+  "expect": [
+   "تساقطات مطرية قوية"
+  ],
+  "docs": [
+   "ar09"
+  ],
+  "why": "البند 7 الصعوبات المسجلة."
+ },
+ {
+  "id": "mlt-ar-14",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "ما الجزاء المالي عن كل يوم يتجاوز فيه مقاول الخزان الآجال المحددة؟",
+  "expect": [
+   "واحد في الألف"
+  ],
+  "docs": [
+   "ar01"
+  ],
+  "why": "المادة 7 غرامات التأخير."
+ },
+ {
+  "id": "mlt-ar-15",
+  "cat": "semantic",
+  "lang": "ar",
+  "q": "من سيتولى نقل المعرفة إلى بقية العاملين على منظومة التحكم عن بعد بعد انتهاء الدورة؟",
+  "expect": [
+   "مكوِّنا داخليا"
+  ],
+  "docs": [
+   "ar10"
+  ],
+  "why": "الرسالة الأخيرة: إضافة ياسين لمراني بصفته مكونا داخليا."
+ },
+ {
+  "id": "mlt-ar-16",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "ما هو رقم الهاتف الثابت للشخص الذي يمثل صاحب المشروع في صفقة المقاول الذي صدر له أمر الشراء PO-ZR-2026-0533؟",
+  "expect": [
+   "+212 5 37 88 14 47"
+  ],
+  "docs": [
+   "mx01"
+  ],
+  "hops": 3,
+  "why": "fr03: أمر الشراء صادر لشركة الأطلس -> ar01: يمثل صاحب المشروع في صفقتها المهندس عمر بلحاج -> mx01: هاتفه الثابت."
+ },
+ {
+  "id": "mlt-ar-17",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "ما هو رمز SWIFT للبنك الذي تتعامل معه الشركة المتعاقدة في إطار الصفقة ZRWA/C/2026/014؟",
+  "expect": [
+   "NFCBGB2L"
+  ],
+  "docs": [
+   "en09"
+  ],
+  "hops": 2,
+  "why": "en02: الصفقة 014 مع Northwind -> en09 سجل الموردين يعطي بنكها ورمز SWIFT."
+ },
+ {
+  "id": "mlt-ar-18",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "ما هي الطاقة اليومية لمحطة المعالجة التي تورّد لها الشركةُ التي تعمل فيها ليلى حداد مديرةً تقنية الأغشيةَ؟",
+  "expect": [
+   "9.600 متر مكعب"
+  ],
+  "docs": [
+   "mx04"
+  ],
+  "hops": 2,
+  "why": "en08: ليلى حداد المديرة التقنية لشركة Sahelis المكلفة بأغشية محطة بئر لالة -> mx04 البيان الصحفي يعطي طاقة المحطة."
+ },
+ {
+  "id": "mlt-ar-19",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "ما هو رقم هاتف مهندسة الدعم المقيمة لدى الشركة التي أصدرت الفاتورة BRWT-INV-0442؟",
+  "expect": [
+   "+962 77 555 0821"
+  ],
+  "docs": [
+   "ar10"
+  ],
+  "hops": 2,
+  "why": "ar06: الفاتورة صادرة عن شركة الورد الأزرق -> ar10: مهندسة الدعم ربى العطار وهاتفها."
+ },
+ {
+  "id": "mlt-ar-20",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "ما هي نتيجة اختبار اللغة الإنجليزية لرئيسة المشروع التي أُبلغت بتأخر شحنة الأغشية؟",
+  "expect": [
+   "TOEIC 905"
+  ],
+  "docs": [
+   "ar04"
+  ],
+  "hops": 2,
+  "why": "en06: الرسالة موجهة إلى المهندسة سلمى القادري -> ar04 سيرتها الذاتية."
+ },
+ {
+  "id": "mlt-ar-21",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "من ترأس جلسة فتح الأظرفة لطلب العروض الذي تضمن زيارة إجبارية للموقع يوم 22 يناير 2026؟",
+  "expect": [
+   "Président : M. Youssef Tazi"
+  ],
+  "docs": [
+   "fr04"
+  ],
+  "hops": 2,
+  "why": "en01: الزيارة الإجبارية لطلب العروض ZRWA/T/2026/07 -> fr04 محضر فتح الأظرفة لهذا الطلب."
+ },
+ {
+  "id": "mlt-ar-22",
+  "cat": "multihop",
+  "lang": "ar",
+  "q": "ما هو تاريخ ازدياد مدير المشروع الذي يمثل المقاول في الصفقة رقم ZRWA/C/2026/015؟",
+  "expect": [
+   "7 novembre 1979"
+  ],
+  "docs": [
+   "fr02"
+  ],
+  "hops": 2,
+  "why": "ar01 المادة 13: كريم المنصوري -> fr02 سيرته الذاتية بالفرنسية."
+ },
+ {
+  "id": "mlt-ar-23",
+  "cat": "docset",
+  "lang": "ar",
+  "q": "ما هي الوثائق التي تذكر خزان تامزيرت؟",
+  "docs_all": [
+   "ar01",
+   "ar05",
+   "ar06",
+   "ar09",
+   "ar10",
+   "en04",
+   "en10",
+   "fr01",
+   "mx04"
+  ],
+  "why": "الخزان مذكور بالعربية والفرنسية والإنجليزية."
+ },
+ {
+  "id": "mlt-ar-24",
+  "cat": "docset",
+  "lang": "ar",
+  "q": "ما هي جميع الوثائق التي يرد فيها اسم المهندس عمر بلحاج؟",
+  "docs_all": [
+   "ar01",
+   "ar05",
+   "ar09",
+   "mx01"
+  ],
+  "why": "الاسم بالعربية واللاتينية."
+ },
+ {
+  "id": "mlt-ar-25",
+  "cat": "docset",
+  "lang": "ar",
+  "q": "ما هي الوثائق التي تتحدث عن شركة ساهيليس ممبرينز؟",
+  "docs_all": [
+   "ar05",
+   "en03",
+   "en04",
+   "en06",
+   "en08",
+   "en09",
+   "mx03"
+  ],
+  "why": "الشركة مكتوبة بصيغتين عربيتين وباللاتينية."
+ },
+ {
+  "id": "mlt-x-01",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Quel est le montant total de la facture INV-SHM-2026-0117 avant déduction de l'avance ?",
+  "expect": [
+   "USD 694,680.00"
+  ],
+  "docs": [
+   "en03"
+  ],
+  "why": "Question FR ; facture en anglais."
+ },
+ {
+  "id": "mlt-x-02",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Quelle est la nouvelle date d'achèvement des stations de pompage après l'avenant n° 2 ?",
+  "expect": [
+   "7 November 2027"
+  ],
+  "docs": [
+   "en10"
+  ],
+  "why": "Question FR ; lettre anglaise de l'ordre de modification n° 2."
+ },
+ {
+  "id": "mlt-x-03",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Quel est le prix révisé du marché de Northwind après les deux avenants ?",
+  "expect": [
+   "£5,241,630.00"
+  ],
+  "docs": [
+   "en10"
+  ],
+  "why": "Question FR ; tableau de la lettre anglaise."
+ },
+ {
+  "id": "mlt-x-04",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Combien de jours de congé l'Agence accorde-t-elle pour accomplir le pèlerinage ?",
+  "expect": [
+   "21 يوما"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "why": "Question FR sémantique ; tableau des congés exceptionnels en arabe."
+ },
+ {
+  "id": "mlt-x-05",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Quelles pièces de rechange stratégiques l'entreprise jordanienne a-t-elle préparées pour les RTU ?",
+  "expect": [
+   "4 وحدات RTU احتياطية"
+  ],
+  "docs": [
+   "ar10"
+  ],
+  "why": "Question FR ; troisième courriel arabe."
+ },
+ {
+  "id": "mlt-x-06",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Quel est le taux de la commission d'engagement sur les montants non décaissés du prêt du Fonds Oasis ?",
+  "expect": [
+   "0.5% سنويا"
+  ],
+  "docs": [
+   "ar07"
+  ],
+  "why": "Question FR ; lettre arabe (PDF)."
+ },
+ {
+  "id": "mlt-x-07",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Quel était l'avancement physique réel des travaux du réservoir de Tamazirt fin septembre 2026 ?",
+  "expect": [
+   "ما مقداره ٤٢٪"
+  ],
+  "docs": [
+   "ar09"
+  ],
+  "why": "Question FR ; rapport arabe en chiffres indo-arabes."
+ },
+ {
+  "id": "mlt-x-08",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Quel est le numéro de téléphone du chargé de projet du Fonds Oasis ?",
+  "expect": [
+   "+968 24 55 01 93"
+  ],
+  "docs": [
+   "ar07"
+  ],
+  "why": "Question FR ; lettre arabe du Fonds."
+ },
+ {
+  "id": "mlt-x-09",
+  "cat": "crosslingual",
+  "lang": "fr",
+  "q": "Qui a établi la facture de Sahelis Membranes et quelle est sa fonction ?",
+  "expect": [
+   "Mark D. Ellison, Chief Financial Officer"
+  ],
+  "docs": [
+   "en03"
+  ],
+  "why": "Question FR ; bas de la facture anglaise."
+ },
+ {
+  "id": "mlt-x-10",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "How long is the Oasis Development Fund loan, and how much of that period is a grace period?",
+  "expect": [
+   "5 سنوات فترة سماح"
+  ],
+  "docs": [
+   "ar07"
+  ],
+  "why": "English question; Arabic letter (PDF)."
+ },
+ {
+  "id": "mlt-x-11",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "What is the overall cap on late-completion penalties in the Arabic reservoir contract?",
+  "expect": [
+   "8% من هذا المبلغ"
+  ],
+  "docs": [
+   "ar01"
+  ],
+  "why": "English question; article 7 of the Arabic contract."
+ },
+ {
+  "id": "mlt-x-12",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "How many workers were on the Tamazirt reservoir site on average in September 2026?",
+  "expect": [
+   "١٢٦ عاملا"
+  ],
+  "docs": [
+   "ar09"
+  ],
+  "why": "English question; Arabic report (Arabic-Indic digits)."
+ },
+ {
+  "id": "mlt-x-13",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "In which business complex is Blue Rose's Amman office located?",
+  "expect": [
+   "مجمع الياسمين التجاري"
+  ],
+  "docs": [
+   "ar06"
+  ],
+  "why": "English question; header of the Arabic invoice."
+ },
+ {
+  "id": "mlt-x-14",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "What ceiling did the steering committee approve for the variation needed because of the rock at PS-3?",
+  "expect": [
+   "320.000 جنيه إسترليني"
+  ],
+  "docs": [
+   "ar05"
+  ],
+  "why": "English semantic question; item 3 of the Arabic minutes."
+ },
+ {
+  "id": "mlt-x-15",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "What is the social security (CNSS) membership number of Atlas Grands Travaux?",
+  "expect": [
+   "7741209"
+  ],
+  "docs": [
+   "ar08"
+  ],
+  "why": "English question; Arabic bank-details form."
+ },
+ {
+  "id": "mlt-x-16",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "What premium is paid for overtime worked at night at ZRWA?",
+  "expect": [
+   "50% ليلا"
+  ],
+  "docs": [
+   "ar03"
+  ],
+  "why": "English question; HR policy section 2."
+ },
+ {
+  "id": "mlt-x-17",
+  "cat": "crosslingual",
+  "lang": "en",
+  "q": "When is the next meeting of the programme steering committee?",
+  "expect": [
+   "14 أكتوبر 2026"
+  ],
+  "docs": [
+   "ar05"
+  ],
+  "why": "English question; end of the Arabic minutes."
+ },
+ {
+  "id": "mlt-x-18",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "كم يوما تبقى العروض صالحة في طلب العروض الخاص بمحطتي الضخ بعين الفردوس؟",
+  "expect": [
+   "120 days"
+  ],
+  "docs": [
+   "en01"
+  ],
+  "why": "سؤال عربي؛ وثيقة طلب العروض بالإنجليزية."
+ },
+ {
+  "id": "mlt-x-19",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "ما هو مبلغ التسبيق في عقد محطتي الضخ مع شركة نورثويند؟",
+  "expect": [
+   "£730,537.50"
+  ],
+  "docs": [
+   "en02"
+  ],
+  "why": "سؤال عربي؛ البند 5 من العقد الإنجليزي."
+ },
+ {
+  "id": "mlt-x-20",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "ما هي سعة خزان مكافحة المطرقة المائية الإضافي المطلوب في الأمر بالتغيير رقم 2؟",
+  "expect": [
+   "surge vessel of 10 m³"
+  ],
+  "docs": [
+   "en10"
+  ],
+  "why": "سؤال عربي دلالي (المطرقة المائية = surge)؛ رسالة الأمر بالتغيير بالإنجليزية."
+ },
+ {
+  "id": "mlt-x-21",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "وفق أي معيار تُختبر المضخات في المصنع؟",
+  "expect": [
+   "ISO 9906 Grade 1B"
+  ],
+  "docs": [
+   "en07"
+  ],
+  "why": "سؤال عربي؛ البند 2.8 من المواصفة التقنية."
+ },
+ {
+  "id": "mlt-x-22",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "كم تدوم فترة التحضير المدرجة ضمن أجل تنفيذ أشغال الخزان في دفتر الشروط الخاصة؟",
+  "expect": [
+   "période de préparation de trente (30) jours"
+  ],
+  "docs": [
+   "fr01"
+  ],
+  "why": "سؤال عربي؛ المادة 3 من دفتر الشروط بالفرنسية."
+ },
+ {
+  "id": "mlt-x-23",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "كم بلغ عرض مجموعة Tensift Pompes في جلسة فتح الأظرفة؟",
+  "expect": [
+   "57 890 000,00"
+  ],
+  "docs": [
+   "fr04"
+  ],
+  "why": "سؤال عربي؛ محضر فتح الأظرفة بالفرنسية."
+ },
+ {
+  "id": "mlt-x-24",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "كم تبلغ الضريبة على القيمة المضافة في أمر الشراء PO-ZR-2026-0533؟",
+  "expect": [
+   "244 360,00"
+  ],
+  "docs": [
+   "fr03"
+  ],
+  "why": "سؤال عربي؛ بون الطلب بالفرنسية."
+ },
+ {
+  "id": "mlt-x-25",
+  "cat": "crosslingual",
+  "lang": "ar",
+  "q": "ما هو مستوى كريم المنصوري في اللغة الإنجليزية؟",
+  "expect": [
+   "intermédiaire (niveau B1)"
+  ],
+  "docs": [
+   "fr02"
+  ],
+  "why": "سؤال عربي؛ السيرة الذاتية بالفرنسية (PDF)."
+ }
+]
