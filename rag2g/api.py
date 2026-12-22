@@ -394,6 +394,11 @@ def recall(collection: str, agent: str, query: str = "", key: str | None = None,
                         key=key, history=history, limit=limit)
 
 
+@app.get("/v1/collections/{collection}/memory/snapshot")
+def memory_snapshot(collection: str, agent: str, max_chars: int = 2200, t: str = Depends(tenant)):
+    return _memory_call(_col(t, collection).memory.snapshot, agent=agent, max_chars=max_chars)
+
+
 @app.delete("/v1/collections/{collection}/memory")
 def forget(collection: str, agent: str, key: str, t: str = Depends(tenant)):
     return {"deleted": _memory_call(_col(t, collection).memory.forget, agent=agent, key=key)}
@@ -405,11 +410,12 @@ class QueryBody(BaseModel):
     collection: str
     query: str = Field(min_length=1, max_length=4000)
     topK: int = Field(5, ge=1, le=50)
-    mode: str | None = Field(None, pattern="^(graph|hybrid|bm25|dense)$")
+    mode: str | None = Field(None, pattern="^(graph|lexical_graph|hybrid|bm25|dense)$")
     maxContextChars: int = Field(6000, ge=500, le=100_000)
     maxPerDoc: int = Field(3, ge=0, le=50)
     answerBoost: float = Field(0.0, ge=0, le=1)
     adaptive: bool = False
+    compact: bool = False
     verify: bool = False
     # other phrasings or translations of the question (e.g. from the agent's LLM): all are searched
     altQueries: list[str] = Field(default_factory=list, max_length=4)
@@ -427,6 +433,7 @@ def query(body: QueryBody, t: str = Depends(tenant)):
                                         max_per_doc=body.maxPerDoc,
                                         answer_boost=body.answerBoost,
                                         adaptive=body.adaptive,
+                                        compact=body.compact,
                                         verify=body.verify,
                                         alt_queries=[x[:4000] for x in body.altQueries],
                                         files=[x[:200] for x in body.files]))

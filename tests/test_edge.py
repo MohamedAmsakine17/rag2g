@@ -44,6 +44,73 @@ class EdgeTests(unittest.TestCase):
         self.addCleanup(eng.close)
         return eng
 
+    def test_fold_and_field_shortcuts_preserve_results(self):
+        import unicodedata
+        from rag2g.text import fold, _FOLD
+        from rag2g.extract import extract_regex
+        for s in ("ABC xyz", "Café ÀÓ١٢", "الْأَسْعَارُ", "\u212b\u0130\u1e69\u035c",
+                  "Ἑλλάς 日本語 ۱۲۳", "ΟΣ Σ", "ﬁ ﬂ \u2001 \ufefb", "a\u0640\u0650"):
+            old = unicodedata.normalize("NFKD", s.translate(_FOLD).lower())
+            self.assertEqual(fold(s), "".join(c for c in old if not unicodedata.combining(c)).translate(_FOLD))
+        text = "a@example.org ZZ12 3456 7890 1234 25/02/2026 +1 202 555 0100 USD 2,000"
+        for field in ("email", "telephone", "date", "iban", "montant"):
+            self.assertEqual([e for e in extract_regex(text) if e.type == field],
+                             [e for e in extract_regex(text, through=field) if e.type == field])
+
+    def test_query_cache_revision_and_isolation(self):
+        encoder = Encoder()
+        e = self.engine(encoder, query_cache_kb=32)
+        for tenant in ("a", "b"):
+            e.ingest(tenant, "manual", "valve.txt", b"Valve replacement every 5 months.")
+        q = "When is valve replacement?"
+        opts = QueryOptions(mode="hybrid", adaptive=True)
+        def read(t="a", options=opts):
+            return e.query(t, "manual", q, options)
+        with patch.object(encoder, "embed_query", wraps=encoder.embed_query) as embed:
+            first = read()
+            self.assertTrue(read()["cache_hit"])
+            embed.assert_called_once_with(q)
+        self.assertFalse(first["cache_hit"])
+        first["chunks"][0]["text"] = "mutated"
+        again = read()
+        self.assertTrue(again["cache_hit"])
+        self.assertIn("5 months", again["chunks"][0]["text"])
+        self.assertFalse(read("b")["cache_hit"])
+        self.assertFalse(read(options=QueryOptions(mode="hybrid", adaptive=True, verify=True))["cache_hit"])
+        self.assertFalse(read(options=QueryOptions(files=["other.txt"]))["chunks"])
+        writer = self.engine(Encoder())
+        writer.ingest("a", "manual", "valve.txt", b"Valve replacement every 3 months.")
+        updated = read()
+        self.assertFalse(updated["cache_hit"])
+        self.assertIn("3 months", updated["context"])
+        col = e.collection("a", "manual")
+        col.cache_query(b"stale", col.data_version()-1, updated, 32768)
+        self.assertIsNone(col.cached_query(b"stale")[1])
+        for i in range(160):
+            col.cache_query(str(i).encode(), col.data_version(), updated, 32768)
+        self.assertLessEqual(col._answer_bytes, 32768)
+        self.assertLessEqual(len(col._answers), 128)
+        self.assertFalse(read()["cache_hit"])
+        col.delete_document(updated["chunks"][0]["doc_key"])
+        self.assertFalse(read()["chunks"])
+
+    def test_compact_context_verbatim_and_verified(self):
+        e = self.engine()
+        text = ("Overview of the plant. " * 12 + "Valve replacement after 3 months.\n" +
+                "Inspection details. " * 15)
+        e.ingest("a", "docs", "schedule.txt", text.encode())
+        def run(compact, verify=False):
+            return e.query("a", "docs", "Valve replacement", QueryOptions(
+                mode="bm25", max_context_chars=190, compact=compact, verify=verify))
+        r = run(True)
+        self.assertLessEqual(len(r["context"]), 190)
+        self.assertIn("3 months", r["context"])
+        for i in r["context_ranks"]:
+            c = r["chunks"][i-1]
+            a, b = c["context_span"]
+            self.assertIn(c["text"][a:b], r["context"])
+        self.assertEqual(run(True, True)["context"], run(False, True)["context"])
+
     def test_memory_restart_scope_revision_and_expiry(self):
         from rag2g.memory import RevisionConflict
         eng = self.engine()
@@ -73,6 +140,168 @@ class EdgeTests(unittest.TestCase):
         self.assertFalse(mem.recall("robot", key="home", history=True))
         self.assertEqual(mem.forget("robot", episode["key"]), 1)
         self.assertFalse(mem.recall("robot", "الروبوت"))
+
+    def test_bounded_session_memory(self):
+        mem = self.engine().collection("blue", "docs").memory
+        mem.remember("robot", "North", "owner", "home")
+        for _ in range(2):
+            mem.remember("robot", "وصول\n\"ready\"", "sensor")
+        mem.remember("robot", "X"*5000, "reader")
+        mem.remember("other", "private", "owner", "home")
+        with patch("rag2g.memory.time.time", return_value=1):
+            mem.remember("robot", "expired", "owner", "old", ttl=2)
+        frozen = mem.snapshot("robot", 512)
+        self.assertLessEqual(frozen["chars"], 512)
+        self.assertEqual(frozen["chars"], len(frozen["context"]))
+        self.assertTrue(frozen["limited"])
+        self.assertEqual(frozen["count"], 2)
+        mem.remember("robot", "West", "owner", "home")
+        self.assertEqual([r["value"] for r in json.loads(frozen["context"])], ["North", "وصول\n\"ready\""])
+        self.assertEqual(json.loads(mem.snapshot("robot")["context"])[0]["value"], "West")
+        self.assertEqual(mem.snapshot("robot", 2)["context"], "[]")
+        with self.assertRaises(ValueError):
+            mem.snapshot("robot", 0)
+        self.assertEqual(len(mem.recall("robot")), 4)
+
+    def test_distinct_windows_and_unchanged_checked_text(self):
+        from dataclasses import replace
+        from rag2g.adaptive import distinct_passages
+        from rag2g.store import ChunkRow
+        parts = {i: ChunkRow(i, "a", "a.txt", i, "", str(i), "text", 1, 1, 6) for i in range(6)}
+        for checked in (False, True):
+            windows = {1: [0, 1, 2], 3: [2, 3, 4]}
+            rows = {**parts, 1: replace(parts[1], text="0\n1\n2"), 3: replace(parts[3], text="2\n3\n4")}
+            chosen = distinct_passages([1, 2, 3, 5], rows, windows, parts, QueryOptions(verify=checked))
+            self.assertEqual(chosen, [1, 3, 5])
+            self.assertEqual(rows[3].text, "2\n3\n4" if checked else "3\n4")
+            self.assertEqual(windows[3], [2, 3, 4] if checked else [3, 4])
+
+    def test_wrong_neighbor_in_checked_results(self):
+        from rag2g.verification import verify
+        from rag2g.store import ChunkRow
+        row = ChunkRow(1, "a", "directory.csv", 0, "", "Mira Shah | unknown\nJoe Day | joe@example.org",
+                       "table", 1, 1)
+        self.assertFalse(verify("What is Mira Shah's email?", [1], {1: row}, lambda: None)[0])
+        row.text = "Mira Shah | mira@example.org\nJoe Day | joe@example.org"
+        self.assertTrue(verify("What is Mira Shah's email?", [1], {1: row}, lambda: None)[0])
+        row.text = "AX-12 | unknown\nBZ-91 | 70 V"
+        self.assertFalse(verify("What voltage for AX-12?", [1], {1: row}, lambda: None)[0])
+
+    def test_multilingual_numbered_source_and_contact(self):
+        from rag2g.verification import _labels, _normalize, _index_constraint, verify
+        from rag2g.store import ChunkRow
+        self.assertEqual(_index_constraint(_normalize("ما هي قيمة الحصة رقم ٣؟")), ("lot", "3"))
+        self.assertIn(("lot", "3"), _labels(_normalize("Lot n° 3")))
+        self.assertEqual(_index_constraint(_normalize("السعر للحصة ٥")), ("lot", "5"))
+        source = ChunkRow(2, "award", "notes.txt", 0, "", "الحصة رقم ٥ | Atlas Industries", "text", 1, 1)
+        target = ChunkRow(1, "book", "book.csv", 0, "", "Atlas Industries | sales@example.org", "table", 1, 1)
+        links = {1: [(source, "Atlas Industries", {"lot", "supplier"})]}
+        ids, _ = verify("What is the email for the supplier of lot 1?", [1], {1: target},
+                        lambda: None, links=links)
+        self.assertFalse(ids)
+        from dataclasses import replace
+        mixed = replace(source, text="Lot 1 | Other supplier\nLot 5 | Atlas Industries")
+        links[1][0] = (mixed, "Atlas Industries", {"lot", "supplier"})
+        for lot, expected in ((1, []), (5, [1])):
+            ids, _ = verify(f"What is the email for the supplier of lot {lot}?", [1], {1: target},
+                            lambda: None, links=links)
+            self.assertEqual(ids, expected)
+
+    def test_assignment_links_and_conflicts(self):
+        from rag2g.store import ChunkRow
+        from rag2g.table_links import table_contact
+
+        def resolve(q, assignment, contacts, approval=""):
+            rows = {i: ChunkRow(i, str(i), str(i)+".csv", 0, "", text, "table", 1, 1)
+                    for i, text in enumerate([assignment, contacts, approval], 1)}
+            return table_contact(q, [2], rows, lambda: None)
+
+        q = "What is the email of the project director for department 7?"
+        assignment = "Department | Organization\n7 | Vale Works\n8 | Moon Works"
+        contacts = ("Moon Works | Project Director | other@example.org\n"
+                    "Vale Works | Project Director | correct@example.org")
+        ids, info = resolve(q, assignment, contacts)
+        self.assertEqual(ids, [2])
+        self.assertNotIn("other@", info["sources"][2]["contact_line"])
+        self.assertEqual(resolve(q, assignment, contacts + "\n" + contacts)[0], [2])
+        self.assertFalse(resolve(q, assignment + "\n7 | Moon Works", contacts)[0])
+        self.assertFalse(resolve(q, assignment, contacts.replace("Vale", "New Vale"))[0])
+        self.assertFalse(resolve(q, assignment, contacts + "\nVale Works | Project Director | b@example.org")[0])
+        q = "What is the email of the subcontractor for heating systems on lot 7?"
+        assignment = assignment.replace("Department", "Lot")
+        decision = "Main contractor | Subcontractor | Scope | Decision\nVale Works | Moon Works | heating systems | approved"
+        ids, info = resolve(q, assignment, contacts, decision)
+        self.assertEqual(ids, [2])
+        self.assertEqual(info["sources"][2]["additional"][0]["chunk_id"], 3)
+        for bad in (decision.replace("approved", "rejected"), decision.replace("heating", "cooling"),
+                    decision.replace("Vale Works", "New Vale Works")):
+            self.assertFalse(resolve(q, assignment, contacts, bad)[0])
+
+    def test_assignment_context_budget(self):
+        e = self.engine(Encoder())
+        e.ingest("a", "work", "projects.csv", b"Project,Company\n3,Blue Motors\n4,North Labs\n")
+        e.ingest("a", "work", "people.csv", b"Company,Role,Email\nBlue Motors,Project Director,team@example.org\nNorth Labs,Project Director,other@example.org\n")
+        q = "What is the email of the project director for project 3?"
+        for budget in (80, 2000):
+            result = e.query("a", "work", q, QueryOptions(mode="hybrid", adaptive=True, verify=True,
+                                                         max_context_chars=budget))
+            self.assertEqual(result["verification"]["reason"], "linked_table_rows")
+            self.assertNotIn("other@", result["chunks"][0]["text"])
+            if budget == 80:
+                self.assertFalse(result["context"])
+            else:
+                self.assertIn("projects.csv", result["context"])
+                self.assertIn("team@example.org", result["context"])
+
+    def test_duration_table_scoped_to_opening_identifier(self):
+        from dataclasses import replace
+        from unittest.mock import Mock
+        from rag2g.adaptive import passage_windows
+        from rag2g.store import ChunkRow
+        from rag2g.verification import verify
+        col = Mock()
+        intro = ChunkRow(1, "guide", "guide.pdf", 0, "Guide > Policy AB-42", "Guidance", "text", 1, 1)
+        table = ChunkRow(2, "guide", "guide.pdf", 1, "", "Device | Interval\nAir filters | 3 months\n"
+                         "Fluid pumps | 2 months", "table", 1, 1)
+        query = "What is the interval for air filters under policy AB-42?"
+        def check(title, data):
+            col.doc_chunks.return_value = [title, data]
+            rows = {2: data}
+            passage_windows(col, [2], rows, query, lambda: None, True)
+            return verify(query, [2], rows, lambda: None)[0], rows[2].text
+        ids, text = check(intro, table)
+        self.assertEqual(ids, [2])
+        self.assertIn("3 months", text)
+        self.assertNotIn("2 months", text)
+        self.assertFalse(check(replace(intro, page_start=2, page_end=2), table)[0])
+        self.assertFalse(check(replace(intro, context="Policy CD-88"), table)[0])
+        self.assertFalse(check(intro, replace(table, text=table.text + "\nAir filters | 1 month"))[0])
+        self.assertFalse(check(intro, replace(table, text="Fluid pumps | 2 months"))[0])
+
+    def test_wrapped_identifier_and_duration_components(self):
+        from rag2g.verification import _values, _duration_values, _field, _normalize
+        for question in ("What percentage of orders arrive by phone?", "Quelle part du prix est fixe ?"):
+            self.assertEqual(_field(question, _normalize(question)), "percentage")
+        self.assertEqual(_values("montant", "Travel allowance of XYZ 120"), ["XYZ 120"])
+        wrapped = "IBAN ZZ12 3400 5600\n7800 1200 9900"
+        self.assertEqual(_values("iban", wrapped), ["ZZ12 3400 5600 7800 1200 9900"])
+        self.assertFalse(_values("iban", wrapped.replace("IBAN ", "")))
+        q = "how long is the grace period"
+        for text, count in (("12 months, including a grace period of 2 months", 1),
+                            ("Grace period 12 months or 2 months", 2)):
+            self.assertEqual(len(_duration_values(q, text, _values("duration", text))), count)
+
+    def test_context_budget_and_complete_checked_sources(self):
+        from rag2g.engine import _pack_context
+        ctx, chunks = [], [{}, {}, {}]
+        blocks = ["first", "extended window", "last"]
+        ranks = _pack_context(ctx, blocks[:], {2: "core"}, 17, False, chunks)
+        self.assertEqual(ranks, [1, 2, 3])
+        self.assertEqual("\n\n".join(ctx), "first\n\ncore\n\nlast")
+        self.assertTrue(chunks[1]["context_anchor_only"])
+        ctx = []
+        self.assertEqual(_pack_context(ctx, blocks[:], {2: "core"}, 17, True, [{}, {}, {}]), [1, 3])
+        self.assertEqual(ctx, ["first", "last"])
 
     def test_arabic_layout_and_retry_fallback(self):
         from rag2g import ocr
@@ -286,6 +515,34 @@ class EdgeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scores("gateway", value)
 
+    def test_lexical_graph_no_embeddings_and_scope(self):
+        enc = Encoder()
+        e = self.engine(enc)
+        for name in ("East", "West"):
+            e.ingest("a", "docs", name + ".txt", f"{name} depot. Pump XR-123 repair crew.".encode())
+        opts = QueryOptions(mode="lexical_graph", adaptive=True, files=["East*"])
+        with patch.object(enc, "embed_query", side_effect=AssertionError("unexpected inference")):
+            result = e.query("a", "docs", "Pump XR-123", opts)
+        self.assertTrue(result["chunks"])
+        self.assertTrue(all(c["doc_name"] == "East.txt" for c in result["chunks"]))
+        self.assertTrue(any("graph" in c["signals"] for c in result["chunks"]))
+        self.assertNotIn("calibration", result)
+        self.assertNotIn("West", result["context"])
+        with self.assertRaisesRegex(ValueError, "graph node budget"):
+            self.engine(Encoder(), max_graph_nodes=1).query("a", "docs", "Pump", opts)
+
+    def test_compiled_concepts_match_source(self):
+        from rag2g import concepts
+        expected = concepts._compile_lexicon()
+        concepts._lexicon.cache_clear()
+        self.addCleanup(concepts._lexicon.cache_clear)
+        self.assertEqual(concepts._lexicon(), expected)
+        concepts._lexicon.cache_clear()
+        with (patch.object(concepts, "_lexicon_tag", return_value="incompatible"),
+              patch.object(concepts, "_compile_lexicon", return_value=expected) as rebuild):
+            self.assertEqual(concepts._lexicon(), expected)
+            rebuild.assert_called_once()
+
     def test_lexical_cold_start(self):
         script = """
 import sys
@@ -295,6 +552,9 @@ assert e.ingest('a','docs','spec.txt',b'Gateway port 8080').status == 'indexed'
 r = e.query('a','docs','Gateway port', QueryOptions(mode='bm25', adaptive=True, verify=True))
 assert r['mode']=='bm25' and '8080' in r['context']
 assert not {'numpy','sqlite_vec','onnxruntime','tokenizers','scipy','spacy'}.intersection(sys.modules)
+r = e.query('a','docs','Gateway port', QueryOptions(mode='lexical_graph', adaptive=True, verify=True))
+assert r['mode']=='lexical_graph' and '8080' in r['context']
+assert not {'sqlite_vec','onnxruntime','tokenizers','spacy'}.intersection(sys.modules)
 e.close()
 """
         subprocess.run([sys.executable, "-B", "-c", script, str(self.root)], check=True,
@@ -430,6 +690,9 @@ e.close()
             self.assertEqual(asyncio.run(request("POST", path, writer, body=body))[0], 200)
             self.assertEqual(asyncio.run(request("POST", path, writer, body=body))[0], 409)
             self.assertIn(b"west", asyncio.run(request("GET", path, params=b"agent=r"))[1])
+            status, data = asyncio.run(request("GET", path+"/snapshot", params=b"agent=r"))
+            self.assertEqual(status, 200)
+            self.assertIn("west", json.loads(data)["context"])
             self.assertEqual(asyncio.run(request("DELETE", path, writer, params=b"agent=r&key=dock"))[0], 200)
             self.assertEqual(asyncio.run(request("POST", "/v1/query", tenant="red"))[0], 403)
             self.assertEqual(asyncio.run(request("GET", "/v1/collections", token="invalid"))[0], 401)
@@ -460,6 +723,7 @@ e.close()
             server.t_remember(dict(agent="r", source="user", value="docked"))
             self.assertIn("docked", server.t_recall(dict(agent="r"))[0])
             os.environ["RAG_MCP_READ_ONLY"] = "1"
+            self.assertIn("docked", server.t_memory_snapshot(dict(agent="r"))[0])
             with self.assertRaises(ToolError):
                 server.t_remember(dict(agent="r", source="user", value="docked"))
             with self.assertRaises(ToolError):

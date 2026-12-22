@@ -7,6 +7,7 @@ data/
 !/rag2g/data/
 /rag2g/data/*
 !/rag2g/data/org_lexicon.tsv
+!/rag2g/data/org_lexicon.tsv.gz
 models/
 __pycache__/
 *.pyc

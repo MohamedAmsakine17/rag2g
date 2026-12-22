@@ -49,7 +49,7 @@ packages = ["rag2g"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-rag2g = ["web/*.html", "data/*.tsv"]
+rag2g = ["web/*.html", "data/*.tsv", "data/*.tsv.gz"]
 
 [tool.setuptools.dynamic]
 version = { attr = "rag2g.__version__" }

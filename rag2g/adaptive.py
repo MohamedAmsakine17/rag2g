@@ -28,13 +28,58 @@ def _identifiers(text):
             any(c.isdigit() for c in v) and any(c.isalpha() for c in v)}
 
 
-def passage_windows(col, ids, rows, query, check_budget, verified):
+def _duration_tables(col, ids, rows, q, codes, check_budget):
+    """Cite an opening policy or agreement with a specifically named table entry."""
+    from .verification import _codes, _normalize
+    windows = {}
+    if len(codes) != 1:
+        return windows
+    for cid in ids:
+        check_budget()
+        row = rows[cid]
+        if row.kind != "table" or row.ordinal not in (1, 2) or len(row.text) > 1500:
+            continue
+        before = sorted((r for r in col.doc_chunks(around=cid, before=2, after=0)
+                         if r.ordinal < row.ordinal and r.doc_key == row.doc_key
+                         and (r.page_start, r.page_end) == (row.page_start, row.page_end)
+                         and r.kind == "text"), key=lambda r: r.ordinal)
+        if [r.ordinal for r in before] != list(range(row.ordinal)):
+            continue
+        title = before[0].context.partition(" > ")[2]
+        intro = title + "\n" + before[0].text
+        if len(intro) > 640 or _codes(_normalize(intro)) != codes:
+            continue
+        def identifiers(part):
+            body = _normalize(part.text + " " + part.context.partition(" > ")[2])
+            # An ordinal in prose (e.g. "60th day") is not a second policy.
+            return _codes(re.sub(r"\b\d+(?:st|nd|rd|th)(?=\s+(?:day|month|year)\b)", "", body))
+        if any(identifiers(r) - codes for r in before[1:] + [row]):
+            continue
+        lines = []
+        for line in row.text.splitlines():
+            label, sep, value = line.partition("|")
+            label = _normalize(label).split("(")[0].strip()
+            if not sep or not _DURATION_VALUE.search(value):
+                continue
+            if len(label.split()) >= 2 and re.search(r"(?<!\w)" + re.escape(label) + r"(?!\w)", q):
+                lines.append(line)
+            elif "grace period" in q and "grace period" in _normalize(value):
+                lines.append(line)
+        if lines and len(intro) + sum(len(line)+1 for line in lines) <= 1750:
+            rows[cid] = replace(row, text="\n".join([intro.strip(), *lines]))
+            windows[cid] = [before[0].id, cid]
+    return windows
+
+
+def passage_windows(col, ids, rows, query, check_budget, verified, *, parts=None):
     """Keep a short paragraph with adjacent evidence on the same source page."""
     from .verification import _codes, _field, _normalize
     q = _normalize(query[:1024])
     field = _field(query, q)
+    if verified and field == "duration" and _codes(q):
+        return _duration_tables(col, ids, rows, q, _codes(q), check_budget)
     if verified and (field in ("voltage", "temperature", "percentage", "frame_rate")
-                     or (_codes(q) and field in ("duration", "count"))):
+                     or (_codes(q) and field == "count")):
         return {}
     windows = {}
     emitted = set()
@@ -68,13 +113,77 @@ def passage_windows(col, ids, rows, query, check_budget, verified):
                 continue
             emitted.add(key)
             windows[cid] = list(key)
+            if parts is not None:
+                parts.update((r.id, r) for r in chosen)
             rows[cid] = replace(anchor, text="\n".join(r.text for r in chosen))
     return windows
 
 
+def distinct_passages(ids, rows, windows, parts, opts, support=None):
+    """Keep each piece of a source once. Never trim already checked evidence."""
+    chosen, seen, counts = [], set(), Counter()
+    for cid in ids:
+        row = rows[cid]
+        if opts.max_per_doc and counts[row.doc_key] >= opts.max_per_doc:
+            continue
+        group = windows.get(cid, [cid])
+        if seen.issuperset(group) and not (support and cid in support):
+            continue
+        if not opts.verify and seen.intersection(group):
+            # A covered anchor may still bring new adjacent paragraphs. Only
+            # render a contiguous range that includes the actual ranked anchor.
+            if cid in seen:
+                continue
+            start = end = group.index(cid)
+            while start and group[start-1] not in seen:
+                start -= 1
+            while end + 1 < len(group) and group[end+1] not in seen:
+                end += 1
+            group = group[start:end+1]
+            rows[cid] = replace(row, text="\n".join(parts[i].text for i in group))
+            if len(group) == 1:
+                windows.pop(cid, None)
+            else:
+                windows[cid] = group
+        chosen.append(cid)
+        seen.update(group)
+        counts[row.doc_key] += 1
+        if len(chosen) == opts.top_k:
+            break
+    return chosen
+
+
+def rank_windows(query, ids, rows, scores, evidence, ranks, check_budget):
+    """Resolve close scores using value proximity in the actual displayed text."""
+    from .verification import _field, _normalize, _values, _GENERIC, _index_constraint
+    from .text import stem
+    q = _normalize(query[:1024])
+    field = _field(query[:1024], q)
+    if not field and _index_constraint(q):
+        return ids
+    terms = {stem(t) for t in tokens(q)[:64] if 2 < len(t) < 64 and not is_stop(t) and t not in _GENERIC}
+    for cid in ids:
+        check_budget()
+        body = rows[cid].text[:1800]
+        values = _values(field, body)[:6] if field else []
+        near = 0
+        for value in values:
+            pos = body.find(value)
+            if pos >= 0 and terms:
+                fragment = _normalize(body[max(0, pos-100):pos+100])
+                near = max(near, len(terms.intersection(stem(w) for w in tokens(fragment))) / len(terms))
+        dense = ranks.get("dense", {}).get(cid)
+        factor = 1 + (0.2 / (1 + dense) if dense is not None else 0)
+        if values:
+            factor += 0.5 * (1 + near)
+        scores[cid] *= factor
+        evidence.setdefault(cid, {})["window_multiplier"] = round(factor, 3)
+    return sorted(ids, key=lambda cid: -scores[cid])
+
+
 def rerank(query, ids, rows, scores, collection, check_budget, use_type, ranks=None):
     """Apply soft bonuses to authorized candidates. Never remove global matches."""
-    from .verification import _field, _index_constraint, _LABEL, _normalize, _values
+    from .verification import _field, _index_constraint, _labels, _normalize, _values
     q = fold(query[:1024])
     label = _index_constraint(_normalize(query[:1024]))
     field = _field(query[:1024], q) if use_type else None
@@ -116,7 +225,7 @@ def rerank(query, ids, rows, scores, collection, check_budget, use_type, ranks=N
         docs[key].update(matched)
         docs[key].update(terms.intersection(tokens(heading)))
         exact = bool(refs and refs.intersection(_identifiers(body + " " + heading)))
-        labels = _LABEL.findall(_normalize(body + " " + heading)) if label else []
+        labels = _labels(_normalize(body + " " + heading)) if label else []
         numbered = label in labels
         wrong = not numbered and any(item == label[0] for item, _ in labels)
         exact_heading = bool(symbol and re.search(r"(?<![\w.])" + re.escape(symbol) + r"(?![\w.])", heading))
@@ -133,18 +242,8 @@ def rerank(query, ids, rows, scores, collection, check_budget, use_type, ranks=N
         return sum(weights[t] for t in sorted(words)) / total
 
     relevance = {key: coverage(words) for key, words in docs.items()}
-    # Only compare years within a family of otherwise equivalent filenames.
-    families = defaultdict(set)
-    versions = {}
-    for key, name in filenames.items():
-        name = re.sub(r"^[a-z]{1,3}\d+[_ -]+", "", name)
-        year = re.search(r"(?<!\d)(?:19|20)\d{2}(?!\d)", name)
-        if year:
-            family = name[:year.start()] + name[year.end():]
-            families[family].add(year[0])
-            versions[key] = (family, year[0])
-    current = re.search(r"\b(current|currently|latest|en vigueur|actuellement|الحالي|الحالية)\b", q)
-    requested = set(re.findall(r"\b(?:19|20)\d{2}\b", q))
+    from .focus import refine, version_weights
+    editions = version_weights(filenames, q)
     # Only share topical support within small sets of files with a common ID.
     support = {ref: max(relevance[k] for k in members)
                for ref, members in groups.items() if 1 < len(members) <= 8}
@@ -165,12 +264,8 @@ def rerank(query, ids, rows, scores, collection, check_budget, use_type, ranks=N
                  + 0.75 * exact + 1.0 * typed + 0.60 * compact)
         lead = coverage(identities[key])
         bonus += 0.35 * lead + 1.25 * numbered + 2.0 * exact_heading + 0.85 * has_field
-        if key in versions:
-            family, year = versions[key]
-            years = families[family]
-            target = years & requested if requested else ({max(years)} if current else set())
-            if len(years) > 1 and len(target) == 1:
-                bonus += (1 + bonus) * (0.5 if year in target else -0.35)
+        if key in editions:
+            bonus = (1 + bonus) * editions[key] - 1
         if wrong:
             bonus = (1 + bonus) * 0.35 - 1
         if ranks and "dense" in ranks and "bm25" in ranks:
@@ -188,4 +283,5 @@ def rerank(query, ids, rows, scores, collection, check_budget, use_type, ranks=N
                                  numbered_mismatch=wrong, exact_heading=exact_heading, field_match=has_field,
                                  related_support=related > doc, exact_id=exact, answer_type=typed,
                                  compact_source=compact, multiplier=round(1 + bonus, 3))
+    refine(query, ids, rows, scores, evidence, check_budget)
     return evidence

@@ -13,6 +13,7 @@ import logging
 import sqlite3
 import threading
 import time
+from collections import OrderedDict
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
@@ -34,6 +35,7 @@ CREATE TABLE IF NOT EXISTS agent_memory(
   created REAL NOT NULL, expires REAL, active INTEGER NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS memory_current ON agent_memory(agent,key) WHERE active=1;
 CREATE INDEX IF NOT EXISTS memory_history ON agent_memory(agent,key,id);
+CREATE INDEX IF NOT EXISTS memory_snapshot ON agent_memory(agent,kind DESC,id DESC) WHERE active=1;
 CREATE VIRTUAL TABLE IF NOT EXISTS memory_fts USING fts5(key,value);
 CREATE TABLE IF NOT EXISTS documents(
   id INTEGER PRIMARY KEY, doc_key TEXT UNIQUE NOT NULL, name TEXT NOT NULL, sha256 TEXT,
@@ -94,6 +96,9 @@ class Collection:
         self.db = db
         self._db_lock = threading.RLock()
         self._count_cache = (-1, 0)
+        self._answers = OrderedDict()
+        self._answer_bytes = 0
+        self._answer_version = None
         self.has_vectors = bool(dim)
         self.read_only = False
         try:
@@ -164,11 +169,40 @@ class Collection:
         self.db.execute("INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", (k, v))
 
     def _bump_version(self) -> None:
+        self._answers.clear()
+        self._answer_bytes = 0
         v = int(self.get_meta("data_version") or 0) + 1
         self.set_meta("data_version", str(v))
 
     def data_version(self) -> int:
         return int(self.get_meta("data_version") or 0)
+
+    def cached_query(self, key):
+        """Use the persistent document revision, including writes from other processes."""
+        with self._db_lock:
+            version = self.data_version()
+            if version != self._answer_version:
+                self._answers.clear()
+                self._answer_bytes = 0
+                self._answer_version = version
+            payload = self._answers.get(key)
+            if payload is not None:
+                self._answers.move_to_end(key)
+        return version, json.loads(payload) if payload is not None else None
+
+    def cache_query(self, key, version, result, budget):
+        payload = json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode()
+        size = len(key) + len(payload)
+        if size > budget:
+            return
+        with self._db_lock:
+            if version != self.data_version() or key in self._answers:
+                return
+            while self._answer_bytes + size > budget or len(self._answers) >= 128:
+                old, data = self._answers.popitem(last=False)
+                self._answer_bytes -= len(old) + len(data)
+            self._answers[key] = payload
+            self._answer_bytes += size
 
     # ------------------------------------------------------------------ write
     def find_document(self, doc_key: str) -> dict | None:
@@ -409,12 +443,12 @@ class Collection:
         [-before, +after] around chunk id `around`."""
         with self._db_lock:
             if around is not None:
-                r = self.db.execute("SELECT doc_id, ordinal FROM chunks WHERE id=?", (around,)).fetchone()
-                if not r:
-                    return []
-                ids = [x[0] for x in self.db.execute(
-                    "SELECT id FROM chunks WHERE doc_id=? AND ordinal BETWEEN ? AND ? ORDER BY ordinal",
-                    (r[0], r[1] - before, r[1] + after))]
+                return [ChunkRow(*r) for r in self.db.execute(
+                    "SELECT c.id,d.doc_key,d.name,c.ordinal,c.context,c.text,c.kind,"
+                    "c.page_start,c.page_end,d.n_chunks FROM chunks a "
+                    "JOIN chunks c ON c.doc_id=a.doc_id JOIN documents d ON d.id=c.doc_id "
+                    "WHERE a.id=? AND c.ordinal BETWEEN a.ordinal-? AND a.ordinal+? ORDER BY c.ordinal",
+                    (around, before, after))]
             else:
                 ids = [x[0] for x in self.db.execute(
                     "SELECT c.id FROM chunks c JOIN documents d ON d.id=c.doc_id WHERE d.doc_key=? "
@@ -538,11 +572,12 @@ class Collection:
                 self._entity_canon = np.load(gdir / "entity_canon.npy")
             else:
                 g, ids, canon = self._build_graph()
-                g.save(gdir)
-                np.save(gdir / "chunk_ids.npy", ids[0])
-                np.save(gdir / "entity_ids.npy", ids[1])
-                np.save(gdir / "entity_canon.npy", canon)
-                (gdir / "version.txt").write_text(stamp)
+                if not self.read_only:
+                    g.save(gdir)
+                    np.save(gdir / "chunk_ids.npy", ids[0])
+                    np.save(gdir / "entity_ids.npy", ids[1])
+                    np.save(gdir / "entity_canon.npy", canon)
+                    (gdir / "version.txt").write_text(stamp)
                 self._entity_canon = canon
             self._graph, self._graph_ids, self._graph_version = g, ids, version
             # chunk_ids are in (doc, ordinal) order; keep a sorted view for id -> position
@@ -655,6 +690,8 @@ class Collection:
         return g, (chunk_ids, ent_ids), canon
 
     def close(self) -> None:
+        self._answers.clear()
+        self._answer_bytes = 0
         self.db.close()
 
 

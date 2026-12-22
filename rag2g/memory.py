@@ -1,4 +1,5 @@
 """Explicit, collection-local agent records. Only current records enter memory search."""
+import json
 import re
 import time
 import uuid
@@ -54,16 +55,44 @@ class AgentMemory:
             db.execute("INSERT INTO memory_fts(rowid,key,value) VALUES(?,?,?)", (revision, key, value))
         return dict(key=key, revision=revision, kind=kind, expires=expires)
 
+    def snapshot(self, agent, max_chars=2200):
+        """Build an explicit, bounded session snapshot. The caller controls refresh."""
+        if type(max_chars) is not int or not 2 <= max_chars <= 32768:
+            raise ValueError("max_chars must be 2 to 32768")
+        # Scan at most 50 live records plus one for the continuation flag.
+        rows = self._read(agent, limit=51, facts_first=True)
+        seen, records = set(), []
+        used = 2  # JSON brackets
+        limited = len(rows) > 50
+        for row in rows[:50]:
+            if row["kind"] == "episode":
+                identity = (row["source"], row["value"])
+                if identity in seen:
+                    continue
+                seen.add(identity)
+            item = {k: row[k] for k in ("kind", "key", "value", "source", "revision", "created", "expires")}
+            encoded = json.dumps(item, ensure_ascii=False, separators=(",", ":"))
+            size = len(encoded) + bool(records)
+            if used + size > max_chars:
+                limited = True
+                continue
+            records.append(encoded)
+            used += size
+        return dict(context="[" + ",".join(records) + "]", chars=used, count=len(records), limited=limited)
+
     def recall(self, agent, query="", key=None, history=False, limit=10):
-        _valid(agent, 128)
         if type(limit) is not int or not 1 <= limit <= 50:
             raise ValueError("limit must be 1 to 50")
+        return self._read(agent, query, key, history, limit)
+
+    def _read(self, agent, query="", key=None, history=False, limit=10, facts_first=False):
+        _valid(agent, 128)
         if history and (key is None or query):
             raise ValueError("history requires a key and no search terms")
         sql = ("SELECT m.id,m.key,m.kind,m.value,m.source,m.created,m.expires,m.active "
                "FROM agent_memory m ")
         params = [agent, time.time()]
-        order = "m.id DESC"
+        order = "m.kind DESC,m.id DESC" if facts_first else "m.id DESC"
         if query:
             terms = re.findall(r"\w+", _valid(query, 512))[:32]
             if not terms:

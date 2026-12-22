@@ -71,6 +71,9 @@ class OnnxEmbedder:
         cpus = os.cpu_count() or 2
         so.intra_op_num_threads = threads or min(2, cpus)
         so.inter_op_num_threads = 1
+        # Leave the CPU available for graph traversal and the robot controller
+        # once a short inference finishes.
+        so.add_session_config_entry("session.intra_op.allow_spinning", "0")
         so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         self.session = ort.InferenceSession(str(onnx_path), sess_options=so,
                                             providers=["CPUExecutionProvider"])

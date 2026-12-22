@@ -1,5 +1,10 @@
 # rag2g vs. typical local RAG stacks (retrieval only, CPU, 2 GB cap)
 
+See the [shared-passage comparison](SHARED.md) for current measurements
+of LangChain, LlamaIndex, Haystack, Qdrant, Chroma and RAG2G. It isolates
+retrieval from file parsing. The historical end-to-end results below use
+separate parsers, embedding models and chunking policies.
+
 **Question:** on a modest machine, with no GPU and no LLM, which stack finds the right passage, and how much memory does it need?
 
 ## Results: sealed set c6 (scored once, 2026-12-20)

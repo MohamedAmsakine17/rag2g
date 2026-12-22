@@ -15,6 +15,8 @@ _ORDINAL = re.compile(r"\b(first|premier|premiere|second|seconde|deuxieme|third|
 _NUMBERS = {"first": 1, "premier": 1, "premiere": 1, "second": 2, "seconde": 2,
             "deuxieme": 2, "third": 3, "troisieme": 3}
 _LABEL = re.compile(r"\b([a-z]{2,})\s+(?:n[°ºo]?\s*)?(\d+)\b(?![/-])")
+_AR_LABEL = re.compile(r"\b(?:[وبفل]?ال|لل)?(حصه|قسم|فصل|ماده|صفحه)\s+(?:رقم\s*)?(\d+)\b(?![/-])")
+_AR_NOUN = {"حصه": "lot", "قسم": "section", "فصل": "chapter", "ماده": "article", "صفحه": "page"}
 _PERCENT = re.compile(r"\b(?:percentage|percent|pourcentage|نسبه|النسبه)\b|%")
 _TIME = re.compile(r"\b(?:what time|quelle heure|اي ساعه)\b")
 _CLOCK = re.compile(r"\b(?:[01]?\d|2[0-3])\s*(?:h(?:eures?)?\b|:\s*[0-5]\d|am\b|pm\b)", re.I)
@@ -57,18 +59,30 @@ def _names(query):
     return names
 
 
+def _labels(text):
+    """Normalized numbered references may cross languages between query and source."""
+    labels = _LABEL.findall(text)
+    labels.extend(re.findall(r"\b([a-z]{3,})\s+(?:de|du|des)\s+[a-z]{3,}\s+n[ºo]?\s*(\d+)\b(?![/-])", text))
+    labels.extend((_AR_NOUN[word], number) for word, number in _AR_LABEL.findall(text))
+    return labels
+
+
 def _index_constraint(q):
     """Bind an ordinal to its noun, e.g. 'second section' to 'section 2'."""
     match = _ORDINAL.search(q)
     if match and match[2] not in {"verification", "time", "fois", "attempt", "meilleur", "best"}:
         return match[2], str(_NUMBERS[match[1]])
-    for label, number in _LABEL.findall(q):
+    for label, number in _labels(q):
         if len(number) < 4 and not is_stop(label) and label not in {"du", "de", "on", "in", "le", "the"}:
             return label, number
     return None
 
 
 def _field(query, q):
+    # In "what percentage of orders arrive by phone", phone is a channel.
+    if re.search(r"\b(?:(?:what|which) (?:share|percentage|proportion) of|"
+                 r"quel(?:le)? (?:part|pourcentage|proportion) (?:du|de|des)|ما نسبه)\b", q):
+        return "percentage"
     if re.search(r"\b(?:e[- ]?mail|courriel|البريد الالكتروني)\b", q):
         return "email"
     if re.search(r"\b(?:phone|telephone|هاتف|الهاتف|numero de portable)\b", q):
@@ -96,16 +110,21 @@ def _field(query, q):
 
 
 def _values(field, text):
+    if field == "iban":
+        # Join a PDF line wrap only inside an explicitly labelled account,
+        # with complete four-character groups before the break.
+        text = re.sub(r"(\bIBAN[ :]+[A-Z]{2}\d{2}(?: +[A-Z0-9]{4}){1,6})[ \t]*\r?\n[ \t]*"
+                      r"(?=\d{4}\b)", r"\1 ", text)
     if field == "montant":
-        amounts = [e.label for e in extract_regex(text) if e.type == field]
-        if not amounts and re.search(r"(?i)\b(?:fee|price|montant|indemnite|tarif|forfait|prix|cost|total|payable)\b", fold(text)):
+        amounts = [e.label for e in extract_regex(text, through=field) if e.type == field]
+        if not amounts and re.search(r"(?i)\b(?:fee|price|allowance|stipend|montant|indemnite|allocation|tarif|forfait|prix|cost|total|payable)\b", fold(text)):
             # Locally defined currency codes can be absent from the entity lexicon.
             amounts = re.findall(r"\b[A-Z]{3}\s+\d[\d,.]{0,18}\b|\b\d[\d,.]{0,18}\s+[A-Z]{3}\b", text)
         return amounts or re.findall(r"(?:\b(?:USD|EUR|MAD|DH|DHS|AED|DZD|GBP)\b|[$€£])\s*\d[\d ,.]{0,24}"
                                      r"|\d[\d ,.]{0,24}\s*(?:[$€£]|(?:USD|EUR|MAD|DH|DHS|AED|DZD|GBP|درهم|دينار|ريال)ا?\b)", text, re.I)
     if field == "telephone" and re.search(r"\b(?:ext(?:ension)?|poste)\b", text, re.I):
         return re.findall(r"\b(?:ext(?:ension)?|poste)\.?\s*[:#]?\s*\d{2,6}\b", text, re.I) or [
-            e.label for e in extract_regex(text) if e.type == field]
+            e.label for e in extract_regex(text, through=field) if e.type == field]
     if field in _MEASUREMENTS:
         return _MEASUREMENTS[field][1].findall(text)
     if field == "percentage":
@@ -119,13 +138,19 @@ def _values(field, text):
     if field == "count":
         clean = re.sub(r"\+?\d[\d .()-]{6,}\d", " ", text)
         return re.findall(r"\b(?!19\d\d\b|20\d\d\b)\d+\b", clean)
-    return [e.label for e in extract_regex(text) if e.type == field]
+    return [e.label for e in extract_regex(text, through=field) if e.type == field]
 
 
 def _duration_values(query, text, values):
     """Separate a labelled duration from other fields, e.g. experience prerequisites."""
     if len(values) < 2:
         return values
+    if "grace period" in query and len(values) == 2:
+        # A component inside a total term is not an alternative duration.
+        match = re.search(re.escape(values[0]) + r",?\s+including (?:a )?grace period of\s+"
+                          + re.escape(values[1]) + r"\b", text, re.I)
+        if match:
+            return values[1:]
     # Exclude a separately labelled prerequisite only when the requested unit
     # is explicit. An alternative duration in ordinary prose must still conflict.
     if not re.search(r"(?im)^\s*(?:duration|duree)\s*[:|]", fold(text)):
@@ -162,8 +187,16 @@ def _linked_contact(row, links, field, terms, names, codes, constraint):
         words = set(tokens(body))
         if len(identity) < 2 or not identity <= words or not names <= words or not codes <= _codes(body):
             continue
-        if constraint and constraint not in _LABEL.findall(body):
-            continue
+        if constraint:
+            labels = {ref for ref in _labels(body) if ref[0] == constraint[0]}
+            if constraint not in labels:
+                continue
+            if len(labels) > 1 or "|" in body:
+                # A second award may share a table with the requested one.
+                if not any(identity <= set(tokens(line)) and
+                           {ref for ref in _labels(line) if ref[0] == constraint[0]} == {constraint}
+                           for line in body.splitlines()):
+                    continue
         shared = terms & words
         if not shared or max(len(used), len(shared)) < 2:
             continue
@@ -226,7 +259,7 @@ def verify(query, ids, rows, check_budget, ranks=None, leads=None, links=None):
                               any(f.startswith(code + "/") for f in found)) for code in codes
         ):
             continue
-        labels = _LABEL.findall(body + " " + scope)
+        labels = _labels(body + " " + scope)
         if constraint and constraint not in labels and not any(
                 _NUMBERS[ordinal] == int(constraint[1]) and noun == constraint[0]
                 for ordinal, noun in _ORDINAL.findall(body + " " + scope)):
@@ -258,6 +291,13 @@ def verify(query, ids, rows, check_budget, ranks=None, leads=None, links=None):
                 (agreement and field and overlap & all_words)):
             continue
         values = _values(field, row.text) if field else []
+        if field in ("email", "telephone", "iban") and names and "|" in row.text:
+            # A directory heading can identify the file, but a different
+            # person's contact on a neighbouring row is not corroboration.
+            named = [line for line in row.text.splitlines() if "|" in line
+                     and names <= set(tokens(_normalize(line)))]
+            if named or row.kind == "table":
+                values = [v for line in named for v in _values(field, line)]
         if field == "duration":
             values = _duration_values(q, row.text, values)
         if field and not values:
@@ -268,6 +308,11 @@ def verify(query, ids, rows, check_budget, ranks=None, leads=None, links=None):
         if subject and detail and needs_detail and not detail & words:
             continue
         if codes and (field in _MEASUREMENTS or field in ("duration", "percentage", "frame_rate")):
+            if field in _MEASUREMENTS:
+                # Different device families may use entirely different prefixes.
+                devices = {c for c in _codes(body) if any(ch.isalpha() for ch in c)}
+                if devices - codes:
+                    return [], abstain("ambiguous_identifier", len(ids))
             # A value elsewhere in a mixed-device table is unsafe to attribute.
             if any(c not in codes and c.split("-")[0] in subject and "-" in c for c in found):
                 return [], abstain("ambiguous_identifier", len(ids))

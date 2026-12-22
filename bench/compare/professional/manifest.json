@@ -1,0 +1,202 @@
+[
+  {
+    "name": "bk1_BKAM-50 - Avis AOO n°50-AOO-BKAM-2026 Arabe.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\BKAM-50 - Avis AOO n°50-AOO-BKAM-2026 Arabe.pdf",
+    "sha256": "5c59db371054d8025bc09fdc9b4df49b5a2bc5967d1b70f4b9dbdf91957fe01b",
+    "pages": 1,
+    "chunks": 2
+  },
+  {
+    "name": "bk2_BKAM-50 - Avis AOO n°50-AOO-BKAM-2026 Français.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\BKAM-50 - Avis AOO n°50-AOO-BKAM-2026 Français.pdf",
+    "sha256": "cf2d68ce8f7e392057301c16ea4e455c493da72b2d13951130c0c5bf72898c37",
+    "pages": 1,
+    "chunks": 2
+  },
+  {
+    "name": "bk3_BKAM-50 - CPS 50-AOO-BKAM-2026 signé.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\BKAM-50 - CPS 50-AOO-BKAM-2026 signé.pdf",
+    "sha256": "a542f751396a7d16303fe26f3e431b7a23d484f5110df0fc488df754145d83be",
+    "pages": 31,
+    "chunks": 100
+  },
+  {
+    "name": "bk4_BKAM-50 - RC 50-AOO-BKAM- 2026 signé.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\BKAM-50 - RC 50-AOO-BKAM- 2026 signé.pdf",
+    "sha256": "57c06d55c33c22dee1d40af68083bafb50ccb5af706dd490e5bf59222603669a",
+    "pages": 38,
+    "chunks": 109
+  },
+  {
+    "name": "ca1_Budget-2024-annexe1.html",
+    "url": "https://www.budget.canada.ca/2024/report-rapport/anx1-fr.html",
+    "local": null,
+    "sha256": "a141de5056e36fd7c3a41d1949b17d556a787128885d95f87ac5d02fd4dcf814",
+    "pages": 0,
+    "chunks": 151
+  },
+  {
+    "name": "ca2_EEA-2024-annexe1.html",
+    "url": "https://www.budget.canada.ca/update-miseajour/2024/report-rapport/anx1-fr.html",
+    "local": null,
+    "sha256": "a1152acf0b2e5e9643da79adf57b94c91ccd0e8b9061b0e82213e9b60d85cde0",
+    "pages": 0,
+    "chunks": 164
+  },
+  {
+    "name": "ma1_MAECAMRE-05 - ACTE D'ENGAGEMENT.docx",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\MAECAMRE-05 - ACTE D'ENGAGEMENT.docx",
+    "sha256": "8dc50cbcf522a177fe5d15fd6434667527e9c7922358333c72e73278bb58b355",
+    "pages": 0,
+    "chunks": 6
+  },
+  {
+    "name": "ma2_MAECAMRE-05 - Avis AR.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\MAECAMRE-05 - Avis AR.pdf",
+    "sha256": "809b4b636e6d99fe8f2f36c6c5e2f9253f209277830706aa04b4ad62632619e4",
+    "pages": 1,
+    "chunks": 2
+  },
+  {
+    "name": "ma3_MAECAMRE-05 - AVIS FR.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\MAECAMRE-05 - AVIS FR.pdf",
+    "sha256": "2e727dcf4297078bbaca26909e21185b182d3ba9760cc4886cbb58d61cae70db",
+    "pages": 1,
+    "chunks": 2
+  },
+  {
+    "name": "ma4_MAECAMRE-05 - CPS - acquisition de licences et assistance tech_v2.2.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\MAECAMRE-05 - CPS - acquisition de licences et assistance tech_v2.2.pdf",
+    "sha256": "04234e905c9a7d6577eedc616b8d83f2e410cf3b9eaedab20bf143cf09fa5fe0",
+    "pages": 22,
+    "chunks": 73
+  },
+  {
+    "name": "ma5_MAECAMRE-05 - DECLARATION SUR L'HONNEUR.docx",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\MAECAMRE-05 - DECLARATION SUR L'HONNEUR.docx",
+    "sha256": "e159e6c0f5a457242f63a39cedc11c882374842303fa56c0929d46c88ecffe34",
+    "pages": 0,
+    "chunks": 11
+  },
+  {
+    "name": "ma6_MAECAMRE-05 - RC - acquisition de licences et assistance tech_v3.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\MAECAMRE-05 - RC - acquisition de licences et assistance tech_v3.pdf",
+    "sha256": "8999dc3a92735bda283cecdfdedcc5588a461a1dd48030d5bc661f62eabfab47",
+    "pages": 15,
+    "chunks": 55
+  },
+  {
+    "name": "om1_AOO-41 - AVIS AR AOO 41-2026.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\AOO-41 - AVIS AR AOO 41-2026.pdf",
+    "sha256": "6f8e46a02a8419afa504662861d4f59c474817835eeb347f63579126d63dadf8",
+    "pages": 1,
+    "chunks": 4
+  },
+  {
+    "name": "om2_AOO-41 - AVIS FR AOO 41-2026.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\AOO-41 - AVIS FR AOO 41-2026.pdf",
+    "sha256": "5a887e3355e4cb9278579dbaee0f41d0193c19e1decd47ae8bba28a08c33509a",
+    "pages": 1,
+    "chunks": 3
+  },
+  {
+    "name": "om3_AOO-41 - CPS AOO 41-2026.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\AOO-41 - CPS AOO 41-2026.pdf",
+    "sha256": "9cd50cb7ecdcf05e97c0ec1b2b18a3d1fba6a579101f47e8ef0f563fc2c14070",
+    "pages": 11,
+    "chunks": 45
+  },
+  {
+    "name": "om4_AOO-41 - RC AOO 41-2026.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\AOO-41 - RC AOO 41-2026.pdf",
+    "sha256": "709c287a6c78e39593ed93f73c962c024ef2d238dbc0b538f95e0697735b84db",
+    "pages": 15,
+    "chunks": 51
+  },
+  {
+    "name": "tg1_TGR-12 - Avis Arabe AO 12-2026-TGR.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\TGR-12 - Avis Arabe AO 12-2026-TGR.pdf",
+    "sha256": "5d9d7c119b2d54322b2eea4678a90ec689577d0c60456cc6947821c17412ff89",
+    "pages": 1,
+    "chunks": 5
+  },
+  {
+    "name": "tg2_TGR-12 - Avis français AO 12-2026-TGR.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\TGR-12 - Avis français AO 12-2026-TGR.pdf",
+    "sha256": "039b7f10ef6c19a7db557852eea5fbe4a23c58611e1d9f334c95f91c68939eec",
+    "pages": 1,
+    "chunks": 4
+  },
+  {
+    "name": "tg3_TGR-12 - CPS AO 12-2026 SI_ PCE- 3 LOTS.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\TGR-12 - CPS AO 12-2026 SI_ PCE- 3 LOTS.pdf",
+    "sha256": "61b2dfd098592b3f36c24bd833e85ccd5700f17c0e1f77ec35e497c329f76df1",
+    "pages": 35,
+    "chunks": 126
+  },
+  {
+    "name": "tg4_TGR-12 - RC AO 12-2026 SI_ PCE- 3 LOTS.pdf",
+    "url": null,
+    "local": "audit\\ao-maroc\\ready\\TGR-12 - RC AO 12-2026 SI_ PCE- 3 LOTS.pdf",
+    "sha256": "b93959db680c907b4a01952f18086e7d331ede08e5be5b8e9d4c2db0d7bd4580",
+    "pages": 23,
+    "chunks": 90
+  },
+  {
+    "name": "ti1_LM2596.pdf",
+    "url": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
+    "local": null,
+    "sha256": "2eec90879908cf711b84d4f0c5d534c3cd12c576d25254b7019247435af4ab0f",
+    "pages": 47,
+    "chunks": 182
+  },
+  {
+    "name": "ti2_LM2576.pdf",
+    "url": "https://www.ti.com/lit/ds/symlink/lm2576.pdf",
+    "local": null,
+    "sha256": "466f1d30cf36ea1ebf6a5ae25d2e2e061f840c84c65485d120354d3f91b38a8f",
+    "pages": 45,
+    "chunks": 213
+  },
+  {
+    "name": "uk_GHG-2024-v1.1.xlsx",
+    "url": "https://assets.publishing.service.gov.uk/media/6722566a3758e4604742aa1e/ghg-conversion-factors-2024-condensed_set__for_most_users__v1_1.xlsx",
+    "local": null,
+    "sha256": "02287cec3dfc1f3e6bee8871b88339cc1c6bcb9ac6b243f85818e475334bf301",
+    "pages": 0,
+    "chunks": 258
+  },
+  {
+    "name": "us23_i8995-2023.pdf",
+    "url": "https://www.irs.gov/pub/irs-prior/i8995--2023.pdf",
+    "local": null,
+    "sha256": "3dcce5fcf5cb670f190bbee1c75d9fff8e2366bbd9745a36a41fc2a07184a8c8",
+    "pages": 11,
+    "chunks": 52
+  },
+  {
+    "name": "us24_i8995-2024.pdf",
+    "url": "https://www.irs.gov/pub/irs-prior/i8995--2024.pdf",
+    "local": null,
+    "sha256": "fb99c8d2a74b4fcbd7cd6fd085e4733dcb40dfaa167121c5f7a6e69a1a16eb95",
+    "pages": 11,
+    "chunks": 52
+  }
+]

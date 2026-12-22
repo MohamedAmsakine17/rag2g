@@ -48,7 +48,7 @@ _EXACT_ONLY_TYPES = {"reference", "montant", "date", "telephone", "email", "url"
 @dataclass
 class QueryOptions:
     top_k: int = 5
-    mode: str = "graph"                 # graph | hybrid | bm25 | dense
+    mode: str = "graph"                 # graph | lexical_graph | hybrid | bm25 | dense
     candidates: int = 50
     max_context_chars: int = 6000
     w_bm25: float = 1.0
@@ -90,6 +90,7 @@ class QueryOptions:
     answer_boost: float = 0.0           # relative bonus for passages with the requested answer type
     adaptive: bool = False              # bounded query, document and passage evidence
     verify: bool = False                # withhold passages that fail local evidence checks
+    compact: bool = False               # verbatim excerpts for a small agent prompt
 
 
 @dataclass(frozen=True)
@@ -104,10 +105,11 @@ class ResourceLimits:
     max_graph_nodes: int = 0
     query_timeout_ms: int = 0
     max_rerank_chunks: int = 48
+    query_cache_kb: int = 0
 
     def __post_init__(self):
         for f in fields(self):
-            if getattr(self, f.name) < (0 if f.name in ("max_graph_nodes", "query_timeout_ms") else 1):
+            if getattr(self, f.name) < (0 if f.name in ("max_graph_nodes", "query_timeout_ms", "query_cache_kb") else 1):
                 raise ValueError(f"invalid resource limit: {f.name}")
 
     @classmethod
@@ -358,12 +360,12 @@ class RagEngine:
     # ------------------------------------------------------------ query
     def query(self, tenant: str, collection: str, query: str, opts: QueryOptions | None = None) -> dict:
         opts = opts or QueryOptions(mode=self.default_mode)
-        if opts.mode not in ("bm25", "graph", "hybrid", "dense"):
+        if opts.mode not in ("bm25", "graph", "lexical_graph", "hybrid", "dense"):
             raise ValueError("invalid retrieval mode")
         if not 0 <= opts.answer_boost <= 1:
             raise ValueError("answer_boost must be between 0 and 1")
-        if self.embedder is None and opts.mode != "bm25":
-            raise ValueError("lexical-only engine supports bm25 only")
+        if self.embedder is None and opts.mode not in ("bm25", "lexical_graph"):
+            raise ValueError("lexical-only engine supports bm25 and lexical_graph")
         if not 1 <= opts.top_k <= self.limits.max_candidates:
             raise ValueError("top_k outside candidate budget")
         opts = replace(opts, max_context_chars=min(opts.max_context_chars, self.limits.max_context_chars),
@@ -380,9 +382,16 @@ class RagEngine:
             from .verification import abstain, verify
         col = self.collection(tenant, collection, create=False)
         if col is None:
-            return {"query": query, "mode": opts.mode, "chunks": [], "entities": [], "context": "",
+            return {"query": query, "mode": opts.mode, "chunks": [], "entities": [], "context": "", "context_ranks": [],
                     **({"verification": abstain("collection_not_found")} if opts.verify else {}),
                     "took_ms": 0, "error": "collection not found"}
+        if self.limits.query_cache_kb:
+            key = hashlib.sha256(repr((query, opts, self.limits)).encode()).digest()
+            revision, cached = col.cached_query(key)
+            if cached is not None:
+                check_budget()
+                cached.update(cache_hit=True, took_ms=round((time.time() - t0) * 1000, 2))
+                return cached
         C = max(opts.candidates, opts.top_k)
         allowed = None
         if opts.files:                     # filter: search wider, then keep only the matching files
@@ -402,7 +411,7 @@ class RagEngine:
             qv = to_int8(self.embedder.embed_query(query))[0]
             lists["dense"] = [(cid, 1.0 - d) for cid, d in col.search_vec(qv, C)]
         check_budget()
-        if opts.mode in ("graph", "hybrid", "bm25"):
+        if opts.mode in ("graph", "lexical_graph", "hybrid", "bm25"):
             fix = None
             if opts.typo_tolerance:
                 # a correction must be confirmed by the vector search, which is robust to typos
@@ -478,7 +487,8 @@ class RagEngine:
         links = {} if opts.verify and opts.adaptive and allowed is None and not alts else None
 
         check_budget()
-        if opts.mode == "graph":
+        if opts.mode in ("graph", "lexical_graph"):
+            import numpy as np
             self.check_graph_budget(col)
             g = col.graph()
             if g is not None and g[0].n_chunks > 0:
@@ -513,11 +523,18 @@ class RagEngine:
 
         check_budget()
         final = _fuse(lists, weights, opts.fusion)
+        adaptive = opts.adaptive and opts.mode != "dense" and not (_DOCSET.search(query) or _GLOBAL.search(query))
+        if adaptive and self.limits.max_rerank_chunks:
+            from .focus import supplement
+            extra = supplement(query, col, min(C, self.limits.max_rerank_chunks), check_budget)
+            peak = max(final.values(), default=1.)
+            for pos, cid in enumerate(extra):
+                final[cid] = max(final.get(cid, 0.), peak * .65 / (1 + .07 * pos))
         ranks = {name: {cid: r for r, (cid, _) in enumerate(lst)} for name, lst in lists.items()}
         ordered = [cid for cid, _ in sorted(final.items(), key=lambda kv: -kv[1])]
         pool = ordered[: opts.top_k * 4 + 20] if allowed is None else ordered
         rows = col.get_chunks(pool)
-        if opts.answer_boost > 0 and opts.mode in ("hybrid", "graph"):
+        if opts.answer_boost > 0 and opts.mode in ("hybrid", "graph", "lexical_graph"):
             from .adaptive import _DURATION_QUERY, _DURATION_VALUE
             want = answer_types(query)
             duration = _DURATION_QUERY.search(query)
@@ -530,7 +547,7 @@ class RagEngine:
                     final[cid] *= 1 + opts.answer_boost
             pool.sort(key=lambda cid: -final[cid])
         evidence = {}
-        if opts.adaptive and opts.mode != "dense" and not (_DOCSET.search(query) or _GLOBAL.search(query)):
+        if adaptive:
             from .adaptive import rerank
             shortlist = [cid for cid in pool if cid in rows and
                          (allowed is None or rows[cid].doc_key in allowed)]
@@ -557,49 +574,51 @@ class RagEngine:
                 final.setdefault(top_ids[-1], 0.0)
         verification = None
         windows = {}
-        expand = opts.adaptive and opts.mode in ("graph", "hybrid") and evidence
-        if expand:
-            from .adaptive import passage_windows
-            if not opts.verify:
-                windows = passage_windows(col, top_ids[:self.limits.max_rerank_chunks], rows, query, check_budget, False)
+        expand = opts.adaptive and opts.mode in ("graph", "hybrid", "lexical_graph") and bool(evidence)
+        if expand or opts.verify:
+            from .adaptive import distinct_passages, passage_windows
+            candidates = list(top_ids)
+            limit = min(self.limits.max_rerank_chunks, self.limits.max_candidates, max(12, opts.top_k))
+            for cid in pool:
+                if len(candidates) >= limit:
+                    break
+                if cid not in candidates and cid in rows and (allowed is None or rows[cid].doc_key in allowed):
+                    candidates.append(cid)
+            parts = {}
+            linked = None
+            if (opts.verify and expand and links is not None and len(top_ids) <= limit
+                    and len(rows) <= self.limits.max_rerank_chunks):
+                from .table_links import table_contact
+                linked = table_contact(query, candidates, rows, check_budget)
+            if expand and not linked and len(top_ids) <= limit:
+                windows = passage_windows(col, candidates, rows, query, check_budget, opts.verify, parts=parts)
+                if not opts.verify:
+                    top_ids = distinct_passages(candidates, rows, windows, parts, opts)
+                    if not opts.answer_boost:
+                        from .adaptive import rank_windows
+                        top_ids = rank_windows(query, top_ids, rows, final, evidence, ranks, check_budget)
         if opts.verify:
             if len(top_ids) > self.limits.max_rerank_chunks:
                 top_ids, verification = [], abstain("verification_limit")
+            elif linked:
+                top_ids, verification = linked
             else:
-                # Look past near-duplicate hits when checking evidence. Only
-                # authorized candidates can contribute document identity hints.
-                candidates = list(top_ids)
-                limit = min(self.limits.max_rerank_chunks, self.limits.max_candidates, max(12, opts.top_k))
-                for cid in pool:
-                    if len(candidates) >= limit:
-                        break
-                    if cid not in candidates and cid in rows and (allowed is None or rows[cid].doc_key in allowed):
-                        candidates.append(cid)
-                if expand:
-                    windows = passage_windows(col, candidates, rows, query, check_budget, True)
                 leads = col.document_leads(list(dict.fromkeys(rows[i].doc_key for i in candidates)))
                 accepted, verification = verify(query, candidates, rows, check_budget, ranks, leads, links)
-                top_ids, per_doc = [], {}
-                for cid in accepted:
-                    key = rows[cid].doc_key
-                    if opts.max_per_doc and per_doc.get(key, 0) >= opts.max_per_doc:
-                        continue
-                    top_ids.append(cid)
-                    per_doc[key] = per_doc.get(key, 0) + 1
-                    if len(top_ids) == opts.top_k:
-                        break
+                top_ids = distinct_passages(accepted, rows, windows, parts, opts, verification.get("sources"))
             # Do not send unexamined entity, bridge or overview text to an agent.
             matched_entities, bridge_info = [], []
         sources = verification.pop("sources", {}) if verification else {}
         ents_by_chunk = col.chunk_entities(top_ids)
-        out_chunks, ctx_parts = [], []
+        out_chunks, ctx_parts, context_ranks = [], [], []
         budget = max(0, opts.max_context_chars)
         overview = None
-        if not opts.verify and self.embedder is not None and allowed is None and opts.global_intent and _GLOBAL.search(query):
+        if (not opts.verify and opts.mode != "lexical_graph" and self.embedder is not None
+                and allowed is None and opts.global_intent and _GLOBAL.search(query)):
             from .overview import overview_context
             overview = self.overview(tenant, collection)
             ctx_parts.append(overview_context(overview)[:budget])
-        remaining = budget - (len(ctx_parts[0]) if ctx_parts else 0)
+        blocks, anchors = [], {}
         for n, cid in enumerate(top_ids, 1):
             r = rows[cid]
             pages = _pages(r.page_start, r.page_end)
@@ -616,25 +635,35 @@ class RagEngine:
             block = f"{head}\n{r.text}"
             if cid in sources:
                 link = sources[cid]
+                if "additional" in link:
+                    out_chunks[-1]["text"] = link["contact_line"]
+                    # Chunk-level entities may belong to other directory rows.
+                    out_chunks[-1]["entities"] = []
+                    block = f"{head}\n{link['contact_line']}"
                 block += f"\n[{n} via {link['via']}] {link['doc_name']} — chunk {link['chunk_id']}\n{link['text']}"
-            # Rendering is a prefix of the ranking. Never truncate the ranking itself.
-            if remaining > 0:
-                if ctx_parts:
-                    remaining -= 2
-                if (not ctx_parts and not opts.verify) or len(block) <= remaining:
-                    ctx_parts.append(block[:remaining])
-                remaining -= len(block)
+                for extra in link.get("additional", ()):
+                    block += f"\n[{n} via {extra['via']}] {extra['doc_name']} — chunk {extra['chunk_id']}\n{extra['text']}"
+            blocks.append(block)
+            if not opts.verify and cid in windows:
+                anchors[n] = f"{head}\n{parts[cid].text}"
+        if opts.compact and not opts.verify and not ctx_parts:
+            from .compact import excerpts
+            blocks = excerpts(query, out_chunks, min(budget, 2800), check_budget,
+                              {i: parts[cid].text for i, cid in enumerate(top_ids, 1) if cid in windows})
+            anchors = {}
+        context_ranks = _pack_context(ctx_parts, blocks, anchors, budget, opts.verify, out_chunks)
         if allowed is not None:
             # These diagnostics were computed over the entire collection.
             matched_entities, bridge_info = [], []
         calibration = None
         if (out_chunks and opts.mode in ("graph", "hybrid") and self.limits.max_rerank_chunks >= 40
-                and opts == QueryOptions(mode=opts.mode, adaptive=True, verify=opts.verify)):
+                and opts == QueryOptions(mode=opts.mode, adaptive=True, verify=opts.verify, compact=opts.compact)):
             from .calibration import estimate
             calibration = estimate(out_chunks[0]["signals"], opts.mode, opts.verify,
                                    getattr(self.embedder, "fingerprint", None))
         check_budget()
-        return {"query": query, "mode": opts.mode, "chunks": out_chunks,
+        result = {"query": query, "mode": opts.mode, "chunks": out_chunks,
+                "context_ranks": context_ranks,
                 **({"calibration": calibration} if calibration else {}),
                 **({"verification": verification} if opts.verify else {}),
                 **({"overview": overview["topics"]} if overview else {}),
@@ -643,6 +672,11 @@ class RagEngine:
                 # follow them with a second query when one retrieval round is not enough
                 "bridges": bridge_info,
                 "context": "\n\n".join(ctx_parts), "took_ms": round((time.time() - t0) * 1000, 1)}
+        if self.limits.query_cache_kb:
+            result["cache_hit"] = False
+            col.cache_query(key, revision, result, self.limits.query_cache_kb * 1024)
+            check_budget()
+        return result
 
     def check_graph_budget(self, col: Collection):
         if self.limits.max_graph_nodes and col.node_count() > self.limits.max_graph_nodes:
@@ -727,8 +761,14 @@ class RagEngine:
         missing = {t: fs for t, fs in forms.items() if not any(df.get(f) for f in fs)}
         if not missing:
             return out
-        rows = col.get_chunks(confirm)
-        seen_terms = set(" ".join(stem_text(r.context + "\n" + r.text) for r in rows.values()).split())
+        # Most absent words have no plausible correction. Only read and stem
+        # the dense shortlist when a candidate needs confirmation.
+        seen_terms = None
+
+        def confirmed_terms():
+            docs = col.get_chunks(confirm)
+            return {t for r in docs.values()
+                    for t in stem_text(r.context + "\n" + r.text).split()}
         for t, fs in missing.items():
             found: dict[str, int] = {}
             surface = fold(t)
@@ -736,15 +776,21 @@ class RagEngine:
                 if len(f) < 5:
                     continue
                 limit = 2 if len(f) >= 8 else 1
-                for term, n in col.vocab_near(f[:2], 5, len(f) + limit):
-                    if term in found or term not in seen_terms:
+                near = col.vocab_near(f[:2], 5, len(f) + limit)
+                if seen_terms is None and len(near) > 16:
+                    seen_terms = confirmed_terms()
+                for term, n in near:
+                    if term in found or (seen_terms is not None and term not in seen_terms):
                         continue
                     # whole stem within the limit, or the stem against the same-length start of
                     # the misspelt word ("execut" ~ "executoin": the typo kept Snowball from stemming)
                     if edit_distance(f, term, limit) <= limit or (
                             len(term) >= 5 and edit_distance(surface[:len(term)], term, 1) <= 1
                             and len(surface) - len(term) <= 4):
-                        found[term] = n
+                        if seen_terms is None:
+                            seen_terms = confirmed_terms()
+                        if term in seen_terms:
+                            found[term] = n
             if found:
                 out[t] = [w for w, _ in sorted(found.items(), key=lambda kv: -kv[1])[:2]]
         return out
@@ -900,6 +946,44 @@ _GLOBAL = re.compile(r"\b(?:main|key|principal|major)\s+(?:topics?|themes?|subje
 _DOCSET = re.compile(r"\b(?:quel(?:le)?s|tous les|toutes les|liste[rz]?|which|what|list|all|every)\b[^?.\n]{0,40}?"
                      r"\b(?:documents?|fichiers?|pi[eè]ces|files?|papers?)\b|"
                      r"(?:الوثائق|المستندات|الملفات|وثائق|مستندات|ملفات)", re.I)
+
+
+def _pack_context(context, blocks, anchors, budget, verified, chunks):
+    """Make room for complete citations before spending space on nearby text."""
+    remaining = budget - sum(len(s) for s in context)
+    ranks = []
+    # Only compress when it lets all ranked evidence fit. Keep the first
+    # result intact and never split a checked source from its supporting text.
+    if anchors and not verified:
+        excess = sum(map(len, blocks)) + 2 * (len(blocks) - 1 + bool(context)) - remaining
+        shrink = []
+        for rank in sorted(anchors, reverse=True):
+            if excess <= 0 or rank == 1:
+                break
+            excess -= len(blocks[rank-1]) - len(anchors[rank])
+            shrink.append(rank)
+        if excess <= 0:
+            for rank in shrink:
+                blocks[rank-1] = anchors[rank]
+                chunks[rank-1]["context_anchor_only"] = True
+    for rank, block in enumerate(blocks, 1):
+        if not block:
+            continue
+        space = remaining - (2 if context else 0)
+        if space <= 0:
+            break
+        if len(block) > space:
+            if rank in anchors and not verified and len(anchors[rank]) <= space:
+                block = anchors[rank]
+                chunks[rank-1]["context_anchor_only"] = True
+            elif context or verified:
+                continue
+            else:
+                chunks[rank-1]["context_truncated"] = True
+        context.append(block[:space])
+        ranks.append(rank)
+        remaining = space - len(context[-1])
+    return ranks
 
 
 def _reserve_bridge(top_ids, candidates, rows, allowed, opts):

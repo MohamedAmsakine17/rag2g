@@ -43,8 +43,9 @@ def main(argv: list[str] | None = None) -> int:
         if name == "query":
             sp.add_argument("question")
             sp.add_argument("--top-k", type=int, default=5)
-            sp.add_argument("--mode", choices=["graph", "hybrid", "bm25", "dense"])
+            sp.add_argument("--mode", choices=["graph", "lexical_graph", "hybrid", "bm25", "dense"])
             sp.add_argument("--adaptive", action="store_true", help="rerank by document and passage evidence")
+            sp.add_argument("--compact", action="store_true", help="short verbatim agent context for unchecked queries")
             sp.add_argument("--verify", action="store_true", help="withhold passages with insufficient evidence")
             sp.add_argument("--answer-boost", type=float, default=0.0,
                             help="hybrid and graph bonus for passages matching the answer type (0 to 1)")
@@ -74,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from .engine import default_engine
 
-    lexical = a.lexical_only or a.cmd == "stats" or (a.cmd == "query" and a.mode == "bm25")
+    lexical = a.lexical_only or a.cmd == "stats" or (a.cmd == "query" and a.mode in ("bm25", "lexical_graph"))
     eng = default_engine(lexical_only=True if lexical else None)
     try:
         return _run(eng, a)
@@ -110,7 +111,7 @@ def _run(eng, a):
     elif a.cmd == "query":
         r = eng.query(a.tenant, a.collection, a.question,
                       QueryOptions(top_k=a.top_k, mode=a.mode or eng.default_mode,
-                                   adaptive=a.adaptive, verify=a.verify, answer_boost=a.answer_boost,
+                                   adaptive=a.adaptive, verify=a.verify, compact=a.compact, answer_boost=a.answer_boost,
                                    alt_queries=a.alt, files=a.files))
         if a.json:
             # JSON escapes keep redirected output portable across Windows code pages.

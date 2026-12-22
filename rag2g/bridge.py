@@ -95,7 +95,7 @@ def answer_types(question: str) -> set[str]:
     return set()
 
 
-@lru_cache(maxsize=200_000)
+@lru_cache(maxsize=16384)
 def _content_stem(token: str) -> str | None:
     f = fold(token)
     if is_stop(token) or len(f) < 3 or f.isdigit():
@@ -123,7 +123,7 @@ def number_terms(text: str) -> set[str]:
     return {n for n in map(_number, tokens(text)) if n}
 
 
-@lru_cache(maxsize=200_000)
+@lru_cache(maxsize=16384)
 def _forms(token: str) -> tuple[frozenset, frozenset] | None:
     """(full stems, PREFIX-char prefixes) of a word under French AND English rules:
     "chaired" (English) must meet "chairs", which French rules leave as "chaired"."""
@@ -148,17 +148,17 @@ def _q_terms(question: str, exclude: set[str]) -> dict[str, tuple[frozenset, fro
     return out
 
 
-def _match(q_terms: dict, toks: list[str]) -> dict[str, tuple[float, list[tuple[int, float]]]]:
+def _match(q_terms: dict, toks: list[str], prefixes=None) -> dict[str, tuple[float, list[tuple[int, float]]]]:
     """{question stem: (best factor, [(token position, factor)])} on `toks`; factor 1.0 for the
     same stem, PREFIX_W for a shared prefix only."""
     hits: dict[str, tuple[float, list[tuple[int, float]]]] = {}
     for pos, t in enumerate(toks):
         f = _forms(t)
-        if not f:
+        if not f or (prefixes is not None and prefixes.isdisjoint(f[1])):
             continue
         for s, (full, pre) in q_terms.items():
-            if f[1] & pre:
-                fac = 1.0 if f[0] & full else PREFIX_W
+            if not f[1].isdisjoint(pre):
+                fac = PREFIX_W if f[0].isdisjoint(full) else 1.0
                 best, where = hits.get(s, (0.0, []))
                 where.append((pos, fac))
                 hits[s] = (max(best, fac), where)
@@ -208,7 +208,7 @@ _ROLE = {"director", "directeur", "directrice", "general", "generale", "manager"
          "consultant", "consultante", "inspector", "inspecteur", "inspectrice", "superviseur", "supervisor"}
 
 
-@lru_cache(maxsize=50_000)
+@lru_cache(maxsize=1024)
 def _ents(line: str) -> tuple:
     out = []
     for e in extract_regex(line):
@@ -310,13 +310,23 @@ def find_bridges(question: str, q_entity_keys: set[str], top_chunks: list[tuple[
     # of the line that best matches the question in that document ("signé l'AVIS D'ATTRIBUTION
     # DÉFINITIVE", "préparé la PRÉSENTATION DU COMITÉ DE PILOTAGE DE NOVEMBRE 2025")
     doc_best: dict[str, dict[str, tuple[float, list[int]]]] = {}
-    mass_of: dict[str, float] = {}
-    for row, cw in top_chunks:
-        for line in _lines(row.text, row.kind):
-            hits = {s: (f, []) for s, (f, _) in _match(q_terms, tokens(line)).items() if s not in sign}
-            m = sum(idf.get(s, 1.0) * f for s, (f, _) in hits.items())
-            if m > mass_of.get(row.doc_key, 0.0):
-                mass_of[row.doc_key], doc_best[row.doc_key] = m, hits
+    prefixes = frozenset().union(*(pre for _, pre in q_terms.values()))
+
+    def byline_terms(doc_key):
+        # Only a person's signature or byline needs the document-wide pass.
+        if doc_key not in doc_best:
+            best, mass = {}, 0.0
+            for source, _ in top_chunks:
+                if source.doc_key != doc_key:
+                    continue
+                for line in _lines(source.text, source.kind):
+                    matches = _match(q_terms, tokens(line), prefixes)
+                    hits = {s: (f, []) for s, (f, _) in matches.items() if s not in sign}
+                    m = sum(idf.get(s, 1.0) * f for s, (f, _) in hits.items())
+                    if m > mass:
+                        best, mass = hits, m
+            doc_best[doc_key] = best
+        return doc_best[doc_key]
 
     def add(e, score, hit):
         if score > bridges.get(e.key, (0.0,))[0]:
@@ -330,7 +340,7 @@ def find_bridges(question: str, q_entity_keys: set[str], top_chunks: list[tuple[
         for i, line in enumerate(lines):
             text = _wrapped(lines, i, row.kind)
             toks = tokens(text)
-            hits = _match(q_terms, toks)
+            hits = _match(q_terms, toks, prefixes)
             in_sig = i in sig
             if not hits and not in_sig:
                 continue
@@ -345,14 +355,16 @@ def find_bridges(question: str, q_entity_keys: set[str], top_chunks: list[tuple[
                 decay = NEXT_LINE_DECAY
                 ents = [e for e in _ents(lines[i + 1]) if e.key not in q_entity_keys]
                 toks = []
-            folded = [fold(t) for t in toks]
+            if not ents:
+                continue
             far = len(toks) > PROX_MIN or (row.kind == "table" and " | " in text)   # cells side by side
+            folded = [fold(t) for t in toks] if far else []
             for e in ents:
                 eh = dict(hits)
                 if (in_sig or (hits and len(toks) <= BYLINE)) and is_person(e.label):
                     # a signature or a byline ("Prepared by: S. Larbi", "Chair: L. Bensaada")
                     # is about its whole document: the person inherits the words that describe it
-                    for s, v in doc_best.get(row.doc_key, {}).items():
+                    for s, v in byline_terms(row.doc_key).items():
                         eh.setdefault(s, v)
                     if in_sig:
                         for s in sign:
@@ -409,6 +421,8 @@ def rank_hop2(question: str, candidates: dict[int, tuple], rows: dict[int, objec
     typed = {c: bool(want and (chunk_types.get(c, set()) & want)) for c in ids}
     bonus = 1.0 - sum(typed.values()) / len(ids)
     selective = bool(want - NAME_TYPES)
+    through = next(iter(want)) if len(want) == 1 else None
+    question_terms = _q_terms(question, q_entity_words) if any(typed.values()) else {}
     out = []
     for cid in ids:
         bw, used = candidates[cid][:2]
@@ -427,10 +441,10 @@ def rank_hop2(question: str, candidates: dict[int, tuple], rows: dict[int, objec
                 lo, hi = (0, 1) if r.kind == "table" else (-NEAR_LINES, NEAR_LINES + 1)
                 near = " ".join(lines[j] for j in sorted({j for i in at for j in range(max(0, i + lo),
                                                                                          min(i + hi, len(lines)))}))
-                if r.kind == "table" and not {e.type for e in extract_regex(near)} & want:
+                if r.kind == "table" and not {e.type for e in extract_regex(near, through=through)} & want:
                     level = LINE_MISS          # the asked value is in the table, not on the bridge's row
                 u = sum(idf.get(s, 1.0) for s in used) or 1.0
-                terms = {s: v for s, v in _q_terms(question, q_entity_words).items() if s in used}
+                terms = {s: v for s, v in question_terms.items() if s in used}
                 confirm = sum(idf.get(s, 1.0) * f for s, (f, _) in _match(terms, tokens(near)).items()) / u
         score = bw * (1.0 + cover) * (1.0 + bonus * level) * (1.0 + CONFIRM_W * confirm)
         confident = (typed[cid] and selective and level == 1.0) or lex >= MIN_COVER or cover >= MIN_COVER

@@ -43,9 +43,9 @@ def memory() -> dict:
 
 
 def run(system: str, setup: str, corpus: Path, questions: Path, out_dir: Path, index_fn, search_fn,
-        t_start: float) -> None:
+        t_start: float, *, file_names=None) -> None:
     """index_fn(files) -> None; search_fn(question) -> [(path_or_doc_key, text)] best first."""
-    files = sorted(p for p in corpus.iterdir() if p.is_file())
+    files = sorted(p for p in corpus.iterdir() if p.is_file()) if file_names is None else file_names
     qs = json.loads(questions.read_text(encoding="utf-8"))
     t0 = time.time()
     index_fn(files)

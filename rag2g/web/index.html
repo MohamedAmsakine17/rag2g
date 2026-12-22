@@ -99,7 +99,7 @@ h1{margin:0;font-size:clamp(30px,2.6vw,40px);letter-spacing:-1.35px;line-height:
 .go:hover{background:#1946bf}
 kbd{font:13px var(--mono);color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:3px 7px}
 .opts{gap:14px;margin-top:16px;flex-wrap:wrap}
-.seg{gap:3px}
+.seg{gap:3px;flex-wrap:wrap}
 .seg button{gap:6px;padding:7px 10px;border-radius:6px;color:var(--muted);font-size:13px;font-weight:500}
 .seg button[aria-pressed=true],#altbtn[aria-expanded=true]{background:#eaf1ff;color:var(--accent2)}
 .opts label{margin-left:auto;color:var(--muted);font-size:13px;gap:6px}
@@ -301,6 +301,7 @@ button.topic:hover{background:#f7faff;color:var(--accent)}
       </form>
       <div class="opts">
         <div class="seg" id="mode" role="group" aria-label="Search mode">
+          <button type="button" data-m="lexical_graph" aria-pressed="false" title="Keywords and entity graph without query embeddings">Lexical graph</button>
           <button type="button" data-m="graph" aria-pressed="true" title="Keywords + meaning + entity graph + multi-hop (best)"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 2a3 3 0 1 0 0 6 3 3 0 1 0 0-6M18 16a3 3 0 1 0 0 6 3 3 0 1 0 0-6M9 10l6-4M9 14l6 4"/></svg>Graph</button>
           <button type="button" data-m="hybrid" aria-pressed="false" title="Keywords + meaning"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5a7 7 0 1 0 .01 0M15 5a7 7 0 1 0 .01 0"/></svg>Hybrid</button>
           <button type="button" data-m="bm25" aria-pressed="false" title="Keywords only"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M12 6v13M8 19h8"/></svg>Keyword</button>
@@ -308,6 +309,7 @@ button.topic:hover{background:#f7faff;color:var(--accent)}
         </div>
         <label title="Use document and passage evidence to rerank keyword, hybrid and graph results"><input type="checkbox" id="adaptive"> Adaptive ranking</label>
         <label title="Hide passages without enough matching evidence. This may miss paraphrases."><input type="checkbox" id="verify"> Check evidence</label>
+        <label title="Preview a shorter prompt for an agent. Checked citations stay whole."><input type="checkbox" id="compact"> Compact context</label>
         <label>Results <select id="topk"><option>3</option><option selected>5</option><option>8</option><option>10</option><option>20</option></select></label>
         <button type="button" class="linkbtn" id="altbtn" aria-expanded="false" aria-controls="alts"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M9 5a2 2 0 1 0 .01 0M15 15a2 2 0 1 0 .01 0"/></svg>Advanced</button>
       </div>
@@ -444,8 +446,8 @@ async function loadCollections(select) {
   try { cols = await api("/v1/collections"); } catch (e) { toast(e.message); }
   const health = await api("/health").catch(() => ({}));
   if (health.default_mode === "bm25") {
-    document.querySelector('#mode [data-m="bm25"]').click();
-    document.querySelectorAll('#mode button:not([data-m="bm25"])').forEach(b => b.disabled = true);
+    if (state.mode !== "lexical_graph") document.querySelector('#mode [data-m="bm25"]').click();
+    document.querySelectorAll('#mode button:not([data-m="bm25"]):not([data-m="lexical_graph"])').forEach(b => b.disabled = true);
   }
   const names = cols.map(c => c.name);
   const saved = select || localStorage.getItem("rag2g.col." + TENANT);
@@ -598,6 +600,7 @@ async function search(text) {
   u.searchParams.set("mode", state.mode);
   if ($("#adaptive").checked) u.searchParams.set("adaptive", "1"); else u.searchParams.delete("adaptive");
   if ($("#verify").checked) u.searchParams.set("verify", "1"); else u.searchParams.delete("verify");
+  if ($("#compact").checked) u.searchParams.set("compact", "1"); else u.searchParams.delete("compact");
   history.replaceState(null, "", u);
   $("#status").innerHTML = `<span class="spin"></span> Searching ${esc(state.col)}…`;
   let r;
@@ -605,7 +608,7 @@ async function search(text) {
     r = await api("/v1/query", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ collection: state.col, query: q, topK: +$("#topk").value, mode: state.mode,
                              adaptive: $("#adaptive").checked && state.mode !== "dense",
-                             verify: $("#verify").checked, altQueries: alts }) });
+                             compact: $("#compact").checked, verify: $("#verify").checked, altQueries: alts }) });
   } catch (e) {
     if (my !== seq) return;
     $("#status").innerHTML = `<span style="color:var(--rose)">${esc(/not found/.test(e.message) ? "This collection is empty — add files first." : e.message)}</span>`;
@@ -638,7 +641,12 @@ async function search(text) {
     const {probability, samples} = r.calibration;
     $("#status").insertAdjacentHTML("beforeend", `<span title="Estimated frequency of matching the expected evidence in the first passage on similar benchmark queries. Your collection may differ."> · First-passage benchmark estimate ${Math.round(probability * 100)}% (${Number(samples)} examples)</span>`);
   }
-  $("#out").innerHTML = (n ? insightHTML(r) : "") + `<div class="res">${r.chunks.map((c, i) => cardHTML(c, i, keys, r)).join("")}</div>`;
+  if (r.cache_hit) $("#status").insertAdjacentHTML("beforeend", " · Reused from memory");
+  const preview = $("#compact").checked && n ? `<details class="agent-context">
+    <summary>Agent context · ${Array.from(r.context).length.toLocaleString()} characters · ${r.context_ranks.length} citations</summary>
+    <pre dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.context || "No passage fits the context budget.")}</pre>
+    </details>` : "";
+  $("#out").innerHTML = preview + (n ? insightHTML(r) : "") + `<div class="res">${r.chunks.map((c, i) => cardHTML(c, i, keys, r)).join("")}</div>`;
   refreshPills();
 }
 
@@ -665,7 +673,8 @@ function cardHTML(c, i, keys, r) {
     ${c.window_ids ? `<small>Includes nearby text from ${c.window_ids.length} passages</small>` : ""}
     <div class="body ${long ? "clamp" : ""}" dir="${rtl(c.text)}">${renderText(c.text, c.window_ids ? "text" : c.kind, keys)}</div>
     ${c.support ? `<details><summary>Linked through ${esc(c.support.via)} in ${esc(c.support.doc_name)}</summary>
-      <p dir="auto">${esc(c.support.contact_line)}</p><p dir="auto">${esc(c.support.text)}</p></details>` : ""}
+      <p dir="auto">${esc(c.support.contact_line)}</p><p dir="auto">${esc(c.support.text)}</p>
+      ${(c.support.additional || []).map(s => `<p>${esc(s.doc_name)} — #${s.chunk_id}</p><p dir="auto">${esc(s.text)}</p>`).join("")}</details>` : ""}
     <div class="foot">${sigs}${ents}
       <div class="acts">${long ? `<button data-more="${i}">Show all</button>` : ""}<button data-copy="${i}">Copy</button><button data-open="${i}">Open source ↗</button></div>
     </div></article>`;
@@ -866,6 +875,8 @@ $("#dClose").onclick = closeViewer; $("#scrim").onclick = closeViewer;
 $("#adaptive").checked = params.get("adaptive") === "1";
 $("#adaptive").onchange = () => { if ($("#q").value.trim()) search(); };
 $("#verify").checked = params.get("verify") === "1";
+$("#compact").checked = params.get("compact") === "1";
+$("#compact").onchange = () => { if ($("#q").value.trim()) search(); };
 $("#verify").onchange = () => { if ($("#q").value.trim()) search(); };
 if (params.get("mode")) { const b = document.querySelector(`#mode [data-m="${CSS.escape(params.get("mode"))}"]`); if (b) b.click(); }
 loadCollections(params.get("col")).then(async () => {

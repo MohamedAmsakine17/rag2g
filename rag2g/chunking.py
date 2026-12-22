@@ -16,7 +16,7 @@ import re
 from dataclasses import dataclass
 from typing import Iterable, Iterator
 
-from .parsing import Block
+from .parsing import Block, _COLUMN_YEAR, column_header
 
 TARGET_CHARS = 1100     # ~280 tokens of French text
 MAX_CHARS = 1600
@@ -140,11 +140,23 @@ def chunk_blocks(blocks: Iterable[Block], title: str) -> Iterator[Chunk]:
             if header is None and last_header is not None and b.rows and len(b.rows[0]) == len(last_header):
                 header = last_header        # table continued on next page without repeated header
                 caption = caption or last_caption
+            table_rows = b.rows
+            # Some exports put a sparse group label above the actual periods.
+            # Keep the first line too, including any unit or currency.
+            prefix = ""
+            if len(table_rows) > 1 and column_header(table_rows[0]) and (
+                    not header or sum(bool(c) for c in header) <= 1
+                    or sum(bool(_COLUMN_YEAR.fullmatch(c)) for c in table_rows[0]) >= 2):
+                prefix = " | ".join(header or [])
+                header = table_rows[0]
+                table_rows = table_rows[1:]
             last_header = header or last_header
             last_caption = caption
             head_line = " | ".join(header) if header else ""
+            if prefix:
+                head_line = prefix + "\n" + head_line
             group, size = [], len(head_line)
-            for line in (part for row in b.rows for part in _row_parts(row)):
+            for line in (part for row in table_rows for part in _row_parts(row)):
                 if group and size + len(line) + 1 > TARGET_CHARS:
                     yield Chunk(ordinal, context(caption), "\n".join(([head_line] if head_line else []) + group),
                                 "table", b.page, b.page)

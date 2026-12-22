@@ -1,5 +1,21 @@
 # Release history
 
+## 0.6.0
+
+- Added bounded comparison searches, numerical revision and date matching, Arabic-to-French query expansion, and adaptive reranking for measurements and time periods.
+- Carry spreadsheet labels and fiscal headers across passages. Reindex tables to use the new layout.
+- Included a 68-question [professional retrieval benchmark](bench/compare/professional/update/README.md) with separate ranking and reindexing results.
+
+- Added `lexical_graph` for keyword and entity graph search without an encoder. Reduced repeated link scans, spelling checks, query CPU usage and word-cache limits. Bundled precomputed organization lookups.
+
+- Reduced repeated Unicode and entity processing. Added optional per-collection query caching and compact extractive contexts for smaller prompts.
+- Adaptive graph and hybrid searches reduce overlap and prefer passages with relevant nearby values. Query responses list the citations included in the context.
+- Added bounded memory snapshots for Python, HTTP and MCP clients.
+- Tightened Arabic numbered references, contact row matching and mixed-device checks. Refreshed reference rates.
+- Added document-scoped duration table excerpts, wrapped IBAN recognition and percentage question handling. Linked contacts in multi-lot tables require a matching row.
+- Added linked contact rows for numbered assignments with citations for intermediate subcontract records.
+- On the same 234 development questions as 0.5.0, adaptive graph first hits rose from 134 to 138 and top-five hits from 201 to 202. With verification enabled, top-five hits rose from 142 to 148. Some old hits included unrelated supporting citations. The separate 69 multilingual questions retained 54 top-five hits without verification.
+
 ## 0.5.0
 
 - Added adaptive ranking, bounded same-page context, linked citations and optional evidence checks for multilingual retrieval.

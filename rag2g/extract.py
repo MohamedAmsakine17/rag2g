@@ -14,6 +14,7 @@ import os
 import re
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 
 from .concepts import _concept, concept_key
 from .text import STOPWORD_WORDS, fold, is_stop
@@ -171,7 +172,8 @@ def _phone_key(s: str) -> str | None:
     return f"tel:{d[-9:]}" if len(d) >= 9 else None
 
 
-def extract_regex(text: str) -> list[Entity]:
+def extract_regex(text: str, *, through: str | None = None) -> list[Entity]:
+    """Stop after a requested field, preserving precedence of overlapping spans."""
     out: list[Entity] = []
     taken: list[tuple[int, int]] = []
     text = text.translate(_DIGITS)                # Arabic-Indic digits: same length, spans unchanged
@@ -187,12 +189,16 @@ def extract_regex(text: str) -> list[Entity]:
 
     for m in RE_EMAIL.finditer(text):
         add(m, "mail:" + m.group(0).lower(), m.group(0), "email")
+    if through == "email":
+        return out
     for m in RE_URL.finditer(text):
         u = m.group(0).rstrip(".,;:").lower()
         add(m, "url:" + re.sub(r"^(https?://)?(www\.)?", "", u), m.group(0), "url")
     for m in RE_IBAN.finditer(text):
         if free(*m.span()) and sum(c.isdigit() for c in m.group(0)) >= 10:
             add(m, "iban:" + m.group(0).replace(" ", ""), m.group(0), "iban")
+    if through == "iban":
+        return out
     for m in RE_NORM.finditer(text):
         if free(*m.span()):
             add(m, "norm:" + fold(re.sub(r"\s+", " ", m.group(0))), m.group(0), "norme")
@@ -220,6 +226,9 @@ def extract_regex(text: str) -> list[Entity]:
             if free(*m.span()) and 8 <= sum(c.isdigit() for c in m.group(0)) <= 15:
                 add(m, _phone_key(m.group(0)), m.group(0), "telephone")
 
+    if through == "telephone":
+        return out
+
     def add_date(m, y, mo, d):
         if 1 <= d <= 31 and 1 <= mo <= 12 and 1000 <= y <= 2999 and free(*m.span()):
             add(m, f"date:{y:04d}-{mo:02d}-{d:02d}", m.group(0), "date")
@@ -237,6 +246,8 @@ def extract_regex(text: str) -> list[Entity]:
     for m in RE_DATE_MDY.finditer(text):
         mon, d, y = m.groups()
         add_date(m, int(y), _MONTHS.get(fold(re.sub(r"\s+", " ", mon))) or 0, int(d))
+    if through == "date":
+        return out
     for m in RE_AMOUNT_CUR.finditer(text):
         g = 1 if m.group(1) else 2
         if free(*m.span(g)):
@@ -248,6 +259,8 @@ def extract_regex(text: str) -> list[Entity]:
             if k:
                 out.append(Entity(k, m.group(1), "montant"))
                 taken.append(m.span(1))
+    if through == "montant":
+        return out
     for rx, typ in ((RE_AR_PERSON, "nom"), (RE_AR_ORG, "org")):
         for m in rx.finditer(text):
             with_article = typ == "org" and bool(m.group(1))
@@ -351,6 +364,7 @@ _LAT_SKEL = {"c": "k", "q": "k", "x": "ks", "v": "f", "p": "b"}
 _ARTICLES = {"el", "al", "le", "la", "ال"}
 
 
+@lru_cache(maxsize=4096)
 def _skeleton(word: str) -> str:
     w = fold(word)
     if not w:

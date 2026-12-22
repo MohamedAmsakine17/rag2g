@@ -6,6 +6,12 @@ It works in **French, English and Arabic**, including mixed documents and questi
 
 Everything runs on CPU, in one Python process, with no PyTorch and no LLM inside. Answers are written by the LLM you already use (OpenAI, Anthropic, Google, a local model through Ollama, …).
 
+## New in 0.6.0
+
+Use `lexical_graph` for CPU retrieval without an embedding model. Enable **Adaptive ranking** to search comparisons by source, match dated revisions, expand Arabic queries in French and rank table rows by their labels and periods. Reindex existing tables to carry the improved headers into later passages.
+
+In our [professional document benchmark](https://github.com/MohamedAmsakine17/rag2g/blob/main/bench/compare/professional/update/README.md), lexical graph retrieved matching evidence in the top five for 60 of 68 questions at 77 MiB peak working set. Full graph reached 63 of 68 at 315 MiB. These are CPU retrieval tests on a development set.
+
 ## New in 0.5.0
 
 Adaptive search can include nearby passages, distinguish dated editions
@@ -622,7 +628,7 @@ python -m rag2g stats --collection manuals
 ```
 
 Use `default_engine(lexical_only=True)` in Python or `RAG_LEXICAL_ONLY=1` for
-HTTP and MCP. Omit the mode or select `bm25`. Explicit vector modes and topic
+HTTP and MCP. Omit the mode for BM25 or select `lexical_graph` for graph traversal. Explicit vector modes and topic
 overviews require a vector index. Lexical mode also supports BM25 reads of
 existing vector collections, with writes disabled. To add dense search to
 lexical documents, ingest the originals into a new vector collection. Use
@@ -678,6 +684,7 @@ into engine memory. Set ingress body limits and an OS memory cap separately.
 | `RAG_MAX_CHUNKS_PER_FILE` | 100000 | Abort before embedding an oversized document |
 | `RAG_MAX_CANDIDATES` | 1000 | Per-list ceiling, including filtered queries. Must cover requested top k |
 | `RAG_MAX_CONTEXT_CHARS` | 100000 | Upper bound on rendered query context |
+| `RAG_QUERY_CACHE_KB` | 0 | In-memory query cache per open collection in KiB. Zero disables it. |
 | `RAG_MAX_GRAPH_NODES` | 0 | Optional graph admission ceiling, 0 disables |
 | `RAG_QUERY_TIMEOUT_MS` | 0 | Cooperative query deadline, 0 disables. HTTP 504 on expiry |
 | `RAG_MAX_REQUESTS` | 8 | Concurrent HTTP v1 handlers per process. Excess requests receive 503 |
@@ -778,7 +785,7 @@ finally:
 ```
 
 For CPU-only lexical use, open with `lexical_only=True` and select
-`mode="bm25"`. The additional pass examines at most `RAG_MAX_RERANK_CHUNKS`
+`mode="bm25"` or `mode="lexical_graph"`. The additional pass examines at most `RAG_MAX_RERANK_CHUNKS`
 passages (default 48), subject to the candidate budget and available pool.
 The cap applies to reranking only. It does not limit the whole process,
 the original query or graph construction. Set `RAG_MAX_OPEN_COLLECTIONS=1`
@@ -886,6 +893,39 @@ review. Checked searches omit unverified topic and bridge summaries.
 The context only includes whole passages, so a small context budget may
 leave it empty even when a passage is available separately.
 
+Use `context_ranks` to map the rendered citations back to the result list.
+A long passage can be skipped while a later one fits. Adaptive graph and
+hybrid searches with verification off remove repeated source chunks across
+adjacent passages and favor query terms near requested values. Under a tight
+budget, `context_anchor_only` marks a passage rendered without its neighbors.
+`context_truncated` marks a partial first passage. Checked passages retain
+their full supporting text and can overlap.
+
+The checker recognizes some Arabic numbered references across languages,
+including `الحصة رقم ٣` and `lot 3`. If a directory and its linked source
+cannot establish the requested number, a relevant contact can be missed.
+For a linked supplier in a multi-lot award table, the supplier and lot
+must occur on the same line. Some French numbered headings can contain
+an intervening phrase, as in `réunion de chantier n° 14`.
+
+For duration questions with a specific identifier, a checked table result
+can contain an excerpt combining the opening title and text with matching
+table lines. The table must be among the first three chunks on the same
+page as the opening text, with no intervening table or competing identifier.
+`window_ids` identifies the contributing chunks. Inspect the original
+table for column headings, footnotes and exceptions before acting.
+Wrapped IBAN recognition checks the text format only.
+
+Unfiltered adaptive graph and hybrid searches with verification on and
+no rewrites can link a numbered project, department or lot to an exact
+organization cell in a contact directory. Only recognized table headers
+and job titles qualify. An approved subcontract can supply an intermediate
+row in `support.additional`. A result marked `linked_table_rows` has low
+confidence. Its text contains only the contact line. The context includes
+that line and all cited rows together or omits the chain. The search can
+miss conflicts outside the retrieved tables. Check phone and mobile columns
+in the original directory before choosing a number.
+
 On `supported`, low, moderate or high confidence describes a heuristic
 evidence match. A low label calls for manual review. The verifier can
 use stems and multilingual concepts to match terms in highly ranked
@@ -906,6 +946,67 @@ are skipped. No extra model or network call is required. Run
 how many questions retain evidence and `python -B bench/device_probe.py`
 to test similar device IDs, missing records, revisions and conflicts.
 
+### Lower resource use on Agent2G
+
+For a 2 GB robot, start with a single open collection and explicitly
+request graph search without the encoder. Build the graph before the
+first time-sensitive request. Set the graph node limit for your corpus
+and measure the process alongside the other robot services.
+
+```python
+from rag2g.engine import default_engine, QueryOptions, ResourceLimits
+
+engine = default_engine(lexical_only=True, limits=ResourceLimits(max_graph_nodes=20000))
+try:
+    col = engine.collection("default", "manuals", create=False)
+    if col is None:
+        raise RuntimeError("Ingest the manuals first")
+    engine.check_graph_budget(col)
+    col.graph()
+    result = engine.query("default", "manuals", "Pump service interval",
+                          QueryOptions(mode="lexical_graph", adaptive=True, verify=True))
+    print(result["verification"], result["context"])
+finally:
+    engine.close()
+```
+
+The 20,000-node limit is an example. It counts chunks plus entities.
+For HTTP or MCP, start with `RAG_LEXICAL_ONLY=1` and
+`RAG_MAX_OPEN_COLLECTIONS=1`, then request `mode="lexical_graph"`.
+Selecting the mode on an already loaded vector server skips inference
+but keeps the model in RAM. The CLI automatically avoids loading it for
+`python -m rag2g query --collection manuals --mode lexical_graph --adaptive "Pump service interval"`.
+Lexical graph retains PageRank and entity links. It can miss paraphrases
+and cross-language matches. See [latency measurements](bench/GRAPH_LATENCY.md).
+
+Use `QueryOptions(mode="hybrid", adaptive=True)` to avoid constructing the
+entity graph. Compare graph mode when questions often need multiple documents.
+
+For repeated questions, set `RAG_QUERY_CACHE_KB=256` before starting the
+service, or pass `ResourceLimits(query_cache_kb=256)` to the engine. Each
+open collection keeps at most 128 responses, using least-recently-used
+eviction. The limit covers serialized responses and keys. Python object
+overhead is additional. The default of zero avoids retaining questions and
+evidence. Enabling the cache keeps them in process memory until eviction,
+index invalidation or close. Only exact query and option matches qualify.
+The collection revision is checked on each lookup and before storing a
+result. A document change through RAG2G invalidates old results, including
+changes by a different process. Use `cache_hit` to distinguish repeat
+timings. Do not edit the SQLite file outside RAG2G.
+
+For a shorter agent prompt, set `compact=True` in Python, use `compact`
+in HTTP or MCP, pass `--compact` to the query CLI, or select **Compact
+context** in the UI. Unchecked passage searches allocate up to 2,800
+characters across results, prioritizing higher ranks. Each excerpt is
+a contiguous source span. `context_span` is a pair of zero-based Python
+character offsets into the result text with an exclusive end. Long lines
+can be omitted. Check `context_ranks` and retry with full context when
+details are missing. The HTTP and Python responses retain complete ranked
+chunks for review. Send only `context` to the model for prompt savings.
+Checked searches and topic overviews keep the regular budget so a checked
+citation stays with its supporting sources. Compact mode can omit qualifiers
+and table headers. Use verification and inspect the full source before acting.
+
 ### Persistent agent memory
 
 Each collection stores explicit agent facts and episodes in its SQLite
@@ -920,8 +1021,18 @@ memory.remember("robot1", "West dock", "operator", key="home",
 event = memory.remember("robot1", "Completed inspection", "scheduler", ttl=3600)
 print(memory.recall("robot1", query="inspection"))
 print(memory.recall("robot1", key="home", history=True))
+session = memory.snapshot("robot1", max_chars=2200)
+print(session["context"])
 memory.forget("robot1", "home")
 ```
+
+Use GET on `/v1/collections/{collection}/memory/snapshot?agent=robot1`
+or call the MCP tool `memory_snapshot`. The JSON string in `context` is
+limited to `max_chars` characters (default 2200, range 2 to 32768).
+Snapshots consider up to 50 live records, newest facts first, then recent
+episodes. Duplicate episodes from the same source and oversized records
+are skipped. Check `limited` for scan or space limits. Refresh explicitly
+after changes or expiry. A saved snapshot can become stale.
 
 Use POST on `/v1/collections/{collection}/memory` with JSON fields
 `agent`, `value`, `source` and optional `key`, `expected_revision`, `ttl`

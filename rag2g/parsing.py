@@ -414,6 +414,17 @@ def _docx(data) -> Iterator[Block]:
 
 # ---------------------------------------------------------------- XLSX
 
+_COLUMN_YEAR = re.compile(r"(?:19|20)\d\d(?:\s*[-/–]\s*(?:\d{4}|\d{2}))?")
+
+
+def column_header(row):
+    """Recognize fiscal periods or a row of short textual column names."""
+    filled = [c.strip() for c in row if c.strip()]
+    years = sum(bool(_COLUMN_YEAR.fullmatch(c)) for c in filled)
+    return (years >= 2 and years >= len(filled) - 1) or (
+        len(filled) >= 3 and all(len(c) <= 64 and re.search(r"[^\W\d_]", c) for c in filled))
+
+
 def _xlsx(data) -> Iterator[Block]:
     import openpyxl
 
@@ -430,6 +441,15 @@ def _xlsx(data) -> Iterator[Block]:
                     continue
                 if header is None:
                     header = cells
+                    continue
+                # Reports often begin with a title and explanatory notes.
+                # Switch once to the real header and carry it across batches.
+                if sum(bool(c) for c in header) <= 1 and column_header(cells):
+                    if batch:
+                        yield Block("table", "", header=header, rows=batch)
+                    else:
+                        yield Block("text", " | ".join(header))
+                    header, batch = cells, []
                     continue
                 batch.append(cells)
                 if len(batch) >= 200:      # bounded memory on huge sheets

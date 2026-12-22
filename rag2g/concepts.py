@@ -14,12 +14,16 @@ made only of proper nouns is a person or a brand: the transliteration key covers
 """
 from __future__ import annotations
 
+import gzip
+import hashlib
 from functools import lru_cache
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 from .text import _ar_stem, fold, is_arabic, is_stop, stem_lang
 
 LEXICON = Path(__file__).resolve().parent / "data" / "org_lexicon.tsv"
+COMPILED = LEXICON.with_suffix(".tsv.gz")
 _AR_PREFIXES = ("وبال", "وال", "فال", "بال", "كال", "لل", "ال", "و", "ب", "ل")
 # generic organisation-type words: "Société X" and "X Ltd" name the same company
 _GENERIC = {"company", "societe", "compagnie", "entreprise", "firm", "corporation", "corp", "co",
@@ -37,8 +41,7 @@ def _ar_variants(w: str) -> list[str]:
     return list(dict.fromkeys(v for v in out if v))
 
 
-@lru_cache(maxsize=1)
-def _lexicon() -> tuple[dict[str, str], dict[str, str]]:
+def _compile_lexicon() -> tuple[dict[str, str], dict[str, str]]:
     """(surface form -> concept, stem -> concept); concepts starting with '_' are ignorable."""
     surf: dict[str, str] = {}
     stems: dict[str, str] = {}
@@ -60,6 +63,30 @@ def _lexicon() -> tuple[dict[str, str], dict[str, str]]:
     return surf, stems
 
 
+def _lexicon_tag():
+    from .text import TEXT_FORMAT
+    return " ".join(("v1", TEXT_FORMAT, version("snowballstemmer"),
+                     hashlib.sha256(LEXICON.read_bytes().replace(b"\r\n", b"\n")).hexdigest()))
+
+
+@lru_cache(maxsize=1)
+def _lexicon() -> tuple[dict[str, str], dict[str, str]]:
+    """Load static language data without filling the runtime word caches."""
+    try:
+        with gzip.open(COMPILED, "rt", encoding="utf8") as stream:
+            if stream.readline().rstrip() == _lexicon_tag():
+                tables = ({}, {})
+                concepts = {}
+                for line in stream:
+                    group, word, cid = line.rstrip("\n").split("\t")
+                    tables[int(group)][word] = concepts.setdefault(cid, cid)
+                return tables
+    except (OSError, EOFError, ValueError, IndexError, PackageNotFoundError):
+        pass
+    return _compile_lexicon()
+
+
+@lru_cache(maxsize=4096)
 def _concept(word: str) -> str | None:
     surf, stems = _lexicon()
     if is_arabic(word):

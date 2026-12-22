@@ -27,6 +27,7 @@ _STEMMERS = {"fr": snowballstemmer.stemmer("french"), "en": snowballstemmer.stem
 # Arabic letters and marks (not its digits or punctuation, which tokenise like Latin ones)
 _AR = "\u0610-\u061A\u0620-\u065F\u066E-\u06D3\u06D5-\u06EF\u06FA-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC"
 _WORD = re.compile(rf"[{_AR}]+|[^\W{_AR}]+")
+_PLAIN_WORD = re.compile(r"\w+")
 _AR_CHAR = re.compile(rf"[{_AR}]")
 _LATIN_WORD = re.compile(rf"[^\W\d_{_AR}]+")
 _FR_ACCENT = re.compile(r"[éèêàçùûôîëïœâ]")
@@ -69,12 +70,23 @@ _AR_STOP = """
 STOPWORD_WORDS = frozenset(_FR_STOP + _EN_STOP)
 
 
+_TRANSLATED = re.compile("[" + re.escape("".join(map(chr, _FOLD))) + "]")
+_MARKS = re.compile("[" + "".join(chr(i) for i in range(0x700) if unicodedata.combining(chr(i))) + "]+")
+_OTHER_SCRIPT = re.compile(r"[^\x00-\u06ff\u2000-\u206f\u20ac]")
+
+
 def fold(s: str) -> str:
     """lowercase, strip diacritics (Latin accents, Arabic harakat and hamza/madda on
     alef/waw/ya), unify Arabic letter variants, Arabic-Indic digits -> ASCII."""
-    s = s.translate(_FOLD).lower()
-    s = unicodedata.normalize("NFKD", s)
-    return "".join(ch for ch in s if not unicodedata.combining(ch)).translate(_FOLD)
+    if s.isascii():
+        return s.lower()
+    if _TRANSLATED.search(s):
+        s = s.translate(_FOLD)
+    s = unicodedata.normalize("NFKD", s.lower())
+    if _OTHER_SCRIPT.search(s):
+        return "".join(ch for ch in s if not unicodedata.combining(ch)).translate(_FOLD)
+    s = _MARKS.sub("", s)
+    return s.translate(_FOLD) if _TRANSLATED.search(s) else s
 
 
 STOPWORDS = frozenset(fold(w) for w in _FR_STOP + _EN_STOP + _AR_STOP)
@@ -152,7 +164,7 @@ def _ar_core(w: str) -> str:
     return w
 
 
-@lru_cache(maxsize=200_000)
+@lru_cache(maxsize=8192)
 def _ar_forms(w: str) -> tuple[str, ...]:
     """Stems of a folded Arabic word under every reading of its attached و / ب / ل."""
     readings = [w]
@@ -173,7 +185,7 @@ def _ar_stem(w: str) -> str:
 
 
 # ---------------------------------------------------------------- stems
-@lru_cache(maxsize=200_000)
+@lru_cache(maxsize=32768)
 def stem_lang(word: str, lang: str = "fr") -> str:
     w = word.lower()
     if w.isdigit() or len(w) <= 2 or any(ch.isdigit() for ch in w):
@@ -192,7 +204,7 @@ def stem(word: str) -> str:
     return stem_lang(word, "fr")
 
 
-@lru_cache(maxsize=200_000)
+@lru_cache(maxsize=16384)
 def index_forms(word: str, lang: str = "fr") -> tuple[str, ...]:
     """Terms a document word is indexed under."""
     if is_arabic(word):
@@ -201,7 +213,7 @@ def index_forms(word: str, lang: str = "fr") -> tuple[str, ...]:
     return (stem_lang(word, lang),)
 
 
-@lru_cache(maxsize=50_000)
+@lru_cache(maxsize=4096)
 def query_forms(word: str) -> tuple[str, ...]:
     """Terms a query word is searched under: both Latin stems, every Arabic reading."""
     if is_arabic(word):
@@ -211,7 +223,8 @@ def query_forms(word: str) -> tuple[str, ...]:
 
 def tokens(s: str) -> list[str]:
     """Words; Arabic runs are split from adjacent Latin letters and digits ("رقم12")."""
-    return _WORD.findall(unicodedata.normalize("NFKC", s))
+    s = unicodedata.normalize("NFKC", s)
+    return (_PLAIN_WORD if s.isascii() or not _AR_CHAR.search(s) else _WORD).findall(s)
 
 
 def stem_text(s: str, lang: str | None = None) -> str:
