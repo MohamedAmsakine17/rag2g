@@ -2,7 +2,7 @@ Can you search a graph of real documents with a 77 MiB memory footprint?
 
 I’m building RAG2G for a robot with 2 GB of RAM. One question kept coming up. How much retrieval quality would we lose if we skipped the embedding model?
 
-I tested 25 files, including Moroccan tenders, engineering datasheets and government spreadsheets. The 68 questions were in Arabic, French and English.
+I tested 25 files, including tenders, engineering datasheets and government spreadsheets. The 68 questions were in Arabic, French and English.
 
 On a Windows CPU under a 2 GiB process cap, here’s how often the right evidence appeared in the first five passages.
 
@@ -16,6 +16,8 @@ I also checked for misleading matches, like the right number in the wrong clause
 I used this set during development. These are retrieval results on a desktop CPU. Testing on the robot is still ahead.
 
 What’s the hardest document you’d want a small offline system to search?
+
+— Mohamed Amsakine
 
 https://github.com/MohamedAmsakine17/rag2g
 

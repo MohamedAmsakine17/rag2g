@@ -167,7 +167,7 @@ def frame(t):
         head("25 real files.","68 questions.")
         files(u)
         small(881,"Tax instructions, technical specs,")
-        small(949,"budgets and Moroccan tenders.")
+        small(949,"budgets and tenders.")
         label(70,1112,"ENGLISH    /    FRENCH    /    ARABIC",38,lime,1)
     elif n==2:
         head("Two editions.","One question.")
@@ -209,8 +209,9 @@ def frame(t):
         label(70,1160,"Development set   /   Retrieval only",40,white,3)
     else:
         sphere(t,540,456,230)
-        label(540,825+off,"RAG2G",180,lime,0,True)
-        label(540,995,"pip install rag2g",58,white,1,True)
+        label(540,803+off,"RAG2G",160,lime,0,True)
+        label(540,935,"Built by Mohamed Amsakine",49,white,3,True)
+        label(540,1045,"pip install rag2g",50,purple,1,True)
         label(540,1127,"github.com/MohamedAmsakine17/rag2g",40,muted,1,True)
     for i in range(8):
         x=70+i*119
