@@ -74,6 +74,77 @@ def test_markdown_ocr_tables_and_pages():
     assert chunks[-1].text.startswith("A | B") and chunks[-1].context == "Doc > Titre"
 
 
+def test_packaged_lexicon():
+    from rag2g.concepts import LEXICON, concept_key
+
+    assert LEXICON.is_file()
+    assert concept_key("Blue Valley Water") == concept_key("Eaux de la Vallée Bleue") is not None
+
+
+def test_table_continuations_preserve_cells_pages_and_headers():
+    from rag2g.chunking import MAX_CHARS
+    from rag2g.parsing import Block
+
+    row = ["ID-007", "x" * (2 * MAX_CHARS) + "ENDMARK", "8080"]
+    blocks = [Block("table", "", page=7, header=["ID", "Description", "Port"], rows=[row]),
+              Block("heading", "New section", level=1),
+              Block("table", "", page=8, rows=[["A", "B", "C"]])]
+    chunks = list(chunk_blocks(blocks, "Doc"))
+    assert chunks[-1].text == "A | B | C"
+    restored = ["", "", ""]
+    for i, chunk in enumerate(chunks[:-1]):
+        assert chunk.ordinal == i and chunk.page_start == chunk.page_end == 7
+        header, body = chunk.text.split("\n", 1)
+        assert header == "ID | Description | Port" and len(body) <= MAX_CHARS
+        for j, value in enumerate(body.split(" | ")):
+            restored[j] += value
+    assert restored == row
+
+
+def test_overlap_keeps_original_page():
+    from rag2g.parsing import Block
+
+    blocks = [Block("text", "a" * 1000 + ". Final sentence.", page=1),
+              Block("text", "b" * 250, page=2)]
+    second = list(chunk_blocks(blocks, "Doc"))[1]
+    assert second.text.startswith("Final sentence.")
+    assert (second.page_start, second.page_end) == (1, 2)
+
+
+def test_reserved_bridge_respects_diversity_and_filter():
+    from types import SimpleNamespace
+    from rag2g.engine import _reserve_bridge
+
+    rows = {i: SimpleNamespace(doc_key=key) for i, key in enumerate("ABCADC")}
+    opts = QueryOptions(top_k=3, max_per_doc=1)
+    top = [0, 1, 2]
+    assert _reserve_bridge(top, [3], rows, None, opts) == top
+    assert _reserve_bridge(top, [3, 4], rows, None, opts) == [0, 1, 4]
+    assert _reserve_bridge(top, [4, 5], rows, {"A", "B", "C"}, opts) == [0, 1, 5]
+    assert _reserve_bridge(top[:2], [3], rows, None, opts) == top[:2]
+    opts.max_per_doc = 0
+    assert _reserve_bridge(top, [3], rows, None, opts) == [0, 1, 3]
+
+
+def test_overview_lifetime_and_collection_validation():
+    with tempfile.TemporaryDirectory() as tmp:
+        eng = default_engine(tmp)
+        for text in ("alpha documentation.", "beta documentation."):
+            assert eng.ingest("t", "c", "file.txt", text.encode()).status == "indexed"
+            snapshot = eng.overview("t", "c")
+            assert snapshot["topics"][0]["examples"][0]["text"] == text
+            snapshot["topics"].clear()
+            assert eng.overview("t", "c")["topics"]
+            assert eng.drop_collection("t", "c")
+        for operation in (lambda: eng.list_collections("bad/name"),
+                          lambda: eng.drop_collection("t", "bad/name")):
+            try:
+                operation()
+            except ValueError:
+                continue
+            raise AssertionError("invalid collection path accepted")
+
+
 def test_end_to_end_ingest_replace_delete_query():
     tmp = Path(tempfile.mkdtemp())
     try:
@@ -291,6 +362,15 @@ def test_multilingual_end_to_end_bare_names_alt_queries_and_overview():
         assert len(ov["topics"]) == 2 and sum(t["chunks"] for t in ov["topics"]) == ov["chunks"]
         r = eng.query("t", "c", "What are the main topics of these documents?")
         assert r["overview"] and r["context"].startswith("Collection overview")
+        short = eng.query("t", "c", "What are the main topics of these documents?",
+                          QueryOptions(max_context_chars=35))
+        assert len(short["context"]) <= 35
+        assert short["chunks"] == r["chunks"]
+        scoped = eng.query("t", "c", "What are the main topics of these documents?",
+                           QueryOptions(files=["contract.md"], max_context_chars=0))
+        assert not scoped["context"] and "overview" not in scoped
+        assert not scoped["bridges"] and not scoped["entities"]
+        assert [c["doc_name"] for c in scoped["chunks"]] == ["contract.md"]
         for c in list(eng._open.values()):
             c.close()
     finally:

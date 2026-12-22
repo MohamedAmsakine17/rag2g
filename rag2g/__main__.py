@@ -34,6 +34,7 @@ def main(argv: list[str] | None = None) -> int:
         sp = sub.add_parser(name)
         sp.add_argument("--tenant", default="default")
         sp.add_argument("--collection", required=True)
+        sp.add_argument("--lexical-only", action="store_true", help="use BM25 without loading an embedding model")
         if name == "ingest":
             sp.add_argument("paths", nargs="+", type=Path)
             sp.add_argument("--force", action="store_true", help="re-index even if unchanged")
@@ -42,7 +43,11 @@ def main(argv: list[str] | None = None) -> int:
         if name == "query":
             sp.add_argument("question")
             sp.add_argument("--top-k", type=int, default=5)
-            sp.add_argument("--mode", default="graph", choices=["graph", "hybrid", "bm25", "dense"])
+            sp.add_argument("--mode", choices=["graph", "hybrid", "bm25", "dense"])
+            sp.add_argument("--adaptive", action="store_true", help="rerank by document and passage evidence")
+            sp.add_argument("--verify", action="store_true", help="withhold passages with insufficient evidence")
+            sp.add_argument("--answer-boost", type=float, default=0.0,
+                            help="hybrid and graph bonus for passages matching the answer type (0 to 1)")
             sp.add_argument("--json", action="store_true")
             sp.add_argument("--alt", action="append", default=[],
                             help="another phrasing or a translation of the question (repeatable)")
@@ -67,10 +72,24 @@ def main(argv: list[str] | None = None) -> int:
         print(download_model())
         return 0
 
-    from .engine import QueryOptions, default_engine
+    from .engine import default_engine
+
+    lexical = a.lexical_only or a.cmd == "stats" or (a.cmd == "query" and a.mode == "bm25")
+    eng = default_engine(lexical_only=True if lexical else None)
+    try:
+        return _run(eng, a)
+    except (ValueError, OSError) as exc:
+        print(f"rag2g: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        eng.close()
+
+
+def _run(eng, a):
+    from .engine import QueryOptions
     from .parsing import SUPPORTED
 
-    eng = default_engine()
+    failed = False
     if a.cmd == "ingest":
         files = []
         for path in a.paths:
@@ -79,25 +98,33 @@ def main(argv: list[str] | None = None) -> int:
             if f.suffix.lower() not in SUPPORTED:
                 continue
             r = eng.ingest(a.tenant, a.collection, f.name, f, doc_key=str(f), force=a.force, ocr=not a.no_ocr)
+            failed |= r.status == "error"
             print(f"{r.status:11s} {r.chunks:5d} chunks  {r.seconds:6.1f}s  {f}"
                   + (f"  ({r.pages_without_text} pages need OCR)" if r.pages_without_text else "")
                   + (f"  ({r.pages_ocr} pages OCR'd)" if r.pages_ocr else "")
                   + (f"  ERROR {r.error}" if r.error else ""))
         col = eng.collection(a.tenant, a.collection)
-        col.graph()
+        if eng.embedder is not None and not eng.limits.max_graph_nodes:
+            col.graph()
         print(json.dumps(col.stats()))
     elif a.cmd == "query":
         r = eng.query(a.tenant, a.collection, a.question,
-                      QueryOptions(top_k=a.top_k, mode=a.mode, alt_queries=a.alt, files=a.files))
+                      QueryOptions(top_k=a.top_k, mode=a.mode or eng.default_mode,
+                                   adaptive=a.adaptive, verify=a.verify, answer_boost=a.answer_boost,
+                                   alt_queries=a.alt, files=a.files))
         if a.json:
-            print(json.dumps(r, ensure_ascii=False, indent=2))
+            # JSON escapes keep redirected output portable across Windows code pages.
+            print(json.dumps(r, ensure_ascii=sys.stdout.encoding.lower() != "utf-8", indent=2))
         else:
+            if a.verify:
+                v = r["verification"]
+                print(f"{v['decision']} ({v['confidence']} evidence match, {v['reason']})")
             print(f"({r['took_ms']} ms, entities: {[e['label'] for e in r['entities']]})\n")
             print(r["context"] or r.get("error", "no result"))
     elif a.cmd == "stats":
         col = eng.collection(a.tenant, a.collection, create=False)
         print(json.dumps(col.stats() if col else {"error": "collection not found"}))
-    return 0
+    return int(failed)
 
 
 if __name__ == "__main__":

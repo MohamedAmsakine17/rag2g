@@ -284,7 +284,7 @@ def signature_lines(row, last_of_doc: bool) -> set[int]:
 
 def find_bridges(question: str, q_entity_keys: set[str], top_chunks: list[tuple[object, float]],
                  idf: dict[str, float], max_bridges: int = 6,
-                 signature: dict[int, set[int]] | None = None) -> dict[str, tuple[float, frozenset]]:
+                 signature: dict[int, set[int]] | None = None, sources=None) -> dict[str, tuple[float, frozenset]]:
     """hop 1: {entity_key: (weight, question stems the bridge line used up)} from the lines of
     the top chunks that match the question.
 
@@ -321,6 +321,8 @@ def find_bridges(question: str, q_entity_keys: set[str], top_chunks: list[tuple[
     def add(e, score, hit):
         if score > bridges.get(e.key, (0.0,))[0]:
             bridges[e.key] = (score, frozenset(hit))
+            if sources is not None:
+                sources[e.key] = (row, e.label)
 
     for row, cw in top_chunks:
         lines = _lines(row.text, row.kind)

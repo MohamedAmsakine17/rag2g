@@ -13,19 +13,28 @@ import logging
 import sqlite3
 import threading
 import time
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
+from typing import TYPE_CHECKING, Iterable
 
-import numpy as np
+if TYPE_CHECKING:
+    import numpy as np
+    from .graph import Graph
 
-from .graph import GRAPH_FORMAT, Graph
 from .text import TEXT_FORMAT, chunk_lang, detect_lang, label_terms, latin_lang, stem_text
 
 log = logging.getLogger("rag2g.store")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);
+CREATE TABLE IF NOT EXISTS agent_memory(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, agent TEXT NOT NULL, key TEXT NOT NULL,
+  kind TEXT NOT NULL, value TEXT NOT NULL, source TEXT NOT NULL,
+  created REAL NOT NULL, expires REAL, active INTEGER NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS memory_current ON agent_memory(agent,key) WHERE active=1;
+CREATE INDEX IF NOT EXISTS memory_history ON agent_memory(agent,key,id);
+CREATE VIRTUAL TABLE IF NOT EXISTS memory_fts USING fts5(key,value);
 CREATE TABLE IF NOT EXISTS documents(
   id INTEGER PRIMARY KEY, doc_key TEXT UNIQUE NOT NULL, name TEXT NOT NULL, sha256 TEXT,
   pages INTEGER, pages_without_text INTEGER, n_chunks INTEGER, meta TEXT, created_at REAL);
@@ -33,6 +42,11 @@ CREATE TABLE IF NOT EXISTS chunks(
   id INTEGER PRIMARY KEY, doc_id INTEGER NOT NULL REFERENCES documents(id),
   ordinal INTEGER, context TEXT, text TEXT, kind TEXT, page_start INTEGER, page_end INTEGER, lang TEXT);
 CREATE INDEX IF NOT EXISTS chunks_doc ON chunks(doc_id, ordinal);
+CREATE TABLE IF NOT EXISTS embedding_keys(
+  chunk_id INTEGER PRIMARY KEY REFERENCES chunks(id) ON DELETE CASCADE, digest BLOB NOT NULL);
+CREATE INDEX IF NOT EXISTS embedding_digest ON embedding_keys(digest);
+CREATE TABLE IF NOT EXISTS ingestion_keys(
+  doc_id INTEGER PRIMARY KEY REFERENCES documents(id) ON DELETE CASCADE, digest TEXT NOT NULL);
 CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(stem, tokenize="unicode61 remove_diacritics 2");
 CREATE TABLE IF NOT EXISTS entities(
   id INTEGER PRIMARY KEY, key TEXT UNIQUE NOT NULL, label TEXT, type TEXT, df INTEGER DEFAULT 0);
@@ -58,13 +72,12 @@ class ChunkRow:
     kind: str
     page_start: int | None
     page_end: int | None
+    document_chunks: int = 0
 
 
 class Collection:
     def __init__(self, folder: Path, dim: int, embedder_name: str,
-                 cache_mb: int = 32, mmap_mb: int = 128):
-        import sqlite_vec
-
+                 cache_mb: int = 32, mmap_mb: int = 128, fingerprint: str | None = None):
         self.folder = Path(folder)
         self.folder.mkdir(parents=True, exist_ok=True)
         self.path = self.folder / "index.sqlite"
@@ -74,11 +87,44 @@ class Collection:
         self._entity_canon: np.ndarray | None = None
         self._graph_version = -1
         self._graph_lock = threading.Lock()
+        self._overview_lock = threading.Lock()
+        self._overview_cache: tuple[int, int | None, dict] | None = None
 
         db = sqlite3.connect(self.path, check_same_thread=False, isolation_level=None)
-        db.enable_load_extension(True)
-        sqlite_vec.load(db)
-        db.enable_load_extension(False)
+        self.db = db
+        self._db_lock = threading.RLock()
+        self._count_cache = (-1, 0)
+        self.has_vectors = bool(dim)
+        self.read_only = False
+        try:
+            self._initialize(dim, embedder_name, cache_mb, mmap_mb, fingerprint)
+        except BaseException:
+            db.close()
+            raise
+
+    def _initialize(self, dim, embedder_name, cache_mb, mmap_mb, fingerprint):
+        db = self.db
+        if dim:
+            import sqlite_vec
+            db.enable_load_extension(True)
+            try:
+                sqlite_vec.load(db)
+            finally:
+                db.enable_load_extension(False)
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='meta'").fetchone():
+            stored = self.get_meta("embedder")
+            if stored:
+                info = json.loads(stored)
+                if not dim and info["dim"]:
+                    # Search an existing vector collection without loading its native
+                    # extension. Never let lexical writes leave vec0 out of sync.
+                    self.read_only = True
+                    db.execute("PRAGMA query_only=ON")
+                    return
+                if info["name"] != embedder_name or info["dim"] != dim:
+                    raise ValueError("collection indexing mode or model differs. Use a separate collection or reindex")
+                if info.get("fingerprint") and info["fingerprint"] != fingerprint:
+                    raise ValueError("embedding configuration changed. Reindex into a new collection")
         db.execute("PRAGMA journal_mode=WAL")
         db.execute("PRAGMA synchronous=NORMAL")
         db.execute(f"PRAGMA cache_size=-{cache_mb * 1024}")
@@ -91,27 +137,25 @@ class Collection:
         # chunks per language (cross-language prior): an index-only count instead of reading every
         # chunk row (seconds on a cold 200k collection, measured)
         db.execute("CREATE INDEX IF NOT EXISTS chunks_lang ON chunks(lang)")
-        db.execute(f"CREATE VIRTUAL TABLE IF NOT EXISTS chunks_vec USING vec0("
-                   f"chunk_id integer primary key, emb int8[{dim}] distance_metric=cosine)")
-        db.execute("DROP TABLE IF EXISTS chunks_bin")       # 1-bit pre-filter experiment, removed (README §4)
-        self.db = db
-        self._count_cache = (-1, 0)
-        stored = self.get_meta("embedder")
-        if stored is None:
-            self.set_meta("embedder", json.dumps({"name": embedder_name, "dim": dim}))
-        elif json.loads(stored)["name"] != embedder_name:
-            raise RuntimeError(f"collection {folder} was indexed with {stored}; "
-                               f"current embedder is {embedder_name}: re-index it")
-        self._db_lock = threading.RLock()
+        if dim:
+            db.execute(f"CREATE VIRTUAL TABLE IF NOT EXISTS chunks_vec USING vec0("
+                       f"chunk_id integer primary key, emb int8[{dim}] distance_metric=cosine)")
+        if self.get_meta("embedder") is None:
+            self.set_meta("embedder", json.dumps({"name": embedder_name, "dim": dim, "fingerprint": fingerprint}))
         tf = self.get_meta("text_format")
         if tf != TEXT_FORMAT:
             if self.chunk_count() == 0:
                 self.set_meta("text_format", TEXT_FORMAT)
             else:       # stems changed (e.g. v0.2 indexes had no Arabic normalisation)
                 log.warning("collection %s was indexed with text format %s (current %s): re-ingest it "
-                            "for full keyword-search quality", folder, tf or "1", TEXT_FORMAT)
+                            "for full keyword-search quality", self.folder, tf or "1", TEXT_FORMAT)
 
     # ------------------------------------------------------------------ meta
+    @property
+    def memory(self):
+        from .memory import AgentMemory
+        return AgentMemory(self)
+
     def get_meta(self, k: str) -> str | None:
         r = self.db.execute("SELECT v FROM meta WHERE k=?", (k,)).fetchone()
         return r[0] if r else None
@@ -128,14 +172,35 @@ class Collection:
 
     # ------------------------------------------------------------------ write
     def find_document(self, doc_key: str) -> dict | None:
-        r = self.db.execute("SELECT id, name, sha256, n_chunks FROM documents WHERE doc_key=?", (doc_key,)).fetchone()
-        return dict(zip(("id", "name", "sha256", "n_chunks"), r)) if r else None
+        with self._db_lock:
+            if self.read_only:
+                r = self.db.execute("SELECT id,name,sha256,n_chunks,NULL FROM documents WHERE doc_key=?",
+                                    (doc_key,)).fetchone()
+            else:
+                r = self.db.execute("SELECT id,name,sha256,n_chunks,digest FROM documents "
+                                    "LEFT JOIN ingestion_keys ON doc_id=id WHERE doc_key=?", (doc_key,)).fetchone()
+        return dict(zip(("id", "name", "sha256", "n_chunks", "ingestion_key"), r)) if r else None
+
+    def reusable_vectors(self, keys: list[bytes]) -> dict[bytes, np.ndarray]:
+        """Fetch one live occurrence per exact input, within this collection only."""
+        import numpy as np
+        with self._db_lock:
+            marks = ",".join("?" * len(keys))
+            rows = self.db.execute(
+                f"SELECT digest,emb FROM (SELECT digest,MIN(chunk_id) AS chunk_id FROM embedding_keys "
+                f"WHERE digest IN ({marks}) GROUP BY digest) AS k JOIN chunks_vec v ON v.chunk_id=k.chunk_id", keys)
+            return {key: np.frombuffer(blob, dtype=np.int8) for key, blob in rows}
 
     def add_document(self, doc_key: str, name: str, sha256: str, pages: int, pages_without_text: int,
-                     chunks: list, vectors_i8: np.ndarray, entity_counts: list, meta: dict | None = None,
-                     aliases: list[tuple[str, str]] | None = None) -> int:
+                     chunks: list, vectors_i8: np.ndarray | None, entity_counts: list, meta: dict | None = None,
+                     aliases: list[tuple[str, str]] | None = None, *, embedding_keys: list[bytes] | None = None,
+                     ingestion_key: str | None = None) -> int:
         """chunks: list[Chunk]; entity_counts: list[Counter[Entity,int]] aligned with chunks;
         aliases: (key_a, key_b) pairs that name the same thing (merged when the graph is built)."""
+        if self.has_vectors != (vectors_i8 is not None) or (self.has_vectors and len(vectors_i8) != len(chunks)):
+            raise ValueError("incomplete or incompatible document vectors")
+        if vectors_i8 is not None:
+            import numpy as np
         sample = "\n".join(ch.text for ch in chunks[:200])
         doc_lang = latin_lang(sample) or "fr"          # for chunks too short to tell (tables)
         doc_main = detect_lang(sample) or doc_lang
@@ -153,8 +218,10 @@ class Collection:
                             (doc_key, name, sha256, pages, pages_without_text, len(chunks),
                              json.dumps(meta or {}, ensure_ascii=False), time.time()))
                 doc_id = cur.lastrowid
+                if ingestion_key:
+                    cur.execute("INSERT INTO ingestion_keys VALUES(?,?)", (doc_id, ingestion_key))
                 df_delta: dict[int, int] = {}
-                for ch, vec, ents in zip(chunks, vectors_i8, entity_counts):
+                for i, (ch, ents) in enumerate(zip(chunks, entity_counts, strict=True)):
                     cur.execute("INSERT INTO chunks(doc_id,ordinal,context,text,kind,page_start,page_end,lang)"
                                 " VALUES(?,?,?,?,?,?,?,?)",
                                 (doc_id, ch.ordinal, ch.context, ch.text, ch.kind, ch.page_start, ch.page_end,
@@ -162,8 +229,11 @@ class Collection:
                     cid = cur.lastrowid
                     cur.execute("INSERT INTO chunks_fts(rowid, stem) VALUES(?,?)",
                                 (cid, stem_text(ch.context + "\n" + ch.text, latin_lang(ch.text) or doc_lang)))
-                    cur.execute("INSERT INTO chunks_vec(chunk_id, emb) VALUES(?, vec_int8(?))",
-                                (cid, np.ascontiguousarray(vec, dtype=np.int8).tobytes()))
+                    if vectors_i8 is not None:
+                        cur.execute("INSERT INTO chunks_vec(chunk_id, emb) VALUES(?, vec_int8(?))",
+                                    (cid, np.ascontiguousarray(vectors_i8[i], dtype=np.int8).tobytes()))
+                        if embedding_keys:
+                            cur.execute("INSERT INTO embedding_keys VALUES(?,?)", (cid, embedding_keys[i]))
                     in_chunk: set[int] = set()       # one key may come with several labels
                     for ent, tf in ents.items():
                         eid = self._entity_id(cur, ent)
@@ -201,7 +271,8 @@ class Collection:
                         part + part)
             cur.execute(f"DELETE FROM mentions WHERE chunk_id IN ({q})", part)
             cur.execute(f"DELETE FROM chunks_fts WHERE rowid IN ({q})", part)
-            cur.execute(f"DELETE FROM chunks_vec WHERE chunk_id IN ({q})", part)
+            if self.has_vectors:
+                cur.execute(f"DELETE FROM chunks_vec WHERE chunk_id IN ({q})", part)
         cur.execute("DELETE FROM chunks WHERE doc_id=?", (doc_id,))
         cur.execute("DELETE FROM aliases WHERE doc_id=?", (doc_id,))
         cur.execute("DELETE FROM documents WHERE id=?", (doc_id,))
@@ -213,6 +284,8 @@ class Collection:
             cur.execute(f"DELETE FROM entities WHERE id IN ({q})", part)
 
     def delete_document(self, doc_key: str) -> bool:
+        if self.read_only:
+            raise ValueError("vector collections are read-only in lexical mode")
         with self.write_lock, self._db_lock:
             cur = self.db.cursor()
             cur.execute("BEGIN IMMEDIATE")
@@ -249,6 +322,7 @@ class Collection:
 
     def search_vec(self, q_i8: np.ndarray, limit: int) -> list[tuple[int, float]]:
         """[(chunk_id, cosine distance)] nearest first: exact int8 scan (sqlite-vec)."""
+        import numpy as np
         with self._db_lock:
             return self.db.execute(
                 "SELECT chunk_id, distance FROM chunks_vec WHERE emb MATCH vec_int8(?) AND k=?",
@@ -256,6 +330,7 @@ class Collection:
 
     def vectors(self, ids: list[int]) -> dict[int, np.ndarray]:
         """Stored int8 embeddings of the given chunks."""
+        import numpy as np
         out: dict[int, np.ndarray] = {}
         ids = list(ids)
         for i in range(0, len(ids), 500):
@@ -297,8 +372,24 @@ class Collection:
             with self._db_lock:
                 rows = self.db.execute(
                     f"SELECT c.id, d.doc_key, d.name, c.ordinal, c.context, c.text, c.kind, c.page_start, "
-                    f"c.page_end FROM chunks c JOIN documents d ON d.id=c.doc_id WHERE c.id IN ({q})", part).fetchall()
+                    f"c.page_end, d.n_chunks FROM chunks c JOIN documents d ON d.id=c.doc_id WHERE c.id IN ({q})", part).fetchall()
             out.update({r[0]: ChunkRow(*r) for r in rows})
+        return out
+
+    def document_leads(self, keys: list[str]) -> dict[str, str]:
+        """Short document identity hints, restricted to already selected files."""
+        out = {}
+        with self._db_lock:
+            for offset in range(0, len(keys), 400):
+                part = keys[offset:offset + 400]
+                marks = ",".join("?" for _ in part)
+                # A short cover line often precedes the subject or author.
+                for key, heading, body in self.db.execute(
+                        f"SELECT d.doc_key,substr(c.context,1,180),substr(c.text,1,420) "
+                        f"FROM documents d JOIN chunks c ON c.doc_id=d.id AND c.ordinal<=1 "
+                        f"WHERE d.doc_key IN ({marks}) ORDER BY d.id,c.ordinal", part):
+                    if key not in out or len(out[key]) < 120:
+                        out[key] = (out.get(key, "") + " " + (heading or "") + " " + body)[:600]
         return out
 
     def doc_tails(self, chunk_ids: list[int], n: int = 2) -> dict[int, list[int]]:
@@ -330,6 +421,10 @@ class Collection:
                     "ORDER BY c.ordinal LIMIT ?", (doc_key, limit))]
         rows = self.get_chunks(ids)
         return [rows[i] for i in ids if i in rows]
+
+    def node_count(self) -> int:
+        with self._db_lock:
+            return self.db.execute("SELECT (SELECT COUNT(*) FROM chunks) + (SELECT COUNT(*) FROM entities)").fetchone()[0]
 
     def chunk_count(self) -> int:
         v = self.data_version()
@@ -413,8 +508,24 @@ class Collection:
         return out
 
     # ------------------------------------------------------------------ graph
+    def overview(self, topics: int | None = None) -> dict:
+        """Keep one snapshot per open collection. Versions restart after a drop."""
+        if not self.has_vectors:
+            raise ValueError("overview requires a vector index")
+        from .overview import build_overview
+
+        with self._overview_lock:
+            version = self.data_version()
+            cached = self._overview_cache
+            if cached is None or cached[:2] != (version, topics):
+                cached = (version, topics, build_overview(self, topics))
+                self._overview_cache = cached
+            return deepcopy(cached[2])
+
     def graph(self) -> tuple[Graph, np.ndarray, np.ndarray] | None:
         """Graph for the current data version; rebuilt lazily after writes."""
+        from .graph import GRAPH_FORMAT, Graph
+        import numpy as np
         version = self.data_version()
         with self._graph_lock:
             if self._graph is not None and self._graph_version == version:
@@ -441,6 +552,7 @@ class Collection:
 
     def entity_positions(self, eids: list[int]) -> list[int]:
         """Canonical (alias-merged) graph position of each entity id (-1 if unknown)."""
+        import numpy as np
         if not eids or self._graph_ids is None:
             return [-1] * len(eids)
         ent_ids = self._graph_ids[1]
@@ -452,6 +564,7 @@ class Collection:
     def alias_members(self, eids: list[int]) -> dict[int, int]:
         """Entities merged with the given ones by aliases (shared node in the graph):
         {member entity id: the given entity id it belongs to}. Call after graph()."""
+        import numpy as np
         out = {e: e for e in eids}
         if not eids or self._graph_ids is None or self._entity_canon is None:
             return out
@@ -467,6 +580,7 @@ class Collection:
 
     def chunk_positions(self, cids: list[int]) -> list[int]:
         """Dense graph position of each chunk id (-1 if unknown). Call after graph()."""
+        import numpy as np
         if not cids or self._graph_ids is None:
             return [-1] * len(cids)
         a = np.asarray(cids, dtype=np.int64)
@@ -475,6 +589,8 @@ class Collection:
         return [int(self._chunk_order[i]) if k else -1 for i, k in zip(p, ok)]
 
     def _build_graph(self) -> tuple[Graph, tuple[np.ndarray, np.ndarray]]:
+        from .graph import Graph
+        import numpy as np
         def fetch(sql: str, cols: int) -> np.ndarray:   # batched -> no giant list of Python tuples
             parts = []
             cur = self.db.execute(sql)

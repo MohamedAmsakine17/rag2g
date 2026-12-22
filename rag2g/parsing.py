@@ -38,6 +38,8 @@ class ParseReport:
     pages_ocr: int = 0            # scanned pages read with the built-in OCR (rag2g.ocr)
     allow_ocr: bool = True        # False: leave scans to the caller's OCR (olmOCR first)
     skipped: list[str] = field(default_factory=list)
+    max_archive_bytes: int = 256 * 2**20
+    max_archive_members: int = 1000
 
 
 IMAGES = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}
@@ -309,7 +311,12 @@ def _pdf_page(page, pno: int, body_size: float, report: ParseReport) -> Iterator
         items.append((t.bbox[1], Block("table", "", pno, header=header, rows=rows)))
 
     text_chars = sum(len(b.text) + sum(len(c) for r in b.rows for c in r) for _, b in items)
-    if text_chars < 40 and (not any_text or page.get_images(full=False)):
+    # Broken Arabic font mappings can leave an apparently full but unusable
+    # text layer. Prefer a successful OCR recovery, retaining native fallback.
+    sample = "".join(b.text for _, b in items)[:6000]
+    broken = (len(re.findall(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]", sample)) >= 8
+              and bool(re.search(r"[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]", sample)))
+    if broken or (text_chars < 40 and (not any_text or page.get_images(full=False))):
         ocr_blocks = list(_ocr_page(page, pno, report))   # a scan, maybe with a printed page number
         if ocr_blocks:
             yield from ocr_blocks
@@ -694,6 +701,9 @@ def _json(text: str, report: ParseReport) -> Iterator[Block]:
 
 def _zip(data, report: ParseReport) -> Iterator[Block]:
     with zipfile.ZipFile(_open_binary(data)) as z:
+        if len(z.infolist()) > report.max_archive_members or sum(
+                info.file_size for info in z.infolist()) > report.max_archive_bytes:
+            raise ValueError("archive expansion budget exceeded")
         for info in z.infolist():
             if info.is_dir():
                 continue

@@ -1,13 +1,14 @@
 """HTTP API (FastAPI). One process, one worker: every extra worker would duplicate the model.
 
-Auth: `Authorization: Bearer <RAG_SERVICE_TOKEN>` (when set).
-Tenancy: `X-Tenant-Id` header (any id, e.g. a GUID); data is isolated per tenant folder.
+Auth: scoped tenant credentials or the legacy shared service token.
+Tenancy: X-Tenant-Id selects a folder. Only scoped credentials bind that choice.
 The query body: {collection, query, topK, ...}.
 """
 from __future__ import annotations
 
 import gc
 import hashlib
+import hmac
 import json
 import os
 import platform
@@ -15,11 +16,13 @@ import re
 import threading
 import time
 import unicodedata
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import psutil
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, Response
+from fastapi.routing import APIRoute
 from pydantic import BaseModel, Field
 
 from .engine import _NAME_OK, QueryOptions, RagEngine, default_engine
@@ -41,8 +44,24 @@ _INLINE = {".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg",
 _ingest_gate = threading.Semaphore(1)      # one ingestion at a time keeps peak RAM bounded
 _engine: RagEngine | None = None
 _proc = psutil.Process()
+_max_requests = int(os.getenv("RAG_MAX_REQUESTS", "8"))
+if _max_requests < 1:
+    raise ValueError("RAG_MAX_REQUESTS must be positive")
+_requests = threading.BoundedSemaphore(_max_requests)
 
-app = FastAPI(title="rag2g — Graph RAG in 2 GB", version=VERSION)
+
+@asynccontextmanager
+async def _lifespan(app):
+    global _engine
+    instance = engine()
+    try:
+        yield
+    finally:
+        instance.close()
+        _engine = None
+
+
+app = FastAPI(title="rag2g — Graph RAG in 2 GB", version=VERSION, lifespan=_lifespan)
 
 
 def engine() -> RagEngine:
@@ -52,13 +71,52 @@ def engine() -> RagEngine:
     return _engine
 
 
-def auth(authorization: str = Header(default="")) -> None:
-    if _TOKEN and authorization != f"Bearer {_TOKEN}":
+def _tenant_tokens(config: str | None) -> dict[str, tuple[str, str]]:
+    if config is None:
+        return {}
+    if _TOKEN:
+        raise ValueError("configure either RAG_TENANT_TOKENS or RAG_SERVICE_TOKEN")
+    grants = json.loads(config)
+    if not isinstance(grants, dict) or not grants:
+        raise ValueError("expected a nonempty tenant token mapping")
+    tokens = {}
+    seen = set()
+    for name, roles in grants.items():
+        if not _NAME_OK.fullmatch(name) or name.endswith(".") or name.lower() in seen:
+            raise ValueError("invalid or ambiguous tenant name")
+        seen.add(name.lower())
+        if not isinstance(roles, dict) or not roles or roles.keys() - {"read", "write"}:
+            raise ValueError("each tenant needs read or write credentials")
+        for role, token in roles.items():
+            if not isinstance(token, str) or not re.fullmatch(r"[!-~]{16,}", token) or token in tokens:
+                raise ValueError("tenant credentials must be unique printable tokens of at least 16 characters")
+            tokens[token] = (name, role)
+    return tokens
+
+
+_GRANTS = _tenant_tokens(os.getenv("RAG_TENANT_TOKENS"))
+
+
+def auth(request: Request) -> None:
+    authorization = request.headers.get("authorization", "")
+    x_tenant_id = request.headers.get("x-tenant-id", "default")
+    if any(len(request.headers.getlist(h)) > 1 for h in ("authorization", "x-tenant-id")):
+        raise HTTPException(400, "ambiguous credentials")
+    supplied = authorization.encode()
+    if _GRANTS:
+        grant = next((g for key, g in _GRANTS.items()
+                      if hmac.compare_digest(supplied, f"Bearer {key}".encode())), None)
+        if grant is None:
+            raise HTTPException(401, "invalid credentials")
+        read = request.method == "GET" or request.scope["route"].path == "/v1/query"
+        if grant[0] != x_tenant_id or (not read and grant[1] != "write"):
+            raise HTTPException(403, "operation not allowed")
+    elif _TOKEN and not hmac.compare_digest(supplied, f"Bearer {_TOKEN}".encode()):
         raise HTTPException(401, "invalid service token")
 
 
 def tenant(x_tenant_id: str = Header(default="default")) -> str:
-    if not _NAME_OK.match(x_tenant_id):            # it becomes a folder name
+    if not _NAME_OK.fullmatch(x_tenant_id):
         raise HTTPException(422, f"invalid tenant id: {x_tenant_id!r}")
     return x_tenant_id
 
@@ -72,11 +130,6 @@ def _trim_memory() -> None:
             ctypes.CDLL("libc.so.6").malloc_trim(0)
         except OSError:
             pass
-
-
-@app.on_event("startup")
-def _startup() -> None:
-    engine()          # load the model once, before the first request
 
 
 @app.get("/", include_in_schema=False)
@@ -93,65 +146,97 @@ def health():
         import resource
         peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
     e = engine()
-    return {"status": "ok", "version": VERSION, "embedder": e.embedder.name, "dim": e.embedder.dim,
+    return {"status": "ok", "version": VERSION, "default_mode": e.default_mode,
+            "embedder": e.embedder.name if e.embedder else "lexical", "dim": e.embedder.dim if e.embedder else 0,
             "rss_mb": round(m.rss / 2**20, 1), "peak_mb": round(peak / 2**20, 1),
             "memory_limit_mb": _MEM_LIMIT // 2**20 or None}
 
 
 # ---------------------------------------------------------------- collections & documents
 
-@app.get("/v1/collections", dependencies=[Depends(auth)])
+class _ProtectedRoute(APIRoute):
+    """Reject unauthorized or excess work before FastAPI parses request bodies."""
+    def get_route_handler(self):
+        handle = super().get_route_handler()
+
+        async def guarded(request: Request):
+            auth(request)
+            tenant(request.headers.get("x-tenant-id", "default"))
+            if not _requests.acquire(blocking=False):
+                raise HTTPException(503, "request budget exceeded")
+            try:
+                return await handle(request)
+            finally:
+                _requests.release()
+
+        return guarded
+
+
+app.router.route_class = _ProtectedRoute
+
+@app.get("/v1/collections")
 def list_collections(t: str = Depends(tenant)):
     e = engine()
     return [{"name": c, **e.collection(t, c).stats()} for c in e.list_collections(t)]
 
 
-@app.get("/v1/collections/{collection}", dependencies=[Depends(auth)])
+@app.get("/v1/collections/{collection}")
 def collection_stats(collection: str, t: str = Depends(tenant)):
     col = _col(t, collection)
     return {"name": collection, **col.stats()}
 
 
-@app.delete("/v1/collections/{collection}", dependencies=[Depends(auth)])
+@app.delete("/v1/collections/{collection}")
 def drop_collection(collection: str, t: str = Depends(tenant)):
-    if not engine().drop_collection(t, collection):
+    try:
+        dropped = engine().drop_collection(t, collection)
+    except ValueError as ex:
+        raise HTTPException(422, str(ex)) from ex
+    if not dropped:
         raise HTTPException(404, "collection not found")
     return {"deleted": collection}
 
 
-@app.get("/v1/collections/{collection}/overview", dependencies=[Depends(auth)])
+@app.get("/v1/collections/{collection}/overview")
 def overview(collection: str, topics: int | None = None, t: str = Depends(tenant)):
     """Main topics of the collection (k-means over chunk vectors, labelled without an LLM)."""
+    if engine().embedder is None:
+        raise HTTPException(409, "overview requires a vector index")
     r = engine().overview(t, collection, topics=None if topics is None else max(1, min(topics, 30)))
     if r.get("error"):
         raise HTTPException(404, r["error"])
     return r
 
 
-@app.get("/v1/collections/{collection}/documents", dependencies=[Depends(auth)])
+@app.get("/v1/collections/{collection}/documents")
 def list_documents(collection: str, t: str = Depends(tenant)):
     return _col(t, collection).documents()
 
 
-@app.post("/v1/collections/{collection}/documents", dependencies=[Depends(auth)])
+@app.post("/v1/collections/{collection}/documents")
 def upload_document(collection: str, file: UploadFile = File(...), doc_key: str | None = Form(None),
                     metadata: str | None = Form(None), force: bool = Form(False), ocr: bool = Form(True),
                     t: str = Depends(tenant)):
     """Index one file (PDF, DOCX, XLSX, PPTX, TXT, MD, CSV, JSON incl. OCR output, HTML, ZIP).
     Re-uploading the same doc_key replaces it atomically; identical content is a no-op."""
-    if _MEM_LIMIT and _proc.memory_info().rss > 0.85 * _MEM_LIMIT:
-        _trim_memory()
-        if _proc.memory_info().rss > 0.85 * _MEM_LIMIT:
-            raise HTTPException(503, "memory budget nearly exhausted; retry later")
-    data = file.file.read(_MAX_UPLOAD + 1)
-    if len(data) > _MAX_UPLOAD:
-        raise HTTPException(413, f"file larger than {_MAX_UPLOAD // 2**20} MB")
     try:
         meta = json.loads(metadata) if metadata else None
+        if meta is not None and not isinstance(meta, dict):
+            raise HTTPException(422, "metadata must be an object")
     except json.JSONDecodeError as ex:
         raise HTTPException(422, f"metadata is not JSON: {ex}") from ex
     name = Path(file.filename or "document").name
     with _ingest_gate:
+        limit = min(_MAX_UPLOAD, engine().limits.max_file_mb * 2**20)
+        if file.size is not None and file.size > limit:
+            raise HTTPException(413, "file exceeds upload budget")
+        if _MEM_LIMIT:
+            available = int(0.85 * _MEM_LIMIT) - _proc.memory_info().rss
+            if available < (file.size if file.size is not None else limit):
+                raise HTTPException(503, "insufficient memory budget for upload")
+        data = file.file.read(limit + 1)
+        if len(data) > limit:
+            raise HTTPException(413, "file exceeds upload budget")
         try:
             res = engine().ingest(t, collection, name, data, doc_key=doc_key,
                                   meta=meta, force=force, ocr=ocr)
@@ -176,7 +261,7 @@ def _kept_file(t: str, collection: str, doc_key: str, name: str) -> Path:
     return engine().data_dir / t / collection / "files" / (stem + Path(name).suffix.lower())
 
 
-@app.get("/v1/collections/{collection}/documents/{doc_key}/file", dependencies=[Depends(auth)])
+@app.get("/v1/collections/{collection}/documents/{doc_key}/file")
 def document_file(collection: str, doc_key: str, t: str = Depends(tenant)):
     """The original uploaded file (kept when RAG_KEEP_FILES=1, the default)."""
     doc = _col(t, collection).find_document(doc_key)
@@ -193,7 +278,7 @@ def document_file(collection: str, doc_key: str, t: str = Depends(tenant)):
                         content_disposition_type="inline" if media else "attachment", headers=headers)
 
 
-@app.get("/v1/collections/{collection}/documents/{doc_key}/page/{page}.png", dependencies=[Depends(auth)])
+@app.get("/v1/collections/{collection}/documents/{doc_key}/page/{page}.png")
 def document_page(collection: str, doc_key: str, page: int, hl: str = "", zoom: float = 1.6,
                   t: str = Depends(tenant)):
     """One page of a kept PDF as a PNG, with the lines of `hl` (the cited passage) highlighted:
@@ -265,9 +350,11 @@ def _needles(text: str) -> list[str]:
     return [n for n in out if not (n in seen or seen.add(n))][:120]
 
 
-@app.delete("/v1/collections/{collection}/documents/{doc_key}", dependencies=[Depends(auth)])
+@app.delete("/v1/collections/{collection}/documents/{doc_key}")
 def delete_document(collection: str, doc_key: str, t: str = Depends(tenant)):
     col = _col(t, collection)
+    if col.read_only:
+        raise HTTPException(409, "vector collections are read-only in lexical mode")
     doc = col.find_document(doc_key)
     if not col.delete_document(doc_key):
         raise HTTPException(404, "document not found")
@@ -276,30 +363,75 @@ def delete_document(collection: str, doc_key: str, t: str = Depends(tenant)):
     return {"deleted": doc_key}
 
 
+class MemoryBody(BaseModel):
+    agent: str
+    value: str
+    source: str
+    key: str | None = None
+    ttl: int | None = Field(None, strict=True)
+    expected_revision: int | None = Field(None, ge=0, strict=True)
+
+
+def _memory_call(fn, **kwargs):
+    from .memory import RevisionConflict
+    try:
+        return fn(**kwargs)
+    except (RevisionConflict, PermissionError) as ex:
+        raise HTTPException(409, str(ex)) from ex
+    except ValueError as ex:
+        raise HTTPException(422, str(ex)) from ex
+
+
+@app.post("/v1/collections/{collection}/memory")
+def remember(collection: str, body: MemoryBody, t: str = Depends(tenant)):
+    return _memory_call(_col(t, collection).memory.remember, **body.model_dump())
+
+
+@app.get("/v1/collections/{collection}/memory")
+def recall(collection: str, agent: str, query: str = "", key: str | None = None,
+           history: bool = False, limit: int = 10, t: str = Depends(tenant)):
+    return _memory_call(_col(t, collection).memory.recall, agent=agent, query=query,
+                        key=key, history=history, limit=limit)
+
+
+@app.delete("/v1/collections/{collection}/memory")
+def forget(collection: str, agent: str, key: str, t: str = Depends(tenant)):
+    return {"deleted": _memory_call(_col(t, collection).memory.forget, agent=agent, key=key)}
+
+
 # ---------------------------------------------------------------- query
 
 class QueryBody(BaseModel):
     collection: str
     query: str = Field(min_length=1, max_length=4000)
     topK: int = Field(5, ge=1, le=50)
-    mode: str = Field("graph", pattern="^(graph|hybrid|bm25|dense)$")
+    mode: str | None = Field(None, pattern="^(graph|hybrid|bm25|dense)$")
     maxContextChars: int = Field(6000, ge=500, le=100_000)
     maxPerDoc: int = Field(3, ge=0, le=50)
+    answerBoost: float = Field(0.0, ge=0, le=1)
+    adaptive: bool = False
+    verify: bool = False
     # other phrasings or translations of the question (e.g. from the agent's LLM): all are searched
     altQueries: list[str] = Field(default_factory=list, max_length=4)
     # only these files: glob patterns on file names or doc_keys, e.g. ["cv_*"]
     files: list[str] = Field(default_factory=list, max_length=20)
 
 
-@app.post("/v1/query", dependencies=[Depends(auth)])
+@app.post("/v1/query")
 def query(body: QueryBody, t: str = Depends(tenant)):
     """Returns ranked chunks with citations and a ready-to-inject `context` string."""
     try:
         r = engine().query(t, body.collection, body.query,
-                           QueryOptions(top_k=body.topK, mode=body.mode, max_context_chars=body.maxContextChars,
+                           QueryOptions(top_k=body.topK, mode=body.mode or engine().default_mode,
+                                        max_context_chars=body.maxContextChars,
                                         max_per_doc=body.maxPerDoc,
+                                        answer_boost=body.answerBoost,
+                                        adaptive=body.adaptive,
+                                        verify=body.verify,
                                         alt_queries=[x[:4000] for x in body.altQueries],
                                         files=[x[:200] for x in body.files]))
+    except TimeoutError as ex:
+        raise HTTPException(504, str(ex)) from ex
     except ValueError as ex:
         raise HTTPException(422, str(ex)) from ex
     if r.get("error") == "collection not found":
@@ -322,6 +454,6 @@ def serve(host: str = "127.0.0.1", port: int = 8090) -> None:
 
     t0 = time.time()
     engine()
-    print(f"rag2g {VERSION}: model loaded in {time.time() - t0:.1f}s, rss={_proc.memory_info().rss / 2**20:.0f}MB")
+    print(f"rag2g {VERSION}: engine ready in {time.time() - t0:.1f}s, rss={_proc.memory_info().rss / 2**20:.0f}MB")
     print(f"web UI: http://{'127.0.0.1' if host in ('0.0.0.0', '::') else host}:{port}/")
     uvicorn.run(app, host=host, port=port, workers=1, log_level="info")

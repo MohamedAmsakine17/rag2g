@@ -1,5 +1,12 @@
 .venv/
+/audit/
+.env
+.env.*
+.pypirc
 data/
+!/rag2g/data/
+/rag2g/data/*
+!/rag2g/data/org_lexicon.tsv
 models/
 __pycache__/
 *.pyc

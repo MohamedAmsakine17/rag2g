@@ -42,8 +42,6 @@ def _lexicon() -> tuple[dict[str, str], dict[str, str]]:
     """(surface form -> concept, stem -> concept); concepts starting with '_' are ignorable."""
     surf: dict[str, str] = {}
     stems: dict[str, str] = {}
-    if not LEXICON.exists():
-        return surf, stems
     for line in LEXICON.read_text(encoding="utf-8").splitlines():
         cols = line.split("\t")
         if len(cols) < 4 or not cols[0].strip():

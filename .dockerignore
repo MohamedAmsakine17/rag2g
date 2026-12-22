@@ -1,6 +1,8 @@
-.venv
-data
-models
-bench
+*
+!requirements.txt
+!scripts/
+!scripts/download_model.py
+!rag2g/
+!rag2g/**
 **/__pycache__
 *.sqlite

@@ -1,9 +1,9 @@
 """Ingestion and retrieval over collections.
 
 Retrieval ("graph" mode, the default):
-  1. BM25 (FTS5, stemmed French)  -> top C chunks
-  2. dense (sqlite-vec int8)      -> top C chunks
-  3. hybrid = RRF(1, 2)
+  1. dense (sqlite-vec int8) -> top C chunks
+  2. multilingual BM25 (FTS5) with dense-assisted spelling -> top C chunks
+  3. hybrid = normalized score fusion (optional RRF)
   4. query entities: exact normalised keys + fuzzy label match (entities_fts)
   5. PPR on the entity<->chunk graph seeded by top hybrid chunks + query entities
   5b. entity: chunks that mention an entity the question names exactly (ID, amount, name...)
@@ -16,24 +16,29 @@ from __future__ import annotations
 
 import fnmatch
 import gc
+import hashlib
+import json
+import math
 import os
 import re
 import threading
 import time
 from collections import OrderedDict
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import numpy as np
+if TYPE_CHECKING:
+    import numpy as np
+    from .embed import OnnxEmbedder
 
 from .bridge import answer_types, content_stems, find_bridges, idf_table, number_terms, rank_hop2, signature_lines
 from .chunking import chunk_blocks
-from .embed import OnnxEmbedder, to_int8
 from .extract import Entity, EntityExtractor, extract_aliases, extract_bilingual_aliases, name_ngram_keys, translit_key
-from .overview import build_overview, overview_context
 from .parsing import SUPPORTED, ParseReport, parse
 from .store import Collection, sha256_bytes
-from .text import detect_lang, edit_distance, fold, fts_query, is_arabic, is_stop, query_forms, query_word_forms, stem, stem_text, tokens
+from .text import (TEXT_FORMAT, detect_lang, edit_distance, fold, fts_query, is_arabic,
+                   is_stop, query_forms, query_word_forms, stem, stem_text, tokens)
 
 _NAME_OK = re.compile(r"^(?!\.+$)[A-Za-z0-9_.\-]{1,64}$")     # not "." or ".." (path escape)
 RRF_K = 60
@@ -82,6 +87,32 @@ class QueryOptions:
     docset_w_entity: float = 2.0
     bm25_confidence: float = 0.5        # >0: scale the BM25 list by how much of the question's idf
                                         # mass its best hit matches, saturating at this share (0 = off)
+    answer_boost: float = 0.0           # relative bonus for passages with the requested answer type
+    adaptive: bool = False              # bounded query, document and passage evidence
+    verify: bool = False                # withhold passages that fail local evidence checks
+
+
+@dataclass(frozen=True)
+class ResourceLimits:
+    """Per-engine ceilings. Zero disables the optional graph and deadline checks."""
+    max_file_mb: int = 100
+    max_archive_mb: int = 256
+    max_archive_members: int = 1000
+    max_chunks_per_file: int = 100000
+    max_candidates: int = 1000
+    max_context_chars: int = 100000
+    max_graph_nodes: int = 0
+    query_timeout_ms: int = 0
+    max_rerank_chunks: int = 48
+
+    def __post_init__(self):
+        for f in fields(self):
+            if getattr(self, f.name) < (0 if f.name in ("max_graph_nodes", "query_timeout_ms") else 1):
+                raise ValueError(f"invalid resource limit: {f.name}")
+
+    @classmethod
+    def from_env(cls):
+        return cls(**{f.name: int(os.getenv("RAG_" + f.name.upper(), f.default)) for f in fields(cls)})
 
 
 @dataclass
@@ -97,32 +128,60 @@ class IngestResult:
     skipped: list[str] = field(default_factory=list)
     seconds: float = 0.0
     error: str | None = None
+    embedded_chunks: int = 0
+    reused_chunks: int = 0
 
 
 class RagEngine:
-    def __init__(self, data_dir: str | Path, embedder: OnnxEmbedder, extractor: EntityExtractor | None = None,
-                 max_open_collections: int = 16):
+    def __init__(self, data_dir: str | Path, embedder: OnnxEmbedder | None, extractor: EntityExtractor | None = None,
+                 max_open_collections: int = 16, limits: ResourceLimits | None = None):
         self.data_dir = Path(data_dir)
         self.embedder = embedder
+        self.limits = limits or ResourceLimits()
+        if max_open_collections < 1:
+            raise ValueError("max_open_collections must be positive")
+        self.default_mode = "graph" if embedder is not None else "bm25"
         self.extractor = extractor or EntityExtractor()
         self._open: OrderedDict[tuple[str, str], Collection] = OrderedDict()
         self._lock = threading.Lock()
         self.max_open = max_open_collections
 
     # ------------------------------------------------------------ collections
-    def collection(self, tenant: str, name: str, create: bool = True) -> Collection | None:
-        for v in (tenant, name):
-            if not _NAME_OK.match(v):
+    def close(self) -> None:
+        """Release collection handles after callers have drained in-flight operations."""
+        with self._lock:
+            for col in self._open.values():
+                col.close()
+            self._open.clear()
+        if self.embedder is not None:
+            from .embed import OnnxEmbedder
+            if isinstance(self.embedder, OnnxEmbedder):
+                self.embedder.close()
+
+    def _folder(self, *names: str) -> Path:
+        folder = self.data_dir
+        for v in names:
+            if not _NAME_OK.fullmatch(v) or (os.name == "nt" and (v.endswith(".") or Path(v).is_reserved())):
                 raise ValueError(f"invalid tenant/collection name: {v!r}")
+            folder = folder / v
+            if folder.is_symlink():
+                raise ValueError("tenant and collection folders cannot be symbolic links")
+        return folder
+
+    def collection(self, tenant: str, name: str, create: bool = True) -> Collection | None:
+        folder = self._folder(tenant, name)
         key = (tenant, name)
         with self._lock:
             if key in self._open:
                 self._open.move_to_end(key)
                 return self._open[key]
-            folder = self.data_dir / tenant / name
             if not create and not (folder / "index.sqlite").exists():
                 return None
-            col = Collection(folder, self.embedder.dim, self.embedder.name)
+            if self.embedder is None:
+                col = Collection(folder, 0, "lexical")
+            else:
+                col = Collection(folder, self.embedder.dim, self.embedder.name,
+                                 fingerprint=getattr(self.embedder, "fingerprint", None))
             self._open[key] = col
             while len(self._open) > self.max_open:
                 _, old = self._open.popitem(last=False)
@@ -130,23 +189,59 @@ class RagEngine:
             return col
 
     def list_collections(self, tenant: str) -> list[str]:
-        d = self.data_dir / tenant
-        return sorted(p.parent.name for p in d.glob("*/index.sqlite")) if d.exists() else []
+        d = self._folder(tenant)
+        return sorted(p.parent.name for p in d.glob("*/index.sqlite")
+                      if _NAME_OK.fullmatch(p.parent.name) and not p.parent.is_symlink())
 
     def drop_collection(self, tenant: str, name: str) -> bool:
         import shutil
 
+        folder = self._folder(tenant, name)
+        if self.embedder is None:
+            existing = self.collection(tenant, name, create=False)
+            if existing and existing.read_only:
+                raise ValueError("vector collections are read-only in lexical mode")
         with self._lock:
             col = self._open.pop((tenant, name), None)
             if col:
                 col.close()
-        folder = self.data_dir / tenant / name
-        if folder.exists():
-            shutil.rmtree(folder)
-            return True
-        return False
+            if folder.exists():
+                shutil.rmtree(folder)
+                return True
+            return False
 
     # ------------------------------------------------------------ ingest
+    def _document_vectors(self, col, chunks, force, result):
+        """Only reuse exact rendered inputs with a provider-supplied model fingerprint."""
+        if self.embedder is None:
+            return None, []
+        import numpy as np
+        from .embed import to_int8
+
+        vectors = np.empty((len(chunks), self.embedder.dim), dtype=np.int8)
+        fingerprint = getattr(self.embedder, "fingerprint", None)
+        keys, first = [], {}
+        for start in range(0, len(chunks), 64):
+            texts = [c.embed_text() for c in chunks[start:start + 64]]
+            if not fingerprint:
+                vectors[start:start + len(texts)] = to_int8(self.embedder.embed_documents(texts))
+                result.embedded_chunks += len(texts)
+                continue
+            batch = [hashlib.sha256((fingerprint + "\0" + text).encode()).digest() for text in texts]
+            keys.extend(batch)
+            unique = {key: text for key, text in zip(batch, texts) if key not in first}
+            known = col.reusable_vectors(list(unique)) if unique and not force else {}
+            missing = [k for k in unique if k not in known]
+            if missing:
+                new = to_int8(self.embedder.embed_documents([unique[k] for k in missing]))
+                known.update(zip(missing, new, strict=True))
+            for i, key in enumerate(batch, start):
+                source = first.setdefault(key, i)
+                vectors[i] = known[key] if source == i else vectors[source]
+            result.embedded_chunks += len(missing)
+            result.reused_chunks += len(batch) - len(missing)
+        return vectors, keys
+
     def ingest(self, tenant: str, collection: str, name: str, data: bytes | Path,
                doc_key: str | None = None, meta: dict | None = None, force: bool = False,
                ocr: bool = True) -> IngestResult:
@@ -158,17 +253,48 @@ class RagEngine:
         if Path(name).suffix.lower() not in SUPPORTED:
             res.status = "unsupported"
             return res
-        raw = data.read_bytes() if isinstance(data, Path) else data
+        limit = self.limits.max_file_mb * 2**20
+        if isinstance(data, Path):
+            with data.open("rb") as stream:
+                size = os.fstat(stream.fileno()).st_size
+                if size > limit:
+                    raise ValueError("file exceeds input budget")
+                raw = stream.read(size + 1)
+                if len(raw) != size:
+                    raise ValueError("file changed during read")
+        else:
+            raw = data
+        if len(raw) > limit:
+            raise ValueError("file exceeds input budget")
         digest = sha256_bytes(raw)
         col = self.collection(tenant, collection)
+        if col.read_only:
+            raise ValueError("vector collections are read-only in lexical mode")
         existing = col.find_document(doc_key)
-        if existing and existing["sha256"] == digest and not force:
+        # Bump the pipeline revision when changing parser, extraction or chunk boundaries.
+        from .ocr import available
+        pipeline = "pipeline-1"
+        if ocr and available():
+            pipeline = ["pipeline-3", os.getenv("RAG_OCR_ARABIC_RETRY", "1"),
+                        os.getenv("RAG_OCR_IMAGE"), os.getenv("TESSDATA_PREFIX")]
+        revision = sha256_bytes(json.dumps([
+            pipeline,
+            TEXT_FORMAT, name, meta, ocr, os.getenv("RAG_SPACY_MODEL"),
+            os.getenv("RAG_OCR"), os.getenv("RAG_OCR_LANGS"), os.getenv("RAG_OCR_DPI"),
+            getattr(self.embedder, "fingerprint", None),
+        ], sort_keys=True).encode())
+        if existing and existing["sha256"] == digest and existing["ingestion_key"] == revision and not force:
             res.status, res.chunks = "unchanged", existing["n_chunks"]
             return res
         try:
-            rep = ParseReport(allow_ocr=ocr)
+            rep = ParseReport(allow_ocr=ocr, max_archive_bytes=self.limits.max_archive_mb * 2**20,
+                              max_archive_members=self.limits.max_archive_members)
             title = Path(name).stem
-            chunks = list(chunk_blocks(parse(name, raw, rep), title))
+            chunks = []
+            for chunk in chunk_blocks(parse(name, raw, rep), title):
+                if len(chunks) >= self.limits.max_chunks_per_file:
+                    raise ValueError("document chunk budget exceeded")
+                chunks.append(chunk)
             del raw
             res.pages, res.pages_without_text, res.skipped = rep.pages, rep.pages_without_text, rep.skipped
             res.pages_ocr = rep.pages_ocr
@@ -177,12 +303,10 @@ class RagEngine:
             if not chunks:
                 res.status = "empty"           # e.g. scanned PDF: send it through OCR first
                 return res
-            vecs = np.zeros((len(chunks), self.embedder.dim), dtype=np.int8)
+            vecs, keys = self._document_vectors(col, chunks, force, res)
             ents, aliases = [], []
-            B = 64                              # embed + extract in slices: bounded peak RAM
-            for i in range(0, len(chunks), B):
-                part = chunks[i:i + B]
-                vecs[i:i + B] = to_int8(self.embedder.embed_documents([c.embed_text() for c in part]))
+            for i in range(0, len(chunks), 64):
+                part = chunks[i:i + 64]
                 texts = [c.context + "\n" + c.text for c in part]
                 ents.extend(self.extractor.extract_many(texts))
                 for t in texts:
@@ -190,7 +314,7 @@ class RagEngine:
                     aliases.extend(extract_bilingual_aliases(t))
             self._link_bare_names(col, chunks, ents)
             col.add_document(doc_key, name, digest, rep.pages, rep.pages_without_text, chunks, vecs, ents, meta,
-                             aliases=aliases)
+                             aliases=aliases, embedding_keys=keys, ingestion_key=revision)
             res.chunks = len(chunks)
             res.entities = len({e.key for c in ents for e in c})
         except Exception as e:  # noqa: BLE001 - report per-file failure, keep serving
@@ -229,23 +353,35 @@ class RagEngine:
         col = self.collection(tenant, collection, create=False)
         if col is None:
             return {"error": "collection not found", "topics": []}
-        key = (tenant, collection, col.data_version(), topics)
-        cache = self.__dict__.setdefault("_overviews", {})
-        if key not in cache:
-            for k in [k for k in cache if k[:2] == key[:2]]:
-                del cache[k]
-            cache[key] = build_overview(col, topics)
-        return cache[key]
+        return col.overview(topics)
 
     # ------------------------------------------------------------ query
     def query(self, tenant: str, collection: str, query: str, opts: QueryOptions | None = None) -> dict:
-        opts = opts or QueryOptions()
+        opts = opts or QueryOptions(mode=self.default_mode)
+        if opts.mode not in ("bm25", "graph", "hybrid", "dense"):
+            raise ValueError("invalid retrieval mode")
+        if not 0 <= opts.answer_boost <= 1:
+            raise ValueError("answer_boost must be between 0 and 1")
+        if self.embedder is None and opts.mode != "bm25":
+            raise ValueError("lexical-only engine supports bm25 only")
+        if not 1 <= opts.top_k <= self.limits.max_candidates:
+            raise ValueError("top_k outside candidate budget")
+        opts = replace(opts, max_context_chars=min(opts.max_context_chars, self.limits.max_context_chars),
+                       bridge_max_candidates=min(opts.bridge_max_candidates, self.limits.max_candidates))
+        deadline = time.monotonic() + self.limits.query_timeout_ms / 1000
+
+        def check_budget():
+            if self.limits.query_timeout_ms and time.monotonic() >= deadline:
+                raise TimeoutError("query budget exceeded")
         if opts.docset_intent and _DOCSET.search(query):
             opts = replace(opts, max_per_doc=1, w_entity=max(opts.w_entity, opts.docset_w_entity))
         t0 = time.time()
+        if opts.verify:
+            from .verification import abstain, verify
         col = self.collection(tenant, collection, create=False)
         if col is None:
             return {"query": query, "mode": opts.mode, "chunks": [], "entities": [], "context": "",
+                    **({"verification": abstain("collection_not_found")} if opts.verify else {}),
                     "took_ms": 0, "error": "collection not found"}
         C = max(opts.candidates, opts.top_k)
         allowed = None
@@ -255,12 +391,17 @@ class RagEngine:
                        if any(fnmatch.fnmatch(d["name"].lower(), p) or fnmatch.fnmatch(d["doc_key"].lower(), p)
                               for p in pats)}
             C = max(C, 400)
+        C = min(C, self.limits.max_candidates)
+        check_budget()
         lists: dict[str, list[tuple[int, float]]] = {}      # name -> [(chunk_id, score)], higher = better
 
         qv = None
         if opts.mode in ("graph", "hybrid", "dense"):
+            import numpy as np
+            from .embed import to_int8
             qv = to_int8(self.embedder.embed_query(query))[0]
             lists["dense"] = [(cid, 1.0 - d) for cid, d in col.search_vec(qv, C)]
+        check_budget()
         if opts.mode in ("graph", "hybrid", "bm25"):
             fix = None
             if opts.typo_tolerance:
@@ -274,6 +415,7 @@ class RagEngine:
         if alts:                               # merge each signal over the variants (normalised max)
             merged = _normalise(lists, opts.fusion)
             for a in alts:
+                check_budget()
                 more: dict[str, list[tuple[int, float]]] = {}
                 if "bm25" in lists:
                     fa = fts_query(a)
@@ -299,7 +441,7 @@ class RagEngine:
                         if keep is None or cid in keep:
                             tgt[cid] = max(tgt.get(cid, 0.0), opts.alt_weight * v)
             for name, d in merged.items():
-                lists[name] = sorted(d.items(), key=lambda kv: -kv[1])[:C * 2]
+                lists[name] = sorted(d.items(), key=lambda kv: -kv[1])[:min(C * 2, self.limits.max_candidates)]
         # chunks in another language than the question cannot share its words: absent keyword
         # evidence is not negative evidence there, so they get a share of their dense score instead
         qlang = detect_lang(query) if opts.cross_lang > 0 and lists.get("dense") and opts.mode != "dense" else None
@@ -333,8 +475,11 @@ class RagEngine:
         matched_entities: list[dict] = []
         confident_hop2: list[int] = []
         bridge_info: list[dict] = []
+        links = {} if opts.verify and opts.adaptive and allowed is None and not alts else None
 
+        check_budget()
         if opts.mode == "graph":
+            self.check_graph_budget(col)
             g = col.graph()
             if g is not None and g[0].n_chunks > 0:
                 graph, chunk_ids, entity_ids = g
@@ -345,7 +490,7 @@ class RagEngine:
                 if opts.w_entity > 0:
                     ent = self._entity_list(col, matched_entities, graph.n_chunks, opts)
                     if ent:
-                        lists["entity"] = ent
+                        lists["entity"] = ent[:self.limits.max_candidates]
                 if seeds_c or seeds_e:
                     share = opts.entity_seed_share if seeds_e else 0.0
                     sc_total = sum(seeds_c.values()) or 1.0
@@ -360,20 +505,41 @@ class RagEngine:
                         lists["graph"] = [(int(chunk_ids[i]), float(scores[i])) for i in best]
                 if opts.w_bridge > 0 or opts.bridge_slot:
                     br, bridge_info = self._bridge(col, query, qv, lists.get("dense"), hybrid, q_keys, graph,
-                                                   chunk_ids, opts, C, alts if opts.alt_bridge else None)
+                                                   chunk_ids, opts, C, alts if opts.alt_bridge else None, links)
                     if br:
                         lists["bridge"] = [(cid, sc) for cid, sc, _ in br]
                         if opts.bridge_slot and opts.top_k >= 3:     # never displace most of a tiny top-k
                             confident_hop2 = [cid for cid, _, confident in br[:opts.bridge_slot_pool] if confident]
 
+        check_budget()
         final = _fuse(lists, weights, opts.fusion)
         ranks = {name: {cid: r for r, (cid, _) in enumerate(lst)} for name, lst in lists.items()}
         ordered = [cid for cid, _ in sorted(final.items(), key=lambda kv: -kv[1])]
         pool = ordered[: opts.top_k * 4 + 20] if allowed is None else ordered
         rows = col.get_chunks(pool)
-        if allowed is not None:
+        if opts.answer_boost > 0 and opts.mode in ("hybrid", "graph"):
+            from .adaptive import _DURATION_QUERY, _DURATION_VALUE
+            want = answer_types(query)
+            duration = _DURATION_QUERY.search(query)
+            types = col.chunk_entity_types(pool) if want and not duration else {}
+            for cid in pool:
+                if cid not in rows:
+                    continue
+                matches = _DURATION_VALUE.search(rows[cid].text) if duration else want.intersection(types.get(cid, ()))
+                if matches:
+                    final[cid] *= 1 + opts.answer_boost
+            pool.sort(key=lambda cid: -final[cid])
+        evidence = {}
+        if opts.adaptive and opts.mode != "dense" and not (_DOCSET.search(query) or _GLOBAL.search(query)):
+            from .adaptive import rerank
+            shortlist = [cid for cid in pool if cid in rows and
+                         (allowed is None or rows[cid].doc_key in allowed)]
+            shortlist = shortlist[:min(self.limits.max_rerank_chunks, self.limits.max_candidates)]
+            if shortlist:
+                evidence = rerank(query, shortlist, rows, final, col, check_budget, opts.answer_boost == 0, ranks)
+                pool.sort(key=lambda cid: -final[cid])
+        if confident_hop2:
             rows.update(col.get_chunks([c for c in confident_hop2 if c not in rows]))
-            confident_hop2 = [c for c in confident_hop2 if c in rows and rows[c].doc_key in allowed]
         top_ids, per_doc = [], {}
         for cid in pool:                       # diversity: at most max_per_doc chunks per document
             r = rows.get(cid)
@@ -385,16 +551,55 @@ class RagEngine:
             top_ids.append(cid)
             if len(top_ids) >= opts.top_k:
                 break
-        head = top_ids[: max(opts.top_k - 1, 0)]
-        reserve = next((c for c in confident_hop2 if c not in head), None)
-        if reserve is not None and reserve not in top_ids:
-            # best confident multi-hop chunk the fusion did not surface: it takes the last slot
-            rows.update(col.get_chunks([reserve]))
-            if reserve in rows:
-                top_ids = head + [reserve]
-                final.setdefault(reserve, 0.0)
+        if confident_hop2:
+            top_ids = _reserve_bridge(top_ids, confident_hop2, rows, allowed, opts)
+            if top_ids:
+                final.setdefault(top_ids[-1], 0.0)
+        verification = None
+        windows = {}
+        expand = opts.adaptive and opts.mode in ("graph", "hybrid") and evidence
+        if expand:
+            from .adaptive import passage_windows
+            if not opts.verify:
+                windows = passage_windows(col, top_ids[:self.limits.max_rerank_chunks], rows, query, check_budget, False)
+        if opts.verify:
+            if len(top_ids) > self.limits.max_rerank_chunks:
+                top_ids, verification = [], abstain("verification_limit")
+            else:
+                # Look past near-duplicate hits when checking evidence. Only
+                # authorized candidates can contribute document identity hints.
+                candidates = list(top_ids)
+                limit = min(self.limits.max_rerank_chunks, self.limits.max_candidates, max(12, opts.top_k))
+                for cid in pool:
+                    if len(candidates) >= limit:
+                        break
+                    if cid not in candidates and cid in rows and (allowed is None or rows[cid].doc_key in allowed):
+                        candidates.append(cid)
+                if expand:
+                    windows = passage_windows(col, candidates, rows, query, check_budget, True)
+                leads = col.document_leads(list(dict.fromkeys(rows[i].doc_key for i in candidates)))
+                accepted, verification = verify(query, candidates, rows, check_budget, ranks, leads, links)
+                top_ids, per_doc = [], {}
+                for cid in accepted:
+                    key = rows[cid].doc_key
+                    if opts.max_per_doc and per_doc.get(key, 0) >= opts.max_per_doc:
+                        continue
+                    top_ids.append(cid)
+                    per_doc[key] = per_doc.get(key, 0) + 1
+                    if len(top_ids) == opts.top_k:
+                        break
+            # Do not send unexamined entity, bridge or overview text to an agent.
+            matched_entities, bridge_info = [], []
+        sources = verification.pop("sources", {}) if verification else {}
         ents_by_chunk = col.chunk_entities(top_ids)
-        out_chunks, ctx_parts, used = [], [], 0
+        out_chunks, ctx_parts = [], []
+        budget = max(0, opts.max_context_chars)
+        overview = None
+        if not opts.verify and self.embedder is not None and allowed is None and opts.global_intent and _GLOBAL.search(query):
+            from .overview import overview_context
+            overview = self.overview(tenant, collection)
+            ctx_parts.append(overview_context(overview)[:budget])
+        remaining = budget - (len(ctx_parts[0]) if ctx_parts else 0)
         for n, cid in enumerate(top_ids, 1):
             r = rows[cid]
             pages = _pages(r.page_start, r.page_end)
@@ -402,25 +607,46 @@ class RagEngine:
                 "rank": n, "chunk_id": cid, "doc_key": r.doc_key, "doc_name": r.doc_name, "pages": pages,
                 "section": r.context, "kind": r.kind, "text": r.text, "score": round(final[cid], 5),
                 "signals": {k: (v[cid] + 1 if cid in v else None) for k, v in ranks.items()},
+                **({"evidence": evidence[cid]} if cid in evidence else {}),
+                **({"window_ids": windows[cid]} if cid in windows else {}),
+                **({"support": sources[cid]} if cid in sources else {}),
                 "entities": [lab for lab, _ in ents_by_chunk.get(cid, [])[:12]],
             })
             head = f"[{n}] {r.doc_name}" + (f" — {pages}" if pages else "") + f" — {r.context}"
             block = f"{head}\n{r.text}"
-            if used + len(block) > opts.max_context_chars and ctx_parts:
-                break
-            ctx_parts.append(block[: max(200, opts.max_context_chars - used)])
-            used += len(block) + 2
-        overview = None
-        if opts.global_intent and _GLOBAL.search(query):
-            overview = self.overview(tenant, collection)
-            ctx_parts.insert(0, overview_context(overview))
+            if cid in sources:
+                link = sources[cid]
+                block += f"\n[{n} via {link['via']}] {link['doc_name']} — chunk {link['chunk_id']}\n{link['text']}"
+            # Rendering is a prefix of the ranking. Never truncate the ranking itself.
+            if remaining > 0:
+                if ctx_parts:
+                    remaining -= 2
+                if (not ctx_parts and not opts.verify) or len(block) <= remaining:
+                    ctx_parts.append(block[:remaining])
+                remaining -= len(block)
+        if allowed is not None:
+            # These diagnostics were computed over the entire collection.
+            matched_entities, bridge_info = [], []
+        calibration = None
+        if (out_chunks and opts.mode in ("graph", "hybrid") and self.limits.max_rerank_chunks >= 40
+                and opts == QueryOptions(mode=opts.mode, adaptive=True, verify=opts.verify)):
+            from .calibration import estimate
+            calibration = estimate(out_chunks[0]["signals"], opts.mode, opts.verify,
+                                   getattr(self.embedder, "fingerprint", None))
+        check_budget()
         return {"query": query, "mode": opts.mode, "chunks": out_chunks,
+                **({"calibration": calibration} if calibration else {}),
+                **({"verification": verification} if opts.verify else {}),
                 **({"overview": overview["topics"]} if overview else {}),
                 "entities": [{k: v for k, v in m.items() if k != "id"} for m in matched_entities],
                 # entities linked to the question by the best-matching lines: an LLM agent can
                 # follow them with a second query when one retrieval round is not enough
                 "bridges": bridge_info,
                 "context": "\n\n".join(ctx_parts), "took_ms": round((time.time() - t0) * 1000, 1)}
+
+    def check_graph_budget(self, col: Collection):
+        if self.limits.max_graph_nodes and col.node_count() > self.limits.max_graph_nodes:
+            raise ValueError("graph node budget exceeded. Select hybrid or bm25")
 
     def _query_entities(self, col: Collection, query: str, entity_ids: np.ndarray):
         """Exact normalised-key matches (weight 1) + fuzzy label matches (weight <= 0.5)."""
@@ -464,7 +690,7 @@ class RagEngine:
                                                   # when the question writes them as a proper noun
                 cov = len(lw & qwords) / len(lw)
                 if cov >= 0.66:
-                    cands.append((cov * cov / np.sqrt(max(df, 1)), eid, label, typ, df, key, cov))
+                    cands.append((cov * cov / math.sqrt(max(df, 1)), eid, label, typ, df, key, cov))
             best = sorted(cands, reverse=True)[:6]
             for (w, eid, label, typ, df, key, cov), p in zip(best, col.entity_positions([c[1] for c in best])):
                 keys.add(key)
@@ -496,13 +722,14 @@ class RagEngine:
         words = [t for t in tokens(query) if len(t) >= 5 and not t.isdigit() and not is_stop(t)]
         if not words or not confirm:
             return out
-        rows = col.get_chunks(confirm)
-        seen_terms = set(" ".join(stem_text(r.context + "\n" + r.text) for r in rows.values()).split())
         forms = {t: query_forms(t) for t in words}
         df = col.term_doc_freq({f for fs in forms.values() for f in fs})
-        for t, fs in forms.items():
-            if any(df.get(f) for f in fs):
-                continue
+        missing = {t: fs for t, fs in forms.items() if not any(df.get(f) for f in fs)}
+        if not missing:
+            return out
+        rows = col.get_chunks(confirm)
+        seen_terms = set(" ".join(stem_text(r.context + "\n" + r.text) for r in rows.values()).split())
+        for t, fs in missing.items():
             found: dict[str, int] = {}
             surface = fold(t)
             for f in fs:
@@ -534,7 +761,7 @@ class RagEngine:
         dfs = col.term_doc_freq({f for fs in words for f in fs})
         mass = 0.0
         for fs in words:
-            mass += max((max(np.log((n - dfs[f] + 0.5) / (dfs[f] + 0.5)), 1e-6) for f in fs if dfs.get(f)),
+            mass += max((max(math.log((n - dfs[f] + 0.5) / (dfs[f] + 0.5)), 1e-6) for f in fs if dfs.get(f)),
                         default=0.0)
         if mass <= 0:
             return 1.0
@@ -545,7 +772,7 @@ class RagEngine:
         """Chunks mentioning an entity the question names exactly, scored by the entities'
         idf. Frequent entities (above the bridge df cap) are not selective and are skipped."""
         max_df = max(opts.entity_min_df_cap, int(opts.entity_max_df * n_chunks))
-        idf = {m["id"]: np.log(1 + n_chunks / max(m["df"], 1)) for m in matched
+        idf = {m["id"]: math.log(1 + n_chunks / max(m["df"], 1)) for m in matched
                if m["match"] in ("exact", "full") and m["df"] <= max_df}
         if not idf:
             return []
@@ -561,7 +788,7 @@ class RagEngine:
 
     def _bridge(self, col: Collection, query: str, qv: np.ndarray | None, dense_list, hybrid: dict[int, float], q_keys: set[str], graph,
                 chunk_ids: np.ndarray, opts: QueryOptions, limit: int,
-                alts: list[str] | None = None) -> tuple[list[tuple[int, float, bool]], list[dict]]:
+                alts: list[str] | None = None, links=None) -> tuple[list[tuple[int, float, bool]], list[dict]]:
         """Multi-hop list: hop 1 finds bridge entities on the question-matching lines of the
         top hybrid chunks, hop 2 ranks the chunks that mention them (bridge.py).
         Lines are matched by words, so translations of the question (alts) are tried too: an
@@ -591,8 +818,9 @@ class RagEngine:
             top_rows += [(r, doc_w.get(r.doc_key, 0.0)) for r in extra.values()]
             signature = {r.id: signature_lines(r, r.id in last) for r, _ in top_rows}
         bridges: dict[str, tuple[float, frozenset, int]] = {}
+        origins = {} if links is not None else None
         for vi, v in enumerate(variants):
-            for k, (w, used) in find_bridges(v, q_keys, top_rows, idf, signature=signature).items():
+            for k, (w, used) in find_bridges(v, q_keys, top_rows, idf, signature=signature, sources=origins).items():
                 if w > bridges.get(k, (0.0,))[0]:
                     bridges[k] = (w, used, vi)
         if not bridges:
@@ -623,6 +851,7 @@ class RagEngine:
         cids = list(cand)
         dense = None
         if qv is not None and dense_list:
+            import numpy as np
             # similarity on the scale of this query's dense list: 1 = best chunk, 0 = rank C
             hi_d, lo_d = dense_list[0][1], dense_list[-1][1]
             q = qv.astype(np.float32)
@@ -641,6 +870,18 @@ class RagEngine:
                 if sc > best.get(cid, (0, -1.0))[1]:
                     best[cid] = (cid, sc, conf)
         ranked = sorted(best.values(), key=lambda t: -t[1])
+        if links is not None:
+            for cid, _, confident in ranked[:3]:
+                if confident:
+                    # A directory chunk may mention several people. Consider
+                    # each source separately and bind it to a single row.
+                    links[cid] = []
+                    seen = set()
+                    for _, _, _, _, key in ents:
+                        source, label = origins[key]
+                        if (source.id, label) not in seen:
+                            links[cid].append((source, label, bridges[key][1]))
+                            seen.add((source.id, label))
         return ranked[:limit], info
 
 
@@ -659,6 +900,21 @@ _GLOBAL = re.compile(r"\b(?:main|key|principal|major)\s+(?:topics?|themes?|subje
 _DOCSET = re.compile(r"\b(?:quel(?:le)?s|tous les|toutes les|liste[rz]?|which|what|list|all|every)\b[^?.\n]{0,40}?"
                      r"\b(?:documents?|fichiers?|pi[eè]ces|files?|papers?)\b|"
                      r"(?:الوثائق|المستندات|الملفات|وثائق|مستندات|ملفات)", re.I)
+
+
+def _reserve_bridge(top_ids, candidates, rows, allowed, opts):
+    """Apply the same file and diversity limits after freeing the last slot."""
+    head = top_ids[:opts.top_k - 1]
+    for cid in candidates:
+        if cid in head or cid not in rows:
+            continue
+        key = rows[cid].doc_key
+        if allowed is not None and key not in allowed:
+            continue
+        if opts.max_per_doc and sum(rows[i].doc_key == key for i in head) >= opts.max_per_doc:
+            continue
+        return head + [cid]
+    return top_ids
 
 
 def _normalise(lists: dict[str, list[tuple[int, float]]], method: str) -> dict[str, dict[int, float]]:
@@ -705,9 +961,17 @@ def _pages(a, b) -> str:
     return f"p. {a}" if a == b or b is None else f"p. {a}-{b}"
 
 
-def default_engine(data_dir: str | Path | None = None) -> RagEngine:
-    from .embed import load_default_embedder
-
+def default_engine(data_dir: str | Path | None = None, *, lexical_only: bool | None = None,
+                   limits: ResourceLimits | None = None) -> RagEngine:
     from .paths import data_dir as _default_data_dir
     data_dir = data_dir or _default_data_dir()
-    return RagEngine(data_dir, load_default_embedder(), EntityExtractor())
+    if lexical_only is None:
+        lexical_only = os.getenv("RAG_LEXICAL_ONLY", "0") == "1"
+    embedder = None
+    if not lexical_only:
+        from .embed import load_default_embedder
+        embedder = load_default_embedder()
+    return RagEngine(data_dir, embedder,
+                     EntityExtractor(spacy_model="" if lexical_only else None),
+                     max_open_collections=int(os.getenv("RAG_MAX_OPEN_COLLECTIONS", "16")),
+                     limits=limits or ResourceLimits.from_env())

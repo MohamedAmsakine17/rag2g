@@ -108,6 +108,10 @@ class Graph:
             return np.zeros(n_c, dtype=np.float32)
         s_c /= total
         s_e /= total
+        if n_e == 0:
+            # The empty graph has no edges. Older cached CSR files use a
+            # placeholder row, which cannot be multiplied by an empty vector.
+            return s_c
         x_c, x_e = s_c.copy(), s_e.copy()
         ecT, ceT, seqT = self.ec.T, self.ce.T, self.seq.T
         no_entity = (np.diff(self.ce.indptr) == 0).astype(np.float32)   # dangling chunks

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,11 +7,10 @@ name = "rag2g"
 dynamic = ["version"]
 description = "Graph RAG for your files that runs in 2 GB of RAM: CPU only, no LLM, no GPU. French, English, Arabic. Web UI, HTTP API and MCP server."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 requires-python = ">=3.10"
 keywords = ["rag", "graph-rag", "retrieval", "search", "mcp", "arabic", "french", "low-memory", "offline"]
 classifiers = [
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
     "Topic :: Text Processing :: Indexing",
@@ -47,6 +46,7 @@ rag2g = "rag2g.__main__:main"
 
 [tool.setuptools]
 packages = ["rag2g"]
+include-package-data = false
 
 [tool.setuptools.package-data]
 rag2g = ["web/*.html", "data/*.tsv"]

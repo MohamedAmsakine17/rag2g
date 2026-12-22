@@ -70,8 +70,32 @@ def _split_long(text: str) -> list[str]:
     return parts
 
 
-def _row_text(header: list[str] | None, row: list[str]) -> str:
-    return " | ".join(row)
+def _row_parts(row: list[str]) -> Iterator[str]:
+    """Keep continuation cells under their original columns, including empty cells."""
+    line = " | ".join(row)
+    if len(line) <= MAX_CHARS:
+        yield line
+        return
+    # Avoid multiplying text size by repeating hundreds of empty columns.
+    capacity = MAX_CHARS - 3 * (len(row) - 1)
+    if capacity < MAX_CHARS // 2:
+        for i in range(0, len(line), MAX_CHARS):
+            yield line[i:i + MAX_CHARS]
+        return
+    cells = [""] * len(row)
+    remaining = capacity
+    for i, cell in enumerate(row):
+        offset = 0
+        while offset < len(cell):
+            if not remaining or (offset == 0 and remaining < len(cell) <= capacity):
+                yield " | ".join(cells)
+                cells = [""] * len(row)
+                remaining = capacity
+            piece = cell[offset:offset + remaining]
+            cells[i] = piece
+            offset += len(piece)
+            remaining -= len(piece)
+    yield " | ".join(cells)
 
 
 def chunk_blocks(blocks: Iterable[Block], title: str) -> Iterator[Chunk]:
@@ -99,6 +123,7 @@ def chunk_blocks(blocks: Iterable[Block], title: str) -> Iterator[Chunk]:
     for b in blocks:
         if b.kind == "heading":
             yield from flush()
+            last_header, last_caption = None, ""
             lvl = max(1, b.level or 1)
             headings = [(l, h) for l, h in headings if l < lvl]
             headings.append((lvl, b.text[:150]))
@@ -119,14 +144,13 @@ def chunk_blocks(blocks: Iterable[Block], title: str) -> Iterator[Chunk]:
             last_caption = caption
             head_line = " | ".join(header) if header else ""
             group, size = [], len(head_line)
-            for row in b.rows:
-                line = _row_text(header, row)
+            for line in (part for row in b.rows for part in _row_parts(row)):
                 if group and size + len(line) + 1 > TARGET_CHARS:
                     yield Chunk(ordinal, context(caption), "\n".join(([head_line] if head_line else []) + group),
                                 "table", b.page, b.page)
                     ordinal += 1
                     group, size = [], len(head_line)
-                group.append(line[:MAX_CHARS])
+                group.append(line)
                 size += len(line) + 1
             if group:
                 yield Chunk(ordinal, context(caption), "\n".join(([head_line] if head_line else []) + group),
@@ -141,11 +165,12 @@ def chunk_blocks(blocks: Iterable[Block], title: str) -> Iterator[Chunk]:
         current = sum(len(x) + 1 for x in buf)
         if buf and current + len(text) > TARGET_CHARS and current >= MIN_CHARS:
             tail = _sentences(buf[-1])[-1:] if buf else []
+            tail_page = buf_pages[-1]
             yield from flush()
             # one sentence of overlap keeps a thought that spans the cut retrievable
             if tail and len(tail[0]) < 300:
                 buf.append(tail[0])
-                buf_pages.append(b.page)
+                buf_pages.append(tail_page)
         buf.append(text)
         buf_pages.append(b.page)
     yield from flush()

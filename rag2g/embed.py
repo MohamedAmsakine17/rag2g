@@ -18,6 +18,7 @@ int8 form stored in sqlite-vec (cosine is scale invariant, so no scale is stored
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -48,6 +49,15 @@ class OnnxEmbedder:
             cfg = json.loads(pcfg.read_text())
             pooling = "mean" if cfg.get("pooling_mode_mean_tokens") else "cls"
         self.pooling = pooling
+        # A filename is not a model revision. Hash once, without loading weights into RAM.
+        digest = hashlib.sha256(json.dumps(
+            ["int8-v1", pooling, max_tokens, query_prefix, doc_prefix]
+        ).encode())
+        for path in (onnx_path, model_dir / "tokenizer.json"):
+            with path.open("rb") as stream:
+                for block in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(block)
+        self.fingerprint = digest.hexdigest()
 
         # tokenizer first: parsing tokenizer.json spikes ~250 MB then settles at ~50 MB;
         # loading it before the ONNX session keeps the two load spikes from stacking.
@@ -71,6 +81,11 @@ class OnnxEmbedder:
         self.dim = int(self._run([self.tok.encode("dimension probe")])[0].shape[0])
 
     # -------------------------------------------------------------- public
+    def close(self) -> None:
+        if self._pool is not None:
+            self._pool.shutdown(wait=True)
+            self._pool = None
+
     def embed_documents(self, texts: list[str]) -> np.ndarray:
         return self._embed([self.doc_prefix + t for t in texts])
 
